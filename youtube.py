@@ -1,0 +1,501 @@
+"""YouTube Shorts content generation helpers for World Soccer View."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import requests
+
+
+CONTENT_ANGLES = {
+    "Analysis",
+    "Storytelling",
+    "Breaking News",
+    "Tactical Breakdown",
+    "Player Spotlight",
+    "Controversy",
+    "Historical Comparison",
+    "Underdog Story",
+}
+
+POSTING_RECOMMENDATIONS = {
+    "Post Immediately",
+    "Post Today",
+    "Monitor",
+    "Skip",
+}
+
+
+@dataclass
+class StorySource:
+    """A normalized article/search result used as input for content generation."""
+
+    title: str
+    url: str
+    source: str = ""
+    published_at: str = ""
+    summary: str = ""
+    query: str = ""
+    tags: list[str] = field(default_factory=list)
+    score_hint: float = 0.0
+
+
+@dataclass
+class ContentOpportunity:
+    """A complete short-form content opportunity package."""
+
+    opportunity_score: float
+    event_title: str
+    source_links: list[str]
+    what_happened: str
+    why_people_care: str
+    viral_potential: str
+    copyright_risk: str
+    copyright_risk_notes: str
+    best_content_angle: str
+    hooks: list[str]
+    voiceover_script: str
+    title: str
+    caption: str
+    hashtags: list[str]
+    posting_recommendation: str
+    best_opportunity_reason: str = ""
+
+
+class ContentGenerator:
+    """Generate Shorts-ready opportunities using OpenAI when configured.
+
+    The fallback generator keeps the project runnable without an OpenAI key.
+    """
+
+    def __init__(
+        self,
+        openai_api_key: str | None = None,
+        model: str | None = None,
+        timeout_seconds: int = 60,
+    ) -> None:
+        self.openai_api_key = openai_api_key or os.getenv("OPENAI_API_KEY")
+        self.model = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+        self.timeout_seconds = timeout_seconds
+
+    def generate(
+        self,
+        stories: list[StorySource],
+        max_opportunities: int = 8,
+    ) -> list[ContentOpportunity]:
+        """Generate content opportunities from ranked source stories."""
+
+        if not stories:
+            return []
+
+        selected = stories[: max(1, max_opportunities * 2)]
+        if self.openai_api_key:
+            try:
+                return self._generate_with_openai(selected, max_opportunities)
+            except Exception as exc:  # noqa: BLE001 - fallback is intentional.
+                print(f"OpenAI generation failed, using fallback templates: {exc}")
+
+        return [
+            self._fallback_opportunity(story, idx + 1)
+            for idx, story in enumerate(selected[:max_opportunities])
+        ]
+
+    def _generate_with_openai(
+        self,
+        stories: list[StorySource],
+        max_opportunities: int,
+    ) -> list[ContentOpportunity]:
+        payload = {
+            "model": self.model,
+            "temperature": 0.4,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {
+                    "role": "system",
+                    "content": (
+                        "You are an elite soccer content scout for World Soccer View. "
+                        "Find viral short-form opportunities that can be transformed "
+                        "through commentary, storytelling, education, analysis, or opinion. "
+                        "Avoid recommending direct reposts of copyrighted match footage."
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": self._build_prompt(stories, max_opportunities),
+                },
+            ],
+        }
+
+        response = requests.post(
+            "https://api.openai.com/v1/chat/completions",
+            headers={
+                "Authorization": f"Bearer {self.openai_api_key}",
+                "Content-Type": "application/json",
+            },
+            json=payload,
+            timeout=self.timeout_seconds,
+        )
+        response.raise_for_status()
+        content = response.json()["choices"][0]["message"]["content"]
+        raw = json.loads(content)
+        items = raw.get("opportunities", raw if isinstance(raw, list) else [])
+
+        opportunities = [
+            self._coerce_opportunity(item)
+            for item in items[:max_opportunities]
+            if isinstance(item, dict)
+        ]
+        if not opportunities:
+            raise ValueError("OpenAI returned no opportunities")
+        return opportunities
+
+    def _build_prompt(self, stories: list[StorySource], max_opportunities: int) -> str:
+        story_payload = [asdict(story) for story in stories]
+        return (
+            "Create complete viral soccer short-form content opportunities from these "
+            f"last-24-hours source stories. Return exactly JSON with key 'opportunities' "
+            f"containing up to {max_opportunities} items. Each item must have keys: "
+            "opportunity_score number 1-10, event_title, source_links array, "
+            "what_happened, why_people_care, viral_potential, copyright_risk Low/Medium/High, "
+            "copyright_risk_notes, best_content_angle one of "
+            f"{sorted(CONTENT_ANGLES)}, hooks array of 3 hooks under 10 seconds, "
+            "voiceover_script complete 30 second script optimized for retention, title, "
+            "caption, hashtags array of 10, posting_recommendation one of "
+            f"{sorted(POSTING_RECOMMENDATIONS)}. Prioritize World Cup emotional stories, "
+            "fights, mistakes, celebrations, underdogs, unusual moments, transfer controversies, "
+            "international soccer, Premier League, Champions League, La Liga, Bundesliga, "
+            "Serie A, and MLS. Prefer low copyright approaches: photos, stats, maps, old clips, "
+            "graphics, and voiceover. Sources:\n"
+            f"{json.dumps(story_payload, ensure_ascii=True, indent=2)}"
+        )
+
+    def _coerce_opportunity(self, item: dict[str, Any]) -> ContentOpportunity:
+        copyright_risk = _title_case_choice(item.get("copyright_risk"), {"Low", "Medium", "High"}, "Medium")
+        angle = _title_case_choice(item.get("best_content_angle"), CONTENT_ANGLES, "Storytelling")
+        recommendation = _title_case_choice(
+            item.get("posting_recommendation"),
+            POSTING_RECOMMENDATIONS,
+            "Post Today",
+        )
+        hashtags = _clean_hashtags(item.get("hashtags", []))
+        hooks = _clean_list(item.get("hooks", []), limit=3)
+
+        return ContentOpportunity(
+            opportunity_score=_bounded_float(item.get("opportunity_score"), 1.0, 10.0, 6.0),
+            event_title=str(item.get("event_title", "Untitled soccer opportunity")).strip(),
+            source_links=_clean_links(item.get("source_links", [])),
+            what_happened=str(item.get("what_happened", "")).strip(),
+            why_people_care=str(item.get("why_people_care", "")).strip(),
+            viral_potential=str(item.get("viral_potential", "")).strip(),
+            copyright_risk=copyright_risk,
+            copyright_risk_notes=str(item.get("copyright_risk_notes", "")).strip(),
+            best_content_angle=angle,
+            hooks=hooks[:3],
+            voiceover_script=str(item.get("voiceover_script", "")).strip(),
+            title=str(item.get("title", item.get("event_title", ""))).strip(),
+            caption=str(item.get("caption", "")).strip(),
+            hashtags=hashtags[:10],
+            posting_recommendation=recommendation,
+        )
+
+    def _fallback_opportunity(self, story: StorySource, rank: int) -> ContentOpportunity:
+        score = _bounded_float(story.score_hint or (8.5 - rank * 0.35), 1.0, 10.0, 6.5)
+        lowered = f"{story.title} {story.summary}".lower()
+        angle = _infer_angle(lowered)
+        risk = "Low" if angle in {"Breaking News", "Analysis", "Player Spotlight"} else "Medium"
+        recommendation = "Post Immediately" if score >= 8.5 else "Post Today" if score >= 7 else "Monitor"
+        title = _short_title(story.title)
+        hashtags = _hashtags_for_story(lowered)
+
+        return ContentOpportunity(
+            opportunity_score=round(score, 1),
+            event_title=title,
+            source_links=[story.url],
+            what_happened=story.summary or f"Recent reporting surfaced this soccer story: {story.title}.",
+            why_people_care=(
+                "Fans care because the story connects a current soccer news moment with "
+                "emotion, stakes, debate, or a recognizable club/player audience."
+            ),
+            viral_potential=(
+                "This can work as a short-form explainer using headline screenshots, "
+                "player photos, flags, stat cards, and opinionated voiceover instead of reposted footage."
+            ),
+            copyright_risk=risk,
+            copyright_risk_notes=(
+                "Avoid match footage unless licensed. Make it low risk with original graphics, "
+                "licensed stills, maps, timelines, and commentary."
+            ),
+            best_content_angle=angle,
+            hooks=[
+                f"This soccer story is moving fast.",
+                f"Here is why fans are talking.",
+                f"Do not miss this football moment.",
+            ],
+            voiceover_script=(
+                f"{title} is one of the soccer stories to watch today. "
+                f"Here is what happened: {story.summary or story.title} "
+                "The reason it matters is simple: it gives fans a clear debate, a human angle, "
+                "or a stakes-driven update that can be explained without relying on copyrighted clips. "
+                "Use the headline, a player photo, a simple timeline, and your own take. "
+                "That is how this becomes original content, not just a repost."
+            ),
+            title=title,
+            caption=f"{title} What is your take?",
+            hashtags=hashtags,
+            posting_recommendation=recommendation,
+        )
+
+
+def save_outputs(
+    opportunities: list[ContentOpportunity],
+    output_dir: str | Path = "reports",
+    run_id: str | None = None,
+    metadata: dict[str, Any] | None = None,
+) -> dict[str, Path]:
+    """Save opportunities as JSON, Markdown, and an approval template."""
+
+    run_id = run_id or datetime.now(timezone.utc).strftime("%Y-%m-%d-%H%M-utc")
+    output_path = Path(output_dir)
+    output_path.mkdir(parents=True, exist_ok=True)
+
+    data = {
+        "run_id": run_id,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "metadata": metadata or {},
+        "opportunities": [asdict(item) for item in opportunities],
+        "final_ranking": [
+            {
+                "rank": idx + 1,
+                "event_title": item.event_title,
+                "opportunity_score": item.opportunity_score,
+                "posting_recommendation": item.posting_recommendation,
+            }
+            for idx, item in enumerate(sorted(opportunities, key=lambda x: x.opportunity_score, reverse=True))
+        ],
+    }
+
+    json_path = output_path / f"{run_id}-soccer-content-opportunities.json"
+    markdown_path = output_path / f"{run_id}-soccer-content-opportunities.md"
+    approval_path = output_path / f"{run_id}-buffer-approval-template.json"
+
+    json_path.write_text(json.dumps(data, indent=2, ensure_ascii=True), encoding="utf-8")
+    markdown_path.write_text(render_markdown(opportunities, data), encoding="utf-8")
+    approval_path.write_text(json.dumps(_approval_template(opportunities, run_id), indent=2), encoding="utf-8")
+
+    return {
+        "json": json_path,
+        "markdown": markdown_path,
+        "approval_template": approval_path,
+    }
+
+
+def render_markdown(opportunities: list[ContentOpportunity], data: dict[str, Any]) -> str:
+    """Render a readable report for human review."""
+
+    lines = [
+        "# World Soccer View Viral Content Opportunities",
+        "",
+        f"Run ID: {data.get('run_id', '')}",
+        f"Generated at: {data.get('generated_at', '')}",
+        "",
+    ]
+
+    for idx, item in enumerate(opportunities, 1):
+        lines.extend(
+            [
+                f"## {idx}. {item.event_title}",
+                "",
+                f"**Opportunity Score:** {item.opportunity_score}/10",
+                f"**Best Content Angle:** {item.best_content_angle}",
+                f"**Posting Recommendation:** {item.posting_recommendation}",
+                "",
+                "**Source Links:**",
+                *[f"- {link}" for link in item.source_links],
+                "",
+                f"**What Happened:** {item.what_happened}",
+                "",
+                f"**Why People Care:** {item.why_people_care}",
+                "",
+                f"**Viral Potential:** {item.viral_potential}",
+                "",
+                f"**Copyright Risk:** {item.copyright_risk}. {item.copyright_risk_notes}",
+                "",
+                "**3 Hooks:**",
+                *[f"{hook_idx}. {hook}" for hook_idx, hook in enumerate(item.hooks, 1)],
+                "",
+                "**30 Second Voiceover Script:**",
+                "",
+                item.voiceover_script,
+                "",
+                f"**YouTube Shorts Title:** {item.title}",
+                f"**Caption:** {item.caption}",
+                f"**Hashtags:** {' '.join(item.hashtags)}",
+                "",
+                "---",
+                "",
+            ]
+        )
+
+    ranked = sorted(opportunities, key=lambda x: x.opportunity_score, reverse=True)
+    if ranked:
+        fastest = min(ranked, key=_production_complexity)
+        lowest_risk = min(ranked, key=lambda x: {"Low": 0, "Medium": 1, "High": 2}.get(x.copyright_risk, 1))
+        lines.extend(
+            [
+                "## Final Ranking",
+                "",
+                *[
+                    f"{idx}. {item.event_title} - {item.opportunity_score}/10"
+                    for idx, item in enumerate(ranked, 1)
+                ],
+                "",
+                "## Best Opportunity of the Day",
+                "",
+                f"**{ranked[0].event_title}.** {ranked[0].why_people_care}",
+                "",
+                "## Fastest Opportunity",
+                "",
+                f"**{fastest.event_title}.** It can be produced quickly with source headlines, stills, graphics, and voiceover.",
+                "",
+                "## Lowest Copyright Risk Opportunity",
+                "",
+                f"**{lowest_risk.event_title}.** {lowest_risk.copyright_risk_notes}",
+                "",
+            ]
+        )
+
+    return "\n".join(lines)
+
+
+def _approval_template(opportunities: list[ContentOpportunity], run_id: str) -> dict[str, Any]:
+    posts = []
+    for idx, item in enumerate(opportunities, 1):
+        posts.append(
+            {
+                "id": f"{run_id}-{idx:02d}",
+                "approved": False,
+                "event_title": item.event_title,
+                "title": item.title,
+                "text": f"{item.caption}\n\n{' '.join(item.hashtags)}",
+                "video_path": "",
+                "video_url": "",
+                "thumbnail_path": "",
+                "profile_ids": [],
+                "scheduled_at": "",
+            }
+        )
+    return {
+        "instructions": (
+            "Set approved to true, add Buffer profile_ids, and provide either video_url "
+            "or video_path before running: python main.py publish --approval-file PATH"
+        ),
+        "posts": posts,
+    }
+
+
+def _clean_list(value: Any, limit: int = 10) -> list[str]:
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list):
+        return []
+    return [str(item).strip() for item in value if str(item).strip()][:limit]
+
+
+def _clean_links(value: Any) -> list[str]:
+    return [item for item in _clean_list(value, limit=10) if item.startswith(("http://", "https://"))]
+
+
+def _clean_hashtags(value: Any) -> list[str]:
+    tags = []
+    for item in _clean_list(value, limit=20):
+        tag = item.strip()
+        if not tag:
+            continue
+        if not tag.startswith("#"):
+            tag = f"#{tag}"
+        tag = re.sub(r"[^#A-Za-z0-9_]", "", tag)
+        if len(tag) > 1 and tag not in tags:
+            tags.append(tag)
+    defaults = ["#WorldCup", "#Soccer", "#Football", "#SoccerNews"]
+    for tag in defaults:
+        if len(tags) >= 10:
+            break
+        if tag not in tags:
+            tags.append(tag)
+    return tags[:10]
+
+
+def _bounded_float(value: Any, low: float, high: float, default: float) -> float:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        number = default
+    return max(low, min(high, number))
+
+
+def _title_case_choice(value: Any, choices: set[str], default: str) -> str:
+    text = str(value or "").strip()
+    if text in choices:
+        return text
+    normalized = text.lower()
+    for choice in choices:
+        if choice.lower() == normalized:
+            return choice
+    return default
+
+
+def _infer_angle(text: str) -> str:
+    if any(word in text for word in ["underdog", "shock", "stun", "historic", "debut"]):
+        return "Underdog Story"
+    if any(word in text for word in ["controversy", "backlash", "fifa", "var", "gesture", "fight"]):
+        return "Controversy"
+    if any(word in text for word in ["transfer", "clause", "sign", "deal", "bid"]):
+        return "Breaking News"
+    if any(word in text for word in ["save", "tactical", "mistake", "goalkeeper", "pressing"]):
+        return "Tactical Breakdown"
+    if any(word in text for word in ["injury", "star", "player", "captain"]):
+        return "Player Spotlight"
+    return "Storytelling"
+
+
+def _hashtags_for_story(text: str) -> list[str]:
+    tags = ["#Soccer", "#Football", "#SoccerNews", "#WorldSoccerView"]
+    keyword_tags = [
+        ("world cup", "#WorldCup"),
+        ("premier league", "#PremierLeague"),
+        ("champions league", "#ChampionsLeague"),
+        ("la liga", "#LaLiga"),
+        ("bundesliga", "#Bundesliga"),
+        ("serie a", "#SerieA"),
+        ("mls", "#MLS"),
+        ("transfer", "#TransferNews"),
+        ("var", "#VAR"),
+        ("neymar", "#Neymar"),
+        ("messi", "#Messi"),
+        ("ronaldo", "#Ronaldo"),
+    ]
+    for keyword, tag in keyword_tags:
+        if keyword in text and tag not in tags:
+            tags.append(tag)
+    while len(tags) < 10:
+        tags.append(["#FootballStories", "#SoccerTikTok", "#FIFA", "#SportsContent", "#Shorts"][len(tags) % 5])
+    return tags[:10]
+
+
+def _short_title(title: str, max_chars: int = 82) -> str:
+    cleaned = re.sub(r"\s+", " ", title).strip(" -|")
+    if len(cleaned) <= max_chars:
+        return cleaned
+    return cleaned[: max_chars - 3].rstrip() + "..."
+
+
+def _production_complexity(item: ContentOpportunity) -> int:
+    risk_score = {"Low": 0, "Medium": 2, "High": 4}.get(item.copyright_risk, 2)
+    controversy_score = 2 if item.best_content_angle == "Controversy" else 0
+    return risk_score + controversy_score
