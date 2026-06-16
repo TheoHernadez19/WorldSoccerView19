@@ -50,9 +50,14 @@ TAVILY_API_KEY=your_tavily_key
 OPENAI_API_KEY=your_openai_key
 OPENAI_MODEL=gpt-4o-mini
 
-# Required only when publishing through Buffer
-BUFFER_ACCESS_TOKEN=your_buffer_access_token
-BUFFER_PROFILE_IDS=profile_id_1,profile_id_2
+# Required only when publishing through Buffer.
+# Uses Buffer's GraphQL API (https://api.buffer.com). Generate a personal API key
+# at https://publish.buffer.com/settings/api and paste it below.
+BUFFER_ACCESS_TOKEN=your_buffer_api_key
+# Channel IDs (formerly "profile" IDs). Run `python main.py profiles` to list them.
+BUFFER_PROFILE_IDS=channel_id_1,channel_id_2
+# Optional. If blank, the first organization on the API key is used.
+BUFFER_ORGANIZATION_ID=
 
 # Optional defaults
 MAX_RESULTS_PER_QUERY=8
@@ -104,9 +109,9 @@ Open the generated approval template:
 For each video you want to publish:
 
 1. Set `approved` to `true`.
-2. Add either `video_url` or `video_path`.
-3. Add `profile_ids`, or set `BUFFER_PROFILE_IDS` in `.env`.
-4. Optionally set `scheduled_at`. Leave it blank to post immediately.
+2. Add a public `video_url` (Buffer's API needs a reachable URL; local `video_path` uploads are not supported). Optionally add a `thumbnail_url`.
+3. Add `profile_ids` (Buffer channel IDs), or set `BUFFER_PROFILE_IDS` in `.env`.
+4. Optionally set `scheduled_at` (ISO 8601). Leave it blank to post immediately.
 
 Run a dry run first:
 
@@ -120,13 +125,13 @@ Publish approved posts:
 python main.py publish --approval-file reports/<run-id>-buffer-approval-template.json
 ```
 
-## List Buffer Profiles
+## List Buffer Channels
 
 ```bash
 python main.py profiles
 ```
 
-Use the returned profile `id` values in `BUFFER_PROFILE_IDS` or inside an approval file.
+Use the returned channel `id` values in `BUFFER_PROFILE_IDS` or inside an approval file.
 
 ## Schedule It Daily
 
@@ -159,4 +164,6 @@ This keeps the account focused on original content and lowers takedown risk.
 
 ## Notes On Buffer Video Posting
 
-Buffer API capabilities vary by account, profile type, and media source. The publisher supports both `video_url` and local `video_path` fields. If Buffer rejects local uploads for your account, upload the video to a publicly reachable asset URL and use `video_url` in the approval template.
+This integration uses Buffer's GraphQL API (`https://api.buffer.com`), authenticated with a personal API key in `BUFFER_ACCESS_TOKEN`. Buffer's legacy REST API (`api.bufferapp.com/1`) is deprecated and no longer issues working tokens.
+
+Video posts require a publicly reachable `video_url` (with an optional `thumbnail_url`). The GraphQL API does not accept local file uploads, so a `video_path` without a `video_url` will be rejected with a clear error. Upload the video to a public asset URL and use `video_url` in the approval template.

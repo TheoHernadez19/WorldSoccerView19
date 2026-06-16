@@ -1,4 +1,15 @@
-"""Buffer publishing client for approved World Soccer View posts."""
+"""Buffer publishing client for approved World Soccer View posts.
+
+Targets Buffer's GraphQL API (https://api.buffer.com). Buffer's classic REST
+API (api.bufferapp.com/1) is deprecated and no longer issues working tokens, so
+this client authenticates with a personal API key via the Authorization header
+and uses GraphQL queries/mutations.
+
+Key migration notes vs. the legacy REST API:
+- "Profiles" are now "channels", scoped to an organization.
+- "Updates" are now "posts", created one channel at a time via createPost.
+- Media must be a publicly reachable URL; local file uploads are not supported.
+"""
 
 from __future__ import annotations
 
@@ -9,6 +20,8 @@ from pathlib import Path
 from typing import Any
 
 import requests
+
+DEFAULT_API_BASE_URL = "https://api.buffer.com"
 
 
 class BufferError(RuntimeError):
@@ -27,102 +40,168 @@ class BufferPostResult:
 
 
 class BufferClient:
-    """Small Buffer API wrapper.
+    """Small Buffer GraphQL API wrapper.
 
-    The client supports text posts and video posts. For video posts, provide either
-    a publicly reachable video_url or a local video_path in the approval JSON.
+    Supports listing channels and creating text or video posts. For video posts,
+    provide a publicly reachable ``video_url`` (the GraphQL API does not accept
+    local file uploads).
     """
 
     def __init__(
         self,
         access_token: str | None = None,
         base_url: str | None = None,
+        organization_id: str | None = None,
         timeout_seconds: int = 90,
     ) -> None:
         self.access_token = access_token or os.getenv("BUFFER_ACCESS_TOKEN")
-        self.base_url = (base_url or os.getenv("BUFFER_API_BASE_URL") or "https://api.bufferapp.com/1").rstrip("/")
+        self.base_url = (base_url or os.getenv("BUFFER_API_BASE_URL") or DEFAULT_API_BASE_URL).rstrip("/")
+        self._organization_id = organization_id or os.getenv("BUFFER_ORGANIZATION_ID") or ""
         self.timeout_seconds = timeout_seconds
         if not self.access_token:
             raise BufferError("BUFFER_ACCESS_TOKEN is required to publish through Buffer")
 
-    def profiles(self) -> list[dict[str, Any]]:
-        """Return connected Buffer profiles."""
+    def _graphql(self, query: str, variables: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Execute a GraphQL request and return the ``data`` object."""
 
-        response = requests.get(
-            f"{self.base_url}/profiles.json",
-            params={"access_token": self.access_token},
+        response = requests.post(
+            self.base_url,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self.access_token}",
+            },
+            json={"query": query, "variables": variables or {}},
             timeout=self.timeout_seconds,
         )
+        if response.status_code == 401:
+            raise BufferError(
+                "Buffer rejected the API key (401 Unauthorized). Generate a personal API key at "
+                "https://publish.buffer.com/settings/api and set it as BUFFER_ACCESS_TOKEN."
+            )
         response.raise_for_status()
-        data = response.json()
-        if not isinstance(data, list):
-            raise BufferError(f"Unexpected Buffer profiles response: {data}")
+        payload = response.json()
+        errors = payload.get("errors")
+        if errors:
+            messages = "; ".join(str(error.get("message", error)) for error in errors)
+            raise BufferError(f"Buffer GraphQL error: {messages}")
+        data = payload.get("data")
+        if data is None:
+            raise BufferError(f"Unexpected Buffer response: {payload}")
         return data
 
-    def create_update(
+    def organization_id(self) -> str:
+        """Return the configured organization id, or the account's first one."""
+
+        if self._organization_id:
+            return self._organization_id
+
+        data = self._graphql(
+            """
+            query {
+              account {
+                organizations {
+                  id
+                  name
+                }
+              }
+            }
+            """
+        )
+        organizations = (data.get("account") or {}).get("organizations") or []
+        if not organizations:
+            raise BufferError("No Buffer organizations found for this API key")
+        self._organization_id = str(organizations[0].get("id", ""))
+        if not self._organization_id:
+            raise BufferError("Buffer organization is missing an id")
+        return self._organization_id
+
+    def channels(self) -> list[dict[str, Any]]:
+        """Return connected Buffer channels (formerly profiles)."""
+
+        data = self._graphql(
+            """
+            query Channels($input: ChannelsInput!) {
+              channels(input: $input) {
+                id
+                name
+                service
+                avatar
+                isQueuePaused
+              }
+            }
+            """,
+            {"input": {"organizationId": self.organization_id()}},
+        )
+        channels = data.get("channels")
+        if not isinstance(channels, list):
+            raise BufferError(f"Unexpected Buffer channels response: {data}")
+        return channels
+
+    def create_post(
         self,
         text: str,
-        profile_ids: list[str],
+        channel_id: str,
         video_url: str = "",
         video_path: str = "",
-        thumbnail_path: str = "",
+        thumbnail_url: str = "",
         scheduled_at: str = "",
     ) -> dict[str, Any]:
-        """Create a Buffer update for one or more profiles."""
+        """Create a Buffer post for a single channel."""
 
-        if not profile_ids:
-            raise BufferError("At least one Buffer profile_id is required")
+        if not channel_id:
+            raise BufferError("A Buffer channel_id is required")
         if not text.strip():
             raise BufferError("Post text cannot be empty")
-
-        data: list[tuple[str, str]] = [
-            ("access_token", self.access_token),
-            ("text", text),
-            ("shorten", "false"),
-        ]
-        for profile_id in profile_ids:
-            data.append(("profile_ids[]", profile_id))
-
-        if scheduled_at:
-            data.append(("scheduled_at", scheduled_at))
-        else:
-            data.append(("now", "true"))
-
-        files = {}
-        handles = []
-        try:
-            if video_url:
-                data.append(("media[video]", video_url))
-            elif video_path:
-                path = Path(video_path)
-                if not path.exists():
-                    raise BufferError(f"Video file does not exist: {video_path}")
-                handle = path.open("rb")
-                handles.append(handle)
-                files["media[video]"] = (path.name, handle, "video/mp4")
-
-            if thumbnail_path:
-                thumb = Path(thumbnail_path)
-                if not thumb.exists():
-                    raise BufferError(f"Thumbnail file does not exist: {thumbnail_path}")
-                handle = thumb.open("rb")
-                handles.append(handle)
-                files["media[thumbnail]"] = (thumb.name, handle, "image/jpeg")
-
-            response = requests.post(
-                f"{self.base_url}/updates/create.json",
-                data=data,
-                files=files or None,
-                timeout=self.timeout_seconds,
+        if video_path and not video_url:
+            raise BufferError(
+                "Buffer's GraphQL API requires a public video_url; local video_path uploads "
+                "are not supported. Host the file and set video_url instead."
             )
-            response.raise_for_status()
-            payload = response.json()
-            if payload.get("success") is False:
-                raise BufferError(str(payload))
-            return payload
-        finally:
-            for handle in handles:
-                handle.close()
+
+        assets: list[dict[str, Any]] = []
+        if video_url:
+            video_asset: dict[str, Any] = {"url": video_url}
+            if thumbnail_url:
+                video_asset["thumbnailUrl"] = thumbnail_url
+            assets.append({"video": video_asset})
+
+        post_input: dict[str, Any] = {
+            "channelId": channel_id,
+            "text": text,
+            "schedulingType": "automatic",
+            "assets": assets,
+        }
+        if scheduled_at:
+            post_input["mode"] = "customScheduled"
+            post_input["dueAt"] = scheduled_at
+        else:
+            post_input["mode"] = "shareNow"
+
+        data = self._graphql(
+            """
+            mutation CreatePost($input: CreatePostInput!) {
+              createPost(input: $input) {
+                ... on PostActionSuccess {
+                  post {
+                    id
+                    text
+                    status
+                    dueAt
+                  }
+                }
+                ... on MutationError {
+                  message
+                }
+              }
+            }
+            """,
+            {"input": post_input},
+        )
+        result = data.get("createPost") or {}
+        if "post" in result and result["post"]:
+            return result
+        message = result.get("message") or f"Unexpected createPost response: {result}"
+        raise BufferError(message)
 
 
 def publish_approved_posts(
@@ -154,9 +233,10 @@ def publish_approved_posts(
                     status="dry_run",
                     response={
                         "text": post.get("text", ""),
-                        "profile_ids": post.get("profile_ids") or default_profile_ids,
+                        "channel_ids": post.get("profile_ids") or default_profile_ids,
                         "video_url": post.get("video_url", ""),
                         "video_path": post.get("video_path", ""),
+                        "scheduled_at": post.get("scheduled_at", ""),
                     },
                 )
             )
@@ -166,18 +246,35 @@ def publish_approved_posts(
     for post in approved_posts:
         post_id = str(post.get("id", ""))
         event_title = str(post.get("event_title", ""))
-        try:
-            response = client.create_update(
-                text=str(post.get("text", "")),
-                profile_ids=list(post.get("profile_ids") or default_profile_ids),
-                video_url=str(post.get("video_url", "")),
-                video_path=str(post.get("video_path", "")),
-                thumbnail_path=str(post.get("thumbnail_path", "")),
-                scheduled_at=str(post.get("scheduled_at", "")),
+        channel_ids = list(post.get("profile_ids") or default_profile_ids)
+        if not channel_ids:
+            results.append(
+                BufferPostResult(
+                    post_id,
+                    event_title,
+                    "failed",
+                    error="No channel ids (set profile_ids on the post or BUFFER_PROFILE_IDS)",
+                )
             )
-            results.append(BufferPostResult(post_id, event_title, "posted", response=response))
-        except Exception as exc:  # noqa: BLE001 - preserve per-post results.
-            results.append(BufferPostResult(post_id, event_title, "failed", error=str(exc)))
+            continue
+
+        for channel_id in channel_ids:
+            try:
+                response = client.create_post(
+                    text=str(post.get("text", "")),
+                    channel_id=str(channel_id),
+                    video_url=str(post.get("video_url", "")),
+                    video_path=str(post.get("video_path", "")),
+                    thumbnail_url=str(post.get("thumbnail_url", "")),
+                    scheduled_at=str(post.get("scheduled_at", "")),
+                )
+                results.append(
+                    BufferPostResult(f"{post_id}@{channel_id}", event_title, "posted", response=response)
+                )
+            except Exception as exc:  # noqa: BLE001 - preserve per-post results.
+                results.append(
+                    BufferPostResult(f"{post_id}@{channel_id}", event_title, "failed", error=str(exc))
+                )
 
     return results
 

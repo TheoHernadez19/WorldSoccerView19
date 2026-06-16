@@ -100,6 +100,12 @@ def main() -> int:
     args = parser.parse_args(argv)
 
     try:
+        from buffer import BufferError
+    except ModuleNotFoundError:
+        class BufferError(Exception):
+            """Placeholder when Buffer dependencies are unavailable."""
+
+    try:
         if args.command == "publish":
             return run_publish(args)
         if args.command == "profiles":
@@ -110,6 +116,9 @@ def main() -> int:
             print(f"Missing dependency: {exc.name}. Run: pip install -r requirements.txt")
             return 1
         raise
+    except BufferError as exc:
+        print(f"Buffer error: {exc}")
+        return 1
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -129,7 +138,7 @@ def build_parser() -> argparse.ArgumentParser:
     publish.add_argument("--approval-file", required=True, help="Path to a generated buffer approval JSON file")
     publish.add_argument("--dry-run", action="store_true", help="Show what would be posted without calling Buffer")
 
-    subparsers.add_parser("profiles", help="List connected Buffer profiles")
+    subparsers.add_parser("profiles", help="List connected Buffer channels (formerly profiles)")
     return parser
 
 
@@ -202,15 +211,15 @@ def run_profiles() -> int:
     from buffer import BufferClient
 
     client = BufferClient()
-    profiles = client.profiles()
-    for profile in profiles:
+    channels = client.channels()
+    for channel in channels:
         print(
             json.dumps(
                 {
-                    "id": profile.get("id"),
-                    "service": profile.get("service"),
-                    "formatted_username": profile.get("formatted_username"),
-                    "formatted_service": profile.get("formatted_service"),
+                    "id": channel.get("id"),
+                    "service": channel.get("service"),
+                    "name": channel.get("name"),
+                    "is_queue_paused": channel.get("isQueuePaused"),
                 },
                 indent=2,
             )
