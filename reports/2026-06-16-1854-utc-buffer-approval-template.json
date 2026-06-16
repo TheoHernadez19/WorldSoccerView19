@@ -1,0 +1,101 @@
+{
+  "instructions": "Set approved to true, add Buffer profile_ids, and provide either video_url or video_path before running: python main.py publish --approval-file PATH",
+  "posts": [
+    {
+      "id": "2026-06-16-1854-utc-01",
+      "approved": false,
+      "event_title": "England's Livramento out of WCup, Chalobah in",
+      "title": "England's Livramento out of WCup, Chalobah in",
+      "text": "England's Livramento out of WCup, Chalobah in What is your take?\n\n#Soccer #Football #SoccerNews #WorldSoccerView #WorldCup #FootballStories #SoccerTikTok #FIFA #SportsContent #Shorts",
+      "video_path": "",
+      "video_url": "",
+      "thumbnail_path": "",
+      "profile_ids": [],
+      "scheduled_at": ""
+    },
+    {
+      "id": "2026-06-16-1854-utc-02",
+      "approved": false,
+      "event_title": "Lack of World Cup segregation a risk - fans' chief",
+      "title": "Lack of World Cup segregation a risk - fans' chief",
+      "text": "Lack of World Cup segregation a risk - fans' chief What is your take?\n\n#Soccer #Football #SoccerNews #WorldSoccerView #WorldCup #FootballStories #SoccerTikTok #FIFA #SportsContent #Shorts",
+      "video_path": "",
+      "video_url": "",
+      "thumbnail_path": "",
+      "profile_ids": [],
+      "scheduled_at": ""
+    },
+    {
+      "id": "2026-06-16-1854-utc-03",
+      "approved": false,
+      "event_title": "England take early wickets against Ireland in T20 World Cup LIVE!",
+      "title": "England take early wickets against Ireland in T20 World Cup LIVE!",
+      "text": "England take early wickets against Ireland in T20 World Cup LIVE! What is your take?\n\n#Soccer #Football #SoccerNews #WorldSoccerView #WorldCup #FootballStories #SoccerTikTok #FIFA #SportsContent #Shorts",
+      "video_path": "",
+      "video_url": "",
+      "thumbnail_path": "",
+      "profile_ids": [],
+      "scheduled_at": ""
+    },
+    {
+      "id": "2026-06-16-1854-utc-04",
+      "approved": false,
+      "event_title": "Connor recalled to England squad ahead of World Cup",
+      "title": "Connor recalled to England squad ahead of World Cup",
+      "text": "Connor recalled to England squad ahead of World Cup What is your take?\n\n#Soccer #Football #SoccerNews #WorldSoccerView #WorldCup #FootballStories #SoccerTikTok #FIFA #SportsContent #Shorts",
+      "video_path": "",
+      "video_url": "",
+      "thumbnail_path": "",
+      "profile_ids": [],
+      "scheduled_at": ""
+    },
+    {
+      "id": "2026-06-16-1854-utc-05",
+      "approved": false,
+      "event_title": "Tuchel's defensive gambles and what do they say about Alexander-Arnold?",
+      "title": "Tuchel's defensive gambles and what do they say about Alexander-Arnold?",
+      "text": "Tuchel's defensive gambles and what do they say about Alexander-Arnold? What is your take?\n\n#Soccer #Football #SoccerNews #WorldSoccerView #WorldCup #FootballStories #SoccerTikTok #FIFA #SportsContent #Shorts",
+      "video_path": "",
+      "video_url": "",
+      "thumbnail_path": "",
+      "profile_ids": [],
+      "scheduled_at": ""
+    },
+    {
+      "id": "2026-06-16-1854-utc-06",
+      "approved": false,
+      "event_title": "Meet the Iraq player set to make history for Pakistan",
+      "title": "Meet the Iraq player set to make history for Pakistan",
+      "text": "Meet the Iraq player set to make history for Pakistan What is your take?\n\n#Soccer #Football #SoccerNews #WorldSoccerView #WorldCup #FootballStories #SoccerTikTok #FIFA #SportsContent #Shorts",
+      "video_path": "",
+      "video_url": "",
+      "thumbnail_path": "",
+      "profile_ids": [],
+      "scheduled_at": ""
+    },
+    {
+      "id": "2026-06-16-1854-utc-07",
+      "approved": false,
+      "event_title": "FIFA: 'No evidence' of racist gesture by VAR asst....",
+      "title": "FIFA: 'No evidence' of racist gesture by VAR asst....",
+      "text": "FIFA: 'No evidence' of racist gesture by VAR asst.... What is your take?\n\n#Soccer #Football #SoccerNews #WorldSoccerView #VAR #FootballStories #SoccerTikTok #FIFA #SportsContent #Shorts",
+      "video_path": "",
+      "video_url": "",
+      "thumbnail_path": "",
+      "profile_ids": [],
+      "scheduled_at": ""
+    },
+    {
+      "id": "2026-06-16-1854-utc-08",
+      "approved": false,
+      "event_title": "World Cup live updates: France kick off tournament...",
+      "title": "World Cup live updates: France kick off tournament...",
+      "text": "World Cup live updates: France kick off tournament... What is your take?\n\n#Soccer #Football #SoccerNews #WorldSoccerView #WorldCup #FootballStories #SoccerTikTok #FIFA #SportsContent #Shorts",
+      "video_path": "",
+      "video_url": "",
+      "thumbnail_path": "",
+      "profile_ids": [],
+      "scheduled_at": ""
+    }
+  ]
+}
