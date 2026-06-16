@@ -9,3 +9,15 @@ __pycache__/
 .venv/
 venv/
 env/
+
+# Generated media (keep the folders, ignore large outputs)
+videos/*
+audio/*
+assets/*
+!videos/.gitkeep
+!audio/.gitkeep
+!assets/.gitkeep
+
+# Generated data/reports (keep the folders)
+data/raw/*
+!data/raw/.gitkeep
