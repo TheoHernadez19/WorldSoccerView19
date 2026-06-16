@@ -62,6 +62,7 @@ BUFFER_PROFILE_IDS=channel_id_1,channel_id_2
 BUFFER_ORGANIZATION_ID=
 
 # Automation behavior
+REVIEW_MIN_SCORE=8.0     # only stories scoring >= this reach your review queue
 AUTO_APPROVE_SCORE=8.5
 AUTO_PUBLISH=false
 ```
@@ -226,6 +227,22 @@ Each post in `reports/<run-id>-buffer-approval-template.json`:
   "scheduled_at": ""
 }
 ```
+
+## Scoring And Filtering
+
+Story scoring lives in `scoring.py` and is **World Cup-first**: World Cup content
+ranks highest, then shock upsets/underdogs, niche global stories, big-name
+players, and finally transfers/MLS/club news. Tracked national teams get a boost,
+and an extra boost when mentioned in a World Cup context. Edit `KEYWORD_WEIGHTS`
+and `WORLD_CUP_TEAMS_TO_TRACK` to tune.
+
+- **Soccer only.** Non-soccer sports (cricket, NFL, NBA, MLB, NHL, tennis, golf,
+  rugby, motorsport, combat sports, etc.) are dropped entirely via
+  `EXCLUDED_SPORT_TERMS`. Matching uses word boundaries, so soccer terms like
+  "football", "Boxing Day", and "knockout stage" are never wrongly excluded.
+- **Review threshold.** Only stories scoring >= `REVIEW_MIN_SCORE` (default 8.0)
+  reach the review/approval queue. The full JSON/Markdown reports still list
+  everything found, so nothing is lost - only the actionable queue is filtered.
 
 ## Safety And Copyright
 

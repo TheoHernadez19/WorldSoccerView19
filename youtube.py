@@ -257,17 +257,31 @@ def save_outputs(
     output_dir: str | Path = "reports",
     run_id: str | None = None,
     metadata: dict[str, Any] | None = None,
+    approval_min_score: float | None = None,
 ) -> dict[str, Path]:
-    """Save opportunities as JSON, Markdown, and an approval template."""
+    """Save opportunities as JSON, Markdown, and an approval template.
+
+    Only opportunities scoring >= ``approval_min_score`` (default from
+    REVIEW_MIN_SCORE, or 8.0) reach the approval/review queue. The full JSON and
+    Markdown reports still list everything that was found.
+    """
 
     run_id = run_id or datetime.now(timezone.utc).strftime("%Y-%m-%d-%H%M-utc")
     output_path = Path(output_dir)
     output_path.mkdir(parents=True, exist_ok=True)
 
+    if approval_min_score is None:
+        approval_min_score = _review_min_score()
+    approved_queue = [item for item in opportunities if item.opportunity_score >= approval_min_score]
+
+    metadata = dict(metadata or {})
+    metadata["review_min_score"] = approval_min_score
+    metadata["reached_review_threshold"] = len(approved_queue)
+
     data = {
         "run_id": run_id,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "metadata": metadata or {},
+        "metadata": metadata,
         "opportunities": [asdict(item) for item in opportunities],
         "final_ranking": [
             {
@@ -286,13 +300,23 @@ def save_outputs(
 
     json_path.write_text(json.dumps(data, indent=2, ensure_ascii=True), encoding="utf-8")
     markdown_path.write_text(render_markdown(opportunities, data), encoding="utf-8")
-    approval_path.write_text(json.dumps(_approval_template(opportunities, run_id), indent=2), encoding="utf-8")
+    approval_path.write_text(
+        json.dumps(_approval_template(approved_queue, run_id, approval_min_score), indent=2),
+        encoding="utf-8",
+    )
 
     return {
         "json": json_path,
         "markdown": markdown_path,
         "approval_template": approval_path,
     }
+
+
+def _review_min_score() -> float:
+    try:
+        return float(os.getenv("REVIEW_MIN_SCORE", "8.0"))
+    except (TypeError, ValueError):
+        return 8.0
 
 
 def render_markdown(opportunities: list[ContentOpportunity], data: dict[str, Any]) -> str:
@@ -373,7 +397,11 @@ def render_markdown(opportunities: list[ContentOpportunity], data: dict[str, Any
     return "\n".join(lines)
 
 
-def _approval_template(opportunities: list[ContentOpportunity], run_id: str) -> dict[str, Any]:
+def _approval_template(
+    opportunities: list[ContentOpportunity],
+    run_id: str,
+    review_min_score: float = 0.0,
+) -> dict[str, Any]:
     posts = []
     for idx, item in enumerate(opportunities, 1):
         posts.append(
@@ -401,6 +429,7 @@ def _approval_template(opportunities: list[ContentOpportunity], run_id: str) -> 
             "then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or "
             "BUFFER_PROFILE_IDS in .env."
         ),
+        "review_min_score": review_min_score,
         "posts": posts,
     }
 

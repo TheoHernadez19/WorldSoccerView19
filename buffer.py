@@ -145,8 +145,16 @@ class BufferClient:
         video_path: str = "",
         thumbnail_url: str = "",
         scheduled_at: str = "",
+        service: str = "",
+        title: str = "",
+        youtube_category_id: str = "",
+        youtube_privacy: str = "",
     ) -> dict[str, Any]:
-        """Create a Buffer post for a single channel."""
+        """Create a Buffer post for a single channel.
+
+        For YouTube channels, Buffer requires a video title and a category, so
+        pass ``service='youtube'`` with ``title`` and ``youtube_category_id``.
+        """
 
         if not channel_id:
             raise BufferError("A Buffer channel_id is required")
@@ -176,6 +184,14 @@ class BufferClient:
             post_input["dueAt"] = scheduled_at
         else:
             post_input["mode"] = "shareNow"
+
+        if service.lower() == "youtube":
+            youtube_meta: dict[str, Any] = {
+                "title": (title or text).strip()[:100],
+                "categoryId": youtube_category_id or "17",
+                "privacy": youtube_privacy or "public",
+            }
+            post_input["metadata"] = {"youtube": youtube_meta}
 
         data = self._graphql(
             """
@@ -256,11 +272,16 @@ def publish_approved_posts(
         return results
 
     client = BufferClient()
+    service_by_channel = _channel_service_map(client)
+    youtube_category_id = os.getenv("BUFFER_YOUTUBE_CATEGORY_ID", "17")
+    youtube_privacy = os.getenv("BUFFER_YOUTUBE_PRIVACY", "public")
+
     for post in approved_posts:
         post_id = str(post.get("id", ""))
         event_title = str(post.get("event_title", ""))
         channel_ids = list(post.get("profile_ids") or default_profile_ids)
         video_url = str(post.get("video_url", "")).strip()
+        title = str(post.get("title") or post.get("event_title") or "").strip()
 
         if not channel_ids:
             results.append(
@@ -295,6 +316,10 @@ def publish_approved_posts(
                     video_url=video_url,
                     thumbnail_url=str(post.get("thumbnail_url", "")),
                     scheduled_at=str(post.get("scheduled_at", "")),
+                    service=service_by_channel.get(str(channel_id), ""),
+                    title=title,
+                    youtube_category_id=youtube_category_id,
+                    youtube_privacy=youtube_privacy,
                 )
                 results.append(
                     BufferPostResult(f"{post_id}@{channel_id}", event_title, "posted", response=response)
@@ -305,6 +330,21 @@ def publish_approved_posts(
                 )
 
     return results
+
+
+def _channel_service_map(client: "BufferClient") -> dict[str, str]:
+    """Map channel id -> service (e.g. youtube). Best-effort; empty on failure."""
+
+    try:
+        channels = client.channels()
+    except Exception:  # noqa: BLE001 - metadata enrichment is best-effort.
+        return {}
+    mapping: dict[str, str] = {}
+    for channel in channels:
+        channel_id = str(channel.get("id", ""))
+        if channel_id:
+            mapping[channel_id] = str(channel.get("service", "")).lower()
+    return mapping
 
 
 def _post_text(post: dict[str, Any]) -> str:

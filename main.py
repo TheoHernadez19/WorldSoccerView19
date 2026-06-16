@@ -56,41 +56,7 @@ SEARCH_QUERIES = [
     ),
 ]
 
-VIRAL_KEYWORDS = {
-    "world cup": 2.4,
-    "fifa": 1.8,
-    "emotional": 1.8,
-    "tears": 1.8,
-    "cried": 1.8,
-    "underdog": 1.8,
-    "shock": 1.7,
-    "stun": 1.6,
-    "historic": 1.5,
-    "fight": 1.5,
-    "brawl": 1.5,
-    "red card": 1.4,
-    "mistake": 1.4,
-    "own goal": 1.4,
-    "goalkeeper": 1.2,
-    "celebration": 1.4,
-    "controversy": 1.5,
-    "var": 1.3,
-    "transfer": 1.2,
-    "clause": 1.2,
-    "ban": 1.1,
-    "injury": 1.1,
-    "neymar": 1.0,
-    "messi": 1.0,
-    "ronaldo": 1.0,
-    "premier league": 0.9,
-    "real madrid": 0.9,
-    "barcelona": 0.9,
-    "manchester united": 0.9,
-    "liverpool": 0.8,
-    "arsenal": 0.8,
-    "chelsea": 0.8,
-    "mls": 0.7,
-}
+# Story scoring lives in scoring.py (World Cup-first keyword weights + team boosts).
 
 
 def main() -> int:
@@ -198,9 +164,17 @@ def run_scout(args: argparse.Namespace) -> int:
         },
     )
 
+    min_score = _review_min_score()
+    reached = [item for item in opportunities if item.opportunity_score >= min_score]
+
     print("Generated content opportunities:")
     for idx, item in enumerate(opportunities, 1):
-        print(f"{idx}. {item.event_title} ({item.opportunity_score}/10) - {item.posting_recommendation}")
+        flag = "REACHES YOU" if item.opportunity_score >= min_score else "below threshold"
+        print(f"{idx}. {item.event_title} ({item.opportunity_score}/10) - {item.posting_recommendation} [{flag}]")
+
+    print(f"\n{len(reached)}/{len(opportunities)} stories scored >= {min_score} and reached your review queue.")
+    if not reached:
+        print("Nothing cleared the threshold. Lower REVIEW_MIN_SCORE in .env to see more.")
 
     print("\nSaved files:")
     for label, path in outputs.items():
@@ -210,6 +184,13 @@ def run_scout(args: argparse.Namespace) -> int:
     if report_path is not None:
         print(f"\nReport: {report_path}")
     return 0
+
+
+def _review_min_score() -> float:
+    try:
+        return float(os.getenv("REVIEW_MIN_SCORE", "8.0"))
+    except (TypeError, ValueError):
+        return 8.0
 
 
 def run_publish(args: argparse.Namespace) -> int:
@@ -666,10 +647,16 @@ def search_with_gdelt(max_results_per_query: int) -> list[StorySource]:
 
 
 def rank_and_dedupe_stories(stories: list[StorySource]) -> list[StorySource]:
+    from scoring import is_excluded_sport
+
     seen: set[str] = set()
     ranked: list[StorySource] = []
+    excluded = 0
     for story in stories:
         if not story.title or not story.url:
+            continue
+        if is_excluded_sport(story.title, story.summary, story.tags):
+            excluded += 1
             continue
         key = _story_key(story)
         if key in seen:
@@ -677,23 +664,16 @@ def rank_and_dedupe_stories(stories: list[StorySource]) -> list[StorySource]:
         seen.add(key)
         story.score_hint = score_story(story)
         ranked.append(story)
+    if excluded:
+        print(f"Filtered out {excluded} non-soccer (e.g. cricket) stories.")
     ranked.sort(key=lambda story: story.score_hint, reverse=True)
     return ranked
 
 
 def score_story(story: StorySource) -> float:
-    text = f"{story.title} {story.summary} {' '.join(story.tags)}".lower()
-    score = 3.0
-    for keyword, weight in VIRAL_KEYWORDS.items():
-        if keyword in text:
-            score += weight
-    if any(tag.lower() == "world cup" for tag in story.tags):
-        score += 1.5
-    if any(word in text for word in ["last 24", "today", "breaking", "live"]):
-        score += 0.6
-    if any(word in text for word in ["analysis", "explained", "why"]):
-        score += 0.4
-    return round(min(score, 10.0), 1)
+    from scoring import score_story as _score_story
+
+    return _score_story(story)
 
 
 def save_raw_stories(stories: list[StorySource], raw_dir: str | Path, run_id: str) -> Path:
