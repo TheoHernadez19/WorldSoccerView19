@@ -382,18 +382,24 @@ def _approval_template(opportunities: list[ContentOpportunity], run_id: str) -> 
                 "approved": False,
                 "event_title": item.event_title,
                 "title": item.title,
-                "text": f"{item.caption}\n\n{' '.join(item.hashtags)}",
+                "caption": item.caption,
+                "hashtags": list(item.hashtags),
+                "script": item.voiceover_script,
+                "profile_ids": [],
                 "video_path": "",
                 "video_url": "",
-                "thumbnail_path": "",
-                "profile_ids": [],
+                "thumbnail_url": "",
+                "score": item.opportunity_score,
+                "copyright_risk": str(item.copyright_risk or "medium").lower(),
                 "scheduled_at": "",
             }
         )
     return {
         "instructions": (
-            "Set approved to true, add Buffer profile_ids, and provide either video_url "
-            "or video_path before running: python main.py publish --approval-file PATH"
+            "Review with: python main.py review. Generate videos with: python main.py generate. "
+            "Set approved to true and provide a public video_url (Buffer needs a reachable URL), "
+            "then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or "
+            "BUFFER_PROFILE_IDS in .env."
         ),
         "posts": posts,
     }

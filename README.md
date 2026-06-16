@@ -1,169 +1,251 @@
 # World Soccer View Automation
 
-Runnable Python automation for finding viral soccer stories, generating YouTube Shorts packages, saving everything for review, and publishing approved videos through Buffer.
+A mostly hands-off, copyright-safe short-form soccer content system. It scouts
+viral soccer stories, writes scripts, prepares vertical videos, builds approval
+files, and publishes approved posts through Buffer. Every step can also be run
+manually, and anything that could publish defaults to dry-run.
 
-## What It Does
+## Pipeline At A Glance
 
-- Searches the internet for soccer stories from the last 24 hours.
-- Prioritizes FIFA World Cup moments, emotional stories, fights, mistakes, celebrations, underdogs, unusual moments, transfer news, and controversies.
-- Generates Shorts-ready packages:
-  - Opportunity score
-  - Event title
-  - Source links
-  - What happened
-  - Why people care
-  - Viral potential
-  - Copyright risk and safer production plan
-  - Best content angle
-  - 3 hooks
-  - 30 second voiceover script
-  - YouTube Shorts title
-  - Caption
-  - Hashtags
-  - Posting recommendation
-- Saves Markdown reports, JSON data, raw source stories, and Buffer approval templates.
-- Posts only approved videos through Buffer.
+```
+scout  ->  review  ->  generate  ->  upload  ->  publish (dry-run)  ->  publish (--execute)
+```
+
+- **scout** - find + score viral soccer stories, write scripts, build the approval queue.
+- **review** - manually approve/reject/edit each post.
+- **generate** - build clean 9:16 text videos for approved posts (no copyrighted footage).
+- **upload** - upload generated videos to GitHub Releases and write public `video_url`s back.
+- **publish** - read the approval file and post approved items to Buffer. Dry-run by default.
+
+`run_daily.py` runs the whole thing. In manual mode it stops at the approval
+queue; in auto mode it auto-approves only high-scoring, low-copyright-risk
+stories, generates videos, and publishes.
 
 ## Files
 
-- `main.py` - CLI entry point for scouting, Buffer profile lookup, and publishing.
-- `youtube.py` - Content opportunity model, AI generation, fallback templates, and report saving.
-- `buffer.py` - Buffer API client and approved-post publisher.
-- `requirements.txt` - Python dependencies.
-- `README.md` - Setup and usage.
+- `main.py` - CLI: `scout`, `review`, `generate`, `upload`, `publish`, `profiles`.
+- `run_daily.py` - full daily pipeline (manual or auto).
+- `youtube.py` - content model, AI/fallback generation, report + approval output.
+- `review_queue.py` - interactive approval review.
+- `video_generator.py` - safe vertical video creation (Pillow + FFmpeg, or MoviePy).
+- `uploader.py` - upload videos to GitHub Releases for public `video_url`s.
+- `buffer.py` - Buffer GraphQL API client and publisher.
+- `requirements.txt` / `requirements-video.txt` - core and optional video deps.
 
-## Setup
+## Install
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+
+# Optional: only needed for `main.py generate` (video creation)
+pip install -r requirements-video.txt
 ```
 
-Create a `.env` file:
+The core system runs with no paid APIs. Tavily and OpenAI are optional
+enhancers; without them the scout uses GDELT, free RSS feeds, and built-in
+sample stories, plus template-based script generation.
+
+## Set Up `.env`
+
+Copy the example and fill in your Buffer details:
 
 ```bash
-# Optional but recommended for better source discovery
-TAVILY_API_KEY=your_tavily_key
+cp .env.example .env
+```
 
-# Optional but recommended for higher-quality scripts
-OPENAI_API_KEY=your_openai_key
-OPENAI_MODEL=gpt-4o-mini
-
-# Required only when publishing through Buffer.
-# Uses Buffer's GraphQL API (https://api.buffer.com). Generate a personal API key
-# at https://publish.buffer.com/settings/api and paste it below.
+```bash
+# Required only for publishing. Get a key at https://publish.buffer.com/settings/api
 BUFFER_ACCESS_TOKEN=your_buffer_api_key
-# Channel IDs (formerly "profile" IDs). Run `python main.py profiles` to list them.
 BUFFER_PROFILE_IDS=channel_id_1,channel_id_2
-# Optional. If blank, the first organization on the API key is used.
 BUFFER_ORGANIZATION_ID=
 
-# Optional defaults
-MAX_RESULTS_PER_QUERY=8
-MAX_OPPORTUNITIES=8
-OUTPUT_DIR=reports
-RAW_DIR=data/raw
+# Automation behavior
+AUTO_APPROVE_SCORE=8.5
+AUTO_PUBLISH=false
 ```
 
-If `TAVILY_API_KEY` is not set, the automation falls back to GDELT's public news API. If `OPENAI_API_KEY` is not set, it still runs and creates template-based opportunities from the discovered stories.
+## Commands
 
-## Run Daily Scouting
+### Scout
 
 ```bash
-python main.py scout
+python3 main.py scout
 ```
 
-Outputs:
+Outputs (per run id):
 
 - `data/raw/<run-id>-ranked-source-stories.json`
 - `reports/<run-id>-soccer-content-opportunities.json`
 - `reports/<run-id>-soccer-content-opportunities.md`
 - `reports/<run-id>-buffer-approval-template.json`
 
-You can control the run:
+### Review
 
 ```bash
-python main.py scout --max-results-per-query 10 --max-opportunities 8 --run-id 2026-06-16-daily
+python3 main.py review
 ```
 
-## Approve Videos For Buffer
+Interactive. For each post it shows the title, score, why it matters, hook, and
+script, then lets you choose: **A** approve, **R** reject, **S** skip,
+**E** edit script, **Q** quit. Decisions are saved back to the approval file.
+Defaults to the latest approval file in `reports/` (override with
+`--approval-file PATH`).
 
-Open the generated approval template:
+### Generate Videos
+
+```bash
+python3 main.py generate
+```
+
+For approved posts, generates a clean vertical (1080x1920) MP4 with a dark
+background, big headline, bullet points, animated caption pages, and a
+"World Soccer View" watermark. Videos go to `videos/` and a matching `.srt`
+subtitle file is written alongside. Uses only safe assets (text/graphics) - it
+never embeds copyrighted match footage. If video dependencies are missing it
+prints install instructions instead of crashing.
+
+### Upload Videos (public URLs)
+
+```bash
+python3 main.py upload            # uploads to GitHub Releases, writes video_url back
+python3 main.py upload --dry-run  # show the plan, upload nothing, change nothing
+```
+
+Buffer needs a publicly reachable `video_url`. This command uploads each post's
+local `video_path` to a GitHub Release (tag `wsv-media` by default) and writes
+the resulting public download URL into the approval file's `video_url`.
+
+Auth: uses the GitHub CLI (`gh`) if installed and authenticated, otherwise a
+`GITHUB_TOKEN` from `.env` (needs `repo` / `contents: write` scope). The
+repository must be **public** for Buffer to fetch the asset URL.
+
+### Dry-Run Publish (default)
+
+```bash
+python3 main.py publish --dry-run
+```
+
+Reads the approval file and shows exactly what would be posted for each
+`"approved": true` item. Publishing is **dry-run by default** - it will not call
+Buffer unless you pass `--execute`.
+
+### Real Publish
+
+```bash
+python3 main.py publish --execute
+```
+
+Posts approved items to Buffer. Each post needs a public `video_url` (see
+[Buffer notes](#notes-on-buffer)). Posts with only a local `video_path` are
+skipped with a clear message rather than failing.
+
+### List Buffer Channels
+
+```bash
+python3 main.py profiles
+```
+
+Lists your connected Buffer channels. Use the returned `id` values in
+`BUFFER_PROFILE_IDS` or in a post's `profile_ids`.
+
+## Daily Automation
+
+```bash
+python3 run_daily.py
+```
+
+- **Manual mode** (`AUTO_PUBLISH=false`, default): scouts and builds the approval
+  queue, then stops and prints how to review and dry-run publish. Nothing is
+  published automatically.
+- **Auto mode** (`AUTO_PUBLISH=true`): scouts, auto-approves only stories that
+  meet **all** of: score >= `AUTO_APPROVE_SCORE`, `copyright_risk` = low, a
+  script exists, and a video was generated (or a `video_url` is present). Then it
+  generates videos, uploads them to GitHub Releases for public URLs, and
+  publishes. Everything is logged to `data/run-daily-<run-id>.log`. If GitHub
+  upload credentials are missing, the upload step is skipped and posts without a
+  public URL are skipped at publish time (never force-posted).
+
+### Schedule With cron
+
+```cron
+0 8 * * * cd /path/to/WorldSoccerView19 && /path/to/WorldSoccerView19/.venv/bin/python run_daily.py >> data/cron.log 2>&1
+```
+
+### Schedule With GitHub Actions
+
+Add `.github/workflows/daily.yml` and set repository secrets
+(`BUFFER_ACCESS_TOKEN`, `BUFFER_PROFILE_IDS`, etc.):
+
+```yaml
+name: Daily Soccer Content
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r requirements-video.txt
+      - run: python3 run_daily.py
+        env:
+          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
+          BUFFER_PROFILE_IDS: ${{ secrets.BUFFER_PROFILE_IDS }}
+          BUFFER_ORGANIZATION_ID: ${{ secrets.BUFFER_ORGANIZATION_ID }}
+          AUTO_APPROVE_SCORE: "8.5"
+          AUTO_PUBLISH: "false"
+```
+
+Keep `AUTO_PUBLISH=false` until you have a step that hosts the generated videos
+at public URLs (Buffer requires a public `video_url`).
+
+## Approval File Format
+
+Each post in `reports/<run-id>-buffer-approval-template.json`:
 
 ```json
 {
   "id": "2026-06-16-daily-01",
   "approved": false,
-  "event_title": "Example story",
-  "title": "Example Shorts title",
-  "text": "Caption and hashtags",
+  "event_title": "",
+  "caption": "",
+  "hashtags": [],
+  "script": "",
+  "profile_ids": [],
   "video_path": "",
   "video_url": "",
-  "thumbnail_path": "",
-  "profile_ids": [],
+  "thumbnail_url": "",
+  "score": 0,
+  "copyright_risk": "low",
   "scheduled_at": ""
 }
 ```
 
-For each video you want to publish:
+## Safety And Copyright
 
-1. Set `approved` to `true`.
-2. Add a public `video_url` (Buffer's API needs a reachable URL; local `video_path` uploads are not supported). Optionally add a `thumbnail_url`.
-3. Add `profile_ids` (Buffer channel IDs), or set `BUFFER_PROFILE_IDS` in `.env`.
-4. Optionally set `scheduled_at` (ISO 8601). Leave it blank to post immediately.
+- Never reposts copyrighted match clips or broadcast footage.
+- Generated videos use only text cards, bullet points, captions, and a
+  watermark - original, transformative content.
+- Nothing publishes unless `approved: true`, or (in auto mode) the story passes
+  the score + low-risk + script + video checks.
+- `--dry-run` is always supported and is the publish default.
 
-Run a dry run first:
+## Notes On Buffer
 
-```bash
-python main.py publish --approval-file reports/<run-id>-buffer-approval-template.json --dry-run
-```
+This integration uses Buffer's GraphQL API (`https://api.buffer.com`) with a
+personal API key in `BUFFER_ACCESS_TOKEN`. Buffer's legacy REST API
+(`api.bufferapp.com/1`) is deprecated and no longer issues working tokens.
 
-Publish approved posts:
-
-```bash
-python main.py publish --approval-file reports/<run-id>-buffer-approval-template.json
-```
-
-## List Buffer Channels
-
-```bash
-python main.py profiles
-```
-
-Use the returned channel `id` values in `BUFFER_PROFILE_IDS` or inside an approval file.
-
-## Schedule It Daily
-
-Cron example for 8 AM local time:
-
-```cron
-0 8 * * * cd /path/to/WorldSoccerView19 && /path/to/WorldSoccerView19/.venv/bin/python main.py scout >> logs/scout.log 2>&1
-```
-
-Create the `logs` directory before enabling the cron job:
-
-```bash
-mkdir -p logs
-```
-
-## Copyright-Safe Production Guidance
-
-For World Cup or major-event clips, avoid direct reposts of broadcast footage unless you have rights. The generated reports intentionally suggest transformative formats:
-
-- Player photo plus voiceover
-- Match stat card
-- Map and country context
-- Timeline graphic
-- Tactical board animation
-- Headline collage with commentary
-- Historical comparison
-- Opinion or educational explainer
-
-This keeps the account focused on original content and lowers takedown risk.
-
-## Notes On Buffer Video Posting
-
-This integration uses Buffer's GraphQL API (`https://api.buffer.com`), authenticated with a personal API key in `BUFFER_ACCESS_TOKEN`. Buffer's legacy REST API (`api.bufferapp.com/1`) is deprecated and no longer issues working tokens.
-
-Video posts require a publicly reachable `video_url` (with an optional `thumbnail_url`). The GraphQL API does not accept local file uploads, so a `video_path` without a `video_url` will be rejected with a clear error. Upload the video to a public asset URL and use `video_url` in the approval template.
+- If Buffer returns 401, you'll see:
+  "Buffer authentication failed. Regenerate your API key at
+  publish.buffer.com/settings/api and update .env."
+- Video posts require a publicly reachable `video_url` (optional
+  `thumbnail_url`). The API does not accept local file uploads, so generated
+  local MP4s must be uploaded somewhere public and referenced via `video_url`.
+- The API token is read from `.env` and is never printed in logs.

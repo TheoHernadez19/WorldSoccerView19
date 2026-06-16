@@ -75,8 +75,8 @@ class BufferClient:
         )
         if response.status_code == 401:
             raise BufferError(
-                "Buffer rejected the API key (401 Unauthorized). Generate a personal API key at "
-                "https://publish.buffer.com/settings/api and set it as BUFFER_ACCESS_TOKEN."
+                "Buffer authentication failed. Regenerate your API key at "
+                "publish.buffer.com/settings/api and update .env."
             )
         response.raise_for_status()
         payload = response.json()
@@ -226,17 +226,30 @@ def publish_approved_posts(
 
     if dry_run:
         for post in approved_posts:
+            video_url = str(post.get("video_url", "")).strip()
+            channel_ids = post.get("profile_ids") or default_profile_ids
+            if video_url:
+                note = "ready to publish"
+            elif str(post.get("video_path", "")).strip():
+                note = (
+                    "NOT publishable yet: Buffer needs a public video_url. "
+                    "Upload the generated local video to a public URL and set video_url."
+                )
+            else:
+                note = "NOT publishable yet: no video_url or video_path."
             results.append(
                 BufferPostResult(
                     post_id=str(post.get("id", "")),
                     event_title=str(post.get("event_title", "")),
                     status="dry_run",
                     response={
-                        "text": post.get("text", ""),
-                        "channel_ids": post.get("profile_ids") or default_profile_ids,
-                        "video_url": post.get("video_url", ""),
+                        "text": _post_text(post),
+                        "channel_ids": channel_ids,
+                        "video_url": video_url,
                         "video_path": post.get("video_path", ""),
+                        "thumbnail_url": post.get("thumbnail_url", ""),
                         "scheduled_at": post.get("scheduled_at", ""),
+                        "note": note,
                     },
                 )
             )
@@ -247,6 +260,8 @@ def publish_approved_posts(
         post_id = str(post.get("id", ""))
         event_title = str(post.get("event_title", ""))
         channel_ids = list(post.get("profile_ids") or default_profile_ids)
+        video_url = str(post.get("video_url", "")).strip()
+
         if not channel_ids:
             results.append(
                 BufferPostResult(
@@ -258,13 +273,26 @@ def publish_approved_posts(
             )
             continue
 
+        if not video_url:
+            results.append(
+                BufferPostResult(
+                    post_id,
+                    event_title,
+                    "skipped",
+                    error=(
+                        "Buffer needs a public video_url. Upload the generated local video to a "
+                        "public URL and set video_url before publishing."
+                    ),
+                )
+            )
+            continue
+
         for channel_id in channel_ids:
             try:
                 response = client.create_post(
-                    text=str(post.get("text", "")),
+                    text=_post_text(post),
                     channel_id=str(channel_id),
-                    video_url=str(post.get("video_url", "")),
-                    video_path=str(post.get("video_path", "")),
+                    video_url=video_url,
                     thumbnail_url=str(post.get("thumbnail_url", "")),
                     scheduled_at=str(post.get("scheduled_at", "")),
                 )
@@ -277,6 +305,22 @@ def publish_approved_posts(
                 )
 
     return results
+
+
+def _post_text(post: dict[str, Any]) -> str:
+    """Build post text from an approval entry (new caption+hashtags or legacy text)."""
+
+    text = str(post.get("text", "")).strip()
+    if text:
+        return text
+    caption = str(post.get("caption", "")).strip()
+    hashtags = post.get("hashtags") or []
+    if isinstance(hashtags, list):
+        tag_line = " ".join(str(tag).strip() for tag in hashtags if str(tag).strip())
+    else:
+        tag_line = str(hashtags).strip()
+    parts = [part for part in (caption, tag_line) if part]
+    return "\n\n".join(parts)
 
 
 def _profile_ids_from_env() -> list[str]:

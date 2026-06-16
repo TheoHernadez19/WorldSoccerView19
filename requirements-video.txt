@@ -1,0 +1,8 @@
+# Optional dependencies for `python3 main.py generate` (video creation).
+# Install with: pip install -r requirements-video.txt
+#
+# Pillow renders the frames; imageio-ffmpeg bundles an FFmpeg binary so you do
+# not need a system FFmpeg install. MoviePy is an optional alternative backend.
+pillow>=10.0.0
+imageio-ffmpeg>=0.4.9
+# moviepy>=2.0.0
