@@ -172,6 +172,10 @@ def run_scout(args: argparse.Namespace) -> int:
     print("\nSaved files:")
     for label, path in outputs.items():
         print(f"- {label}: {path}")
+
+    report_path = outputs.get("markdown")
+    if report_path is not None:
+        print(f"\nReport: {report_path}")
     return 0
 
 
@@ -215,9 +219,167 @@ def run_profiles() -> int:
 
 
 def discover_stories(max_results_per_query: int) -> list[StorySource]:
+    import requests
+
     if os.getenv("TAVILY_API_KEY"):
-        return search_with_tavily(max_results_per_query)
-    return search_with_gdelt(max_results_per_query)
+        try:
+            return search_with_tavily(max_results_per_query)
+        except requests.exceptions.HTTPError as exc:
+            if _is_rate_limited(exc):
+                print("Tavily returned 429 Too Many Requests. Falling back to free sources.")
+                return discover_fallback_stories(max_results_per_query)
+            raise
+
+    try:
+        return search_with_gdelt(max_results_per_query)
+    except requests.exceptions.HTTPError as exc:
+        if _is_rate_limited(exc):
+            print("GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.")
+            return discover_fallback_stories(max_results_per_query)
+        raise
+
+
+def _is_rate_limited(exc: Exception) -> bool:
+    """Return True when an HTTPError represents a 429 Too Many Requests response."""
+
+    response = getattr(exc, "response", None)
+    return response is not None and getattr(response, "status_code", None) == 429
+
+
+def discover_fallback_stories(max_results_per_query: int) -> list[StorySource]:
+    """No-key fallback used when primary providers are rate limited.
+
+    Tries free public RSS feeds first, then a built-in set of sample soccer
+    stories so the run still produces a report without any paid API.
+    """
+
+    stories = search_with_rss(max_results_per_query)
+    if stories:
+        return stories
+
+    print("RSS feeds unavailable. Using built-in sample soccer stories.")
+    return sample_soccer_stories()
+
+
+def search_with_rss(max_results_per_query: int) -> list[StorySource]:
+    """Pull recent soccer headlines from free, no-key RSS feeds."""
+
+    import requests
+    from xml.etree import ElementTree
+    from youtube import StorySource
+
+    feeds = [
+        ("https://feeds.bbci.co.uk/sport/football/rss.xml", ["Football", "International"]),
+        ("https://www.skysports.com/rss/12040", ["Football", "Transfers"]),
+        ("https://www.espn.com/espn/rss/soccer/news", ["Soccer", "International"]),
+    ]
+
+    stories: list[StorySource] = []
+    for feed_url, tags in feeds:
+        try:
+            response = requests.get(
+                feed_url,
+                timeout=30,
+                headers={"User-Agent": "WorldSoccerView/1.0 (+https://worldsoccerview.example)"},
+            )
+            response.raise_for_status()
+            root = ElementTree.fromstring(response.content)
+        except Exception as exc:  # noqa: BLE001 - any feed failure should be skipped gracefully.
+            print(f"Skipping RSS feed {feed_url}: {exc}")
+            continue
+
+        added = 0
+        for item in root.iter("item"):
+            if added >= max_results_per_query:
+                break
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            if not title or not link:
+                continue
+            stories.append(
+                StorySource(
+                    title=title,
+                    url=link,
+                    source=_domain(link),
+                    published_at=(item.findtext("pubDate") or "").strip(),
+                    summary=(item.findtext("description") or "").strip(),
+                    query="rss-fallback",
+                    tags=list(tags),
+                )
+            )
+            added += 1
+
+    return stories
+
+
+def sample_soccer_stories() -> list[StorySource]:
+    """Built-in offline sample stories so a report can always be produced."""
+
+    from youtube import StorySource
+
+    samples = [
+        (
+            "World Cup underdog stuns favorites with late winner",
+            "https://example.com/world-cup-underdog-late-winner",
+            "A World Cup underdog scored a dramatic late winner, sparking emotional celebrations and a viral upset moment.",
+            ["World Cup", "Underdog", "Emotional"],
+        ),
+        (
+            "Controversial VAR decision overturns goal in Champions League clash",
+            "https://example.com/champions-league-var-controversy",
+            "A late VAR review overturned a goal in a Champions League match, igniting controversy and heated fan debate.",
+            ["Champions League", "Controversy", "VAR"],
+        ),
+        (
+            "Premier League shock transfer as star activates release clause",
+            "https://example.com/premier-league-release-clause-transfer",
+            "A Premier League star reportedly triggered a release clause, setting up a shock transfer move and major fan reaction.",
+            ["Premier League", "Transfers"],
+        ),
+        (
+            "Goalkeeper howler gifts opponents an own-goal style winner",
+            "https://example.com/goalkeeper-mistake-winner",
+            "A goalkeeper mistake led to a decisive goal, becoming an instant talking point and highlight-reel moment.",
+            ["Mistakes", "Viral"],
+        ),
+        (
+            "Emotional retirement tribute brings players to tears",
+            "https://example.com/emotional-retirement-tribute",
+            "A beloved player received an emotional tribute, with teammates and fans in tears during a heartfelt send-off.",
+            ["Emotional", "International"],
+        ),
+        (
+            "La Liga clash erupts after red card and touchline fight",
+            "https://example.com/la-liga-red-card-fight",
+            "A La Liga match boiled over with a red card and a touchline confrontation, fueling controversy and viral clips.",
+            ["La Liga", "Controversy", "Mistakes"],
+        ),
+        (
+            "MLS wonder goal celebration goes viral overnight",
+            "https://example.com/mls-wonder-goal-celebration",
+            "An MLS wonder goal and creative celebration went viral, drawing millions of views and global attention.",
+            ["MLS", "Viral", "Celebration"],
+        ),
+        (
+            "Bundesliga and Serie A linked in surprise transfer saga",
+            "https://example.com/bundesliga-serie-a-transfer-saga",
+            "A surprise transfer saga linking Bundesliga and Serie A clubs developed quickly, sparking speculation and debate.",
+            ["Bundesliga", "Serie A", "Transfers"],
+        ),
+    ]
+
+    return [
+        StorySource(
+            title=title,
+            url=url,
+            source=_domain(url),
+            published_at=datetime.now(timezone.utc).isoformat(),
+            summary=summary,
+            query="sample-fallback",
+            tags=list(tags),
+        )
+        for title, url, summary, tags in samples
+    ]
 
 
 def search_with_tavily(max_results_per_query: int) -> list[StorySource]:
