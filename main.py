@@ -11,8 +11,13 @@ import sys
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlparse
+
+if TYPE_CHECKING:
+    # Type-checking only: avoids eagerly importing youtube (and requests) at runtime,
+    # which would break the friendly "missing dependency" handling in main().
+    from youtube import StorySource
 
 try:
     from dotenv import load_dotenv
