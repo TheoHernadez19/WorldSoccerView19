@@ -279,13 +279,29 @@ Anything you drop into `assets/clips/` and `assets/images/` is used first.
 PEXELS_API_KEY=...   # https://www.pexels.com/api/ (free)
 ```
 
-**Music:** drop royalty-free tracks into `assets/music/` (used automatically,
-ducked under the voice). Tune with `MUSIC_VOLUME` / `MUSIC_FILE`.
+**Music (tiered by story type):** drop royalty-free tracks into the matching
+`assets/music/<tier>/` folder. The generator auto-picks a track by the story's
+tier and ducks it under the voice (voice 100%, music ~15-20%).
+
+- `assets/music/tier1/` - World Cup / Club World Cup / international (Brazilian / cinematic phonk, energy 8)
+- `assets/music/tier2/` - shock upsets / underdogs / historic (dark / aggressive phonk, energy 9)
+- `assets/music/tier3/` - transfers / Fabrizio / breaking news (fast trap, energy 7)
+- `assets/music/tier4/` - player stories / legacies / comebacks / injuries (emotional / piano trap, energy 6)
+
+Tracks placed directly in `assets/music/` are used as a fallback for any tier.
 
 ```bash
-MUSIC_VOLUME=0.12
-# MUSIC_FILE=assets/music/track.mp3
+MUSIC_VOLUME=0.18
+# MUSIC_FILE=assets/music/track.mp3   # pin one track for all videos
 ```
+
+### Video Style
+
+Football storytelling with football-edit pacing - not documentary, not
+slideshow. A dramatic hook in the first ~3 seconds (over footage), voiceover
+that starts immediately, and a **new visual every ~1.7 seconds** (footage,
+photos, score graphics) cycling through your b-roll. Hook/score/end render as
+overlays over footage; static cards are only a no-media fallback. Up to 60s.
 
 > Copyright note: do **not** use copyrighted "trending" songs or clips - they
 > cause YouTube Content ID claims/strikes and defeat this project's

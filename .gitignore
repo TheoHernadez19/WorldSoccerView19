@@ -22,10 +22,12 @@ assets/music/*
 !assets/clips/.gitkeep
 !assets/images/.gitkeep
 !assets/music/.gitkeep
-!assets/music/tier1/.gitkeep
-!assets/music/tier2/.gitkeep
-!assets/music/tier3/.gitkeep
-!assets/music/tier4/.gitkeep
+!assets/music/world_cup/.gitkeep
+!assets/music/shock_upset/.gitkeep
+!assets/music/underdog/.gitkeep
+!assets/music/transfer/.gitkeep
+!assets/music/player_story/.gitkeep
+!assets/music/general/.gitkeep
 
 # Generated data/reports (keep the folders)
 data/raw/*

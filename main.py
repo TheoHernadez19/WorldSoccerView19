@@ -82,6 +82,10 @@ def main() -> int:
             return run_generate(args)
         if args.command == "upload":
             return run_upload(args)
+        if args.command == "music":
+            return run_music(args)
+        if args.command == "assets":
+            return run_assets(args)
         return run_scout(args)
     except ModuleNotFoundError as exc:
         if exc.name in {"requests", "dotenv"}:
@@ -130,6 +134,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     subparsers.add_parser("profiles", help="List connected Buffer channels (formerly profiles)")
+    subparsers.add_parser("music", help="Show music folder status (tracks per category)")
+    subparsers.add_parser("assets", help="Show media + music asset status")
     return parser
 
 
@@ -423,6 +429,54 @@ def run_profiles() -> int:
                 indent=2,
             )
         )
+    return 0
+
+
+def run_music(args: argparse.Namespace) -> int:
+    import music
+
+    status = music.folder_status()
+    total = sum(status.values())
+    print("World Soccer View music library (assets/music/)")
+    print("-" * 48)
+    for category, count in status.items():
+        marker = "  (EMPTY - add tracks)" if count == 0 else ""
+        print(f"  {category:<14} {count} track(s){marker}")
+    print("-" * 48)
+    print(f"Total tracks      : {total}")
+    print(f"Supported types   : {', '.join(music.SUPPORTED_EXTS)}")
+    print(f"MUSIC_VOLUME      : {music.music_volume()}  (voice stays at 100%)")
+    empty = [c for c, n in status.items() if n == 0]
+    if empty:
+        print(f"\nEmpty folders     : {', '.join(empty)}")
+        print("Drop royalty-free football-edit tracks (phonk/trap) into those folders.")
+    if total == 0:
+        print("\nNote: with no tracks, videos generate WITHOUT music (voice + footage only).")
+    return 0
+
+
+def run_assets(args: argparse.Namespace) -> int:
+    import music
+    from video_generator import _list_assets, _list_images, dependencies_available
+
+    assets_dir = Path("assets")
+    clips, _ = _list_assets(assets_dir)
+    images = _list_images(assets_dir)
+
+    print("World Soccer View assets")
+    print("-" * 48)
+    print(f"  Video b-roll (assets/clips/) : {len(clips)} file(s)")
+    print(f"  Photos (assets/images/)      : {len(images)} file(s)")
+    print("  Music (assets/music/):")
+    for category, count in music.folder_status(assets_dir).items():
+        marker = "  (empty)" if count == 0 else ""
+        print(f"    - {category:<14} {count} track(s){marker}")
+    print("-" * 48)
+    print("Capabilities:")
+    print(f"  video deps (pillow+ffmpeg) : {'yes' if dependencies_available() else 'no (pip install -r requirements-video.txt)'}")
+    print(f"  ElevenLabs voice key       : {'set' if os.getenv('ELEVENLABS_API_KEY') else 'not set (uses macOS say)'}")
+    print(f"  Pexels b-roll key          : {'set' if os.getenv('PEXELS_API_KEY') else 'not set (uses cinematic fallback)'}")
+    print(f"  MUSIC_VOLUME               : {music.music_volume()}")
     return 0
 
 

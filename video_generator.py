@@ -31,6 +31,8 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import music
+
 # Voiceover defaults (override in .env). Samantha is the clearest built-in US
 # narration voice; install "Ava"/"Zoe (Premium)" in System Settings > Accessibility
 # > Spoken Content for an even more natural, trending-style voice and set it here.
@@ -233,15 +235,20 @@ def generate_video(
         # Background media: local assets + royalty-free Pexels footage/photos.
         backgrounds, media_note = _gather_media(spec, Path(assets_dir))
 
-        # Football-edit pacing: a new visual every ~1.7s (<=2s), captions chunked short.
-        beats = _build_beats(hook, spec.script, captions, scoreline, voice_seconds, bool(backgrounds))
+        # Music category drives both the track choice and the visual pacing.
+        category = music.detect_category(spec)
+        beat_target, beat_max = music.beat_pacing(category)
+        music_path = music.select_music_for_story(spec, assets_dir)
+
+        # Football-edit pacing: a new visual every beat (<= category max), captions short.
+        beats = _build_beats(
+            hook, spec.script, captions, scoreline, voice_seconds, bool(backgrounds), beat_target, beat_max
+        )
         total = sum(b["duration"] for b in beats)
         _write_srt(output.with_suffix(".srt"), beats)
 
         scene_renders = _prepare_scene_renders(spec, beats, backgrounds, tmp)
 
-        _, music_files = _list_assets(Path(assets_dir))
-        music_path = _select_music_tiered(Path(assets_dir), _music_tier(spec), music_files)
         # Voice starts immediately (no lead silence) for football-edit energy.
         audio_path = _build_audio(ffmpeg, total, voice_path, music_path, 0.0, tmp / "audio.m4a")
 
@@ -250,9 +257,12 @@ def generate_video(
         clip_used = any(r["is_video"] for r in scene_renders)
         assets_used: list[str] = []
         assets_used.append(f"voiceover: {voice_engine}")
-        assets_used.append(f"music: {music_path.name} (tier {_music_tier(spec)})" if music_path else "music: none")
+        assets_used.append(
+            f"music: {music_path.name} (category: {category})" if music_path
+            else f"music: none (add tracks to assets/music/{category}/)"
+        )
         assets_used.append(media_note)
-        assets_used.append(f"pacing: {len(beats)} beats, ~{round(total / max(1, len(beats)), 1)}s each")
+        assets_used.append(f"pacing: {len(beats)} beats, ~{round(total / max(1, len(beats)), 1)}s each ({category})")
 
         return GenerationResult(
             output=output,
@@ -355,11 +365,14 @@ def _build_beats(
     scoreline: str,
     voice_seconds: float | None,
     media_available: bool,
+    beat_target: float = BEAT_TARGET,
+    beat_max: float = BEAT_MAX,
 ) -> list[dict]:
-    """Plan fast football-edit beats: a new visual every ~1.7s (<=2s).
+    """Plan fast football-edit beats: a new visual every beat (<= beat_max).
 
     Returns ordered beats of kind hook/caption/score/end, each with a short
     on-screen text and a duration. The voiceover (if any) sets the total length.
+    Beat speed comes from the music category (faster for shock/world cup).
     """
 
     import math
@@ -371,12 +384,12 @@ def _build_beats(
     if voice_seconds and voice_seconds > 1:
         total = voice_seconds + 1.0
     else:
-        total = len(chunks) * BEAT_TARGET + HOOK_SECONDS
+        total = len(chunks) * beat_target + HOOK_SECONDS
     total = max(MIN_DURATION, min(MAX_DURATION, total))
 
-    num_beats = max(8, int(round(total / BEAT_TARGET)))
-    if total / num_beats > BEAT_MAX:
-        num_beats = int(math.ceil(total / BEAT_MAX))
+    num_beats = max(8, int(round(total / beat_target)))
+    if total / num_beats > beat_max:
+        num_beats = int(math.ceil(total / beat_max))
     beat_dur = round(total / num_beats, 3)
 
     hook_beats = max(1, int(round(HOOK_SECONDS / beat_dur)))
@@ -934,64 +947,10 @@ def _encode_scenes(
 # ---------------------------------------------------------------------------
 
 
-MUSIC_EXTS = ("*.mp3", "*.m4a", "*.wav", "*.aac", "*.ogg")
-
-# Content tier -> music style (drop royalty-free tracks into assets/music/<tier>):
-#   tier1: World Cup / Club World Cup / international  -> Brazilian/cinematic phonk (energy 8)
-#   tier2: shock upsets / underdogs / historic moments -> dark/aggressive phonk   (energy 9)
-#   tier3: transfers / Fabrizio / breaking news        -> fast trap               (energy 7)
-#   tier4: player stories / legacies / comebacks/injury -> emotional/piano trap    (energy 6)
-TIER1_TERMS = ("world cup", "club world cup", "international", "fifa")
-TIER2_TERMS = ("shock", "upset", "stun", "underdog", "historic", "history", "miracle", "comeback")
-TIER3_TERMS = ("transfer", "fabrizio", "signing", "deal", "medical", "here we go", "breaking")
-TIER4_TERMS = ("injury", "injured", "legacy", "retire", "return", "emotional", "tears")
-
-
-def _music_tier(spec: VideoSpec) -> str:
-    text = " ".join(
-        [spec.hook or "", spec.title or "", spec.script or "", " ".join(spec.hashtags or [])]
-    ).lower()
-    if any(t in text for t in TIER2_TERMS):
-        return "tier2"
-    if any(t in text for t in TIER1_TERMS):
-        return "tier1"
-    if any(t in text for t in TIER3_TERMS):
-        return "tier3"
-    if any(t in text for t in TIER4_TERMS):
-        return "tier4"
-    return "tier1"
-
-
-def _select_music_tiered(assets_dir: Path, tier: str, music_files: list[Path]) -> Path | None:
-    """Pick a track: MUSIC_FILE env, else the tier subfolder, else assets/music root."""
-
-    pinned = os.getenv("MUSIC_FILE", "").strip()
-    if pinned and Path(pinned).exists():
-        return Path(pinned)
-
-    tier_dir = assets_dir / "music" / tier
-    if tier_dir.exists():
-        tier_tracks: list[Path] = []
-        for ext in MUSIC_EXTS:
-            tier_tracks.extend(sorted(tier_dir.glob(ext)))
-        if tier_tracks:
-            return tier_tracks[0]
-    return music_files[0] if music_files else None
-
-
 def _music_volume(has_voice: bool) -> float:
-    """Background music volume; ducked under voiceover. Override with MUSIC_VOLUME.
+    """Background music volume; ducked under voiceover (voice stays at 100%)."""
 
-    Mix target: voice 100%, music ~15-20% so narration is always clear.
-    """
-
-    env = os.getenv("MUSIC_VOLUME", "").strip()
-    if env:
-        try:
-            return float(env)
-        except ValueError:
-            pass
-    return 0.18 if has_voice else 0.35
+    return music.music_volume() if has_voice else max(0.30, music.music_volume() * 2)
 
 
 def _list_images(assets_dir: Path) -> list[Path]:
