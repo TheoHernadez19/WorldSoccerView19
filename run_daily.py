@@ -86,7 +86,7 @@ def main() -> int:
             logger.log("Dry-run publish with: python3 main.py publish --dry-run")
             return 0
 
-        logger.log("[2/4] Auto-approving high-scoring, low-copyright-risk stories...")
+        logger.log("[2/5] Auto-approving high-scoring, low-copyright-risk stories...")
         approved_count = _auto_approve(approval_file, auto_approve_score, logger)
         if approved_count == 0:
             logger.log("Nothing met the auto-approval bar. Stopping (nothing to publish).")

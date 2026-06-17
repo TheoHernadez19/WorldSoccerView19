@@ -23,6 +23,7 @@ macOS ``say`` is used for voiceover when available (optional).
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -30,13 +31,27 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+# Voiceover defaults (override in .env). Samantha is the clearest built-in US
+# narration voice; install "Ava"/"Zoe (Premium)" in System Settings > Accessibility
+# > Spoken Content for an even more natural, trending-style voice and set it here.
+DEFAULT_VOICEOVER_VOICE = "Samantha"
+DEFAULT_VOICEOVER_RATE = "188"
+
+# ElevenLabs (preferred when ELEVENLABS_API_KEY is set). Default voice "Adam".
+ELEVENLABS_TTS_URL = "https://api.elevenlabs.io/v1/text-to-speech"
+DEFAULT_ELEVENLABS_VOICE_ID = "pNInz6obpgDQGcFmaJgB"  # Adam
+DEFAULT_ELEVENLABS_MODEL = "eleven_multilingual_v2"
+
 WIDTH = 1080
 HEIGHT = 1920
 FPS = 24
 MIN_DURATION = 30.0
-MAX_DURATION = 45.0
-HOOK_SECONDS = 2.0
-ENDCARD_SECONDS = 1.6
+MAX_DURATION = 60.0
+# Football-edit pacing: a new visual at least this often (never static > ~2s).
+BEAT_TARGET = 1.7
+BEAT_MAX = 2.0
+HOOK_SECONDS = 3.0
+ENDCARD_SECONDS = 1.4
 WATERMARK = "World Soccer View"
 
 BACKGROUND_TOP = (10, 16, 28)
@@ -209,45 +224,113 @@ def generate_video(
     if _contains_internal_metadata([hook, takeaway, matchup, scoreline, *captions]):
         raise VideoMetadataError("Blocked internal review metadata from appearing in video.")
 
-    # Audio: voiceover (optional) + background music (optional).
-    clips, music_files = _list_assets(Path(assets_dir))
     tmp = Path(tempfile.mkdtemp(prefix="wsv-video-"))
     try:
-        voice_path = _synthesize_voice(spec.script, tmp / "voice", ffmpeg) if spec.script else None
+        # Voiceover: ElevenLabs (if configured) else macOS `say`. Starts immediately.
+        voice_path, voice_engine = _make_voice(spec.script, tmp, ffmpeg)
         voice_seconds = _media_duration(ffmpeg, voice_path) if voice_path else None
 
-        scenes = _build_scenes(hook, captions, matchup, scoreline, voice_seconds)
-        total = sum(s["duration"] for s in scenes)
+        # Background media: local assets + royalty-free Pexels footage/photos.
+        backgrounds, media_note = _gather_media(spec, Path(assets_dir))
 
-        frame_paths = _render_scenes(spec, scenes, tmp)
-        _write_srt(output.with_suffix(".srt"), scenes)
+        # Football-edit pacing: a new visual every ~1.7s (<=2s), captions chunked short.
+        beats = _build_beats(hook, spec.script, captions, scoreline, voice_seconds, bool(backgrounds))
+        total = sum(b["duration"] for b in beats)
+        _write_srt(output.with_suffix(".srt"), beats)
 
-        music_path = Path(music_files[0]) if music_files else None
-        audio_path = _build_audio(ffmpeg, total, voice_path, music_path, HOOK_SECONDS, tmp / "audio.m4a")
+        scene_renders = _prepare_scene_renders(spec, beats, backgrounds, tmp)
 
-        _encode(ffmpeg, frame_paths, scenes, audio_path, total, output)
+        _, music_files = _list_assets(Path(assets_dir))
+        music_path = _select_music_tiered(Path(assets_dir), _music_tier(spec), music_files)
+        # Voice starts immediately (no lead silence) for football-edit energy.
+        audio_path = _build_audio(ffmpeg, total, voice_path, music_path, 0.0, tmp / "audio.m4a")
 
+        _encode_scenes(ffmpeg, scene_renders, audio_path, tmp, output)
+
+        clip_used = any(r["is_video"] for r in scene_renders)
         assets_used: list[str] = []
-        if voice_path:
-            assets_used.append("voiceover (macOS say)")
-        if music_path:
-            assets_used.append(f"music: {music_path.name}")
-        if not music_path and not voice_path:
-            assets_used.append("silent track")
-        assets_used.append("cinematic generated background (no clips found)" if not clips
-                           else f"clips available: {len(clips)} (graphic background used)")
+        assets_used.append(f"voiceover: {voice_engine}")
+        assets_used.append(f"music: {music_path.name} (tier {_music_tier(spec)})" if music_path else "music: none")
+        assets_used.append(media_note)
+        assets_used.append(f"pacing: {len(beats)} beats, ~{round(total / max(1, len(beats)), 1)}s each")
 
         return GenerationResult(
             output=output,
             srt=output.with_suffix(".srt"),
-            scenes=len(scenes),
+            scenes=len(beats),
             voice_used=bool(voice_path),
             music_used=bool(music_path),
-            clip_used=False,
+            clip_used=clip_used,
             assets_used=assets_used,
         )
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _make_voice(script: str, tmp: Path, ffmpeg: str) -> tuple[Path | None, str]:
+    """Return (voice_path, engine_label). Prefers ElevenLabs, falls back to say."""
+
+    if not script:
+        return None, "none"
+    eleven = _synthesize_voice_elevenlabs(script, tmp / "voice_el", ffmpeg)
+    if eleven:
+        return eleven, "ElevenLabs"
+    voice = os.getenv("VOICEOVER_VOICE", DEFAULT_VOICEOVER_VOICE)
+    rate = os.getenv("VOICEOVER_RATE", DEFAULT_VOICEOVER_RATE)
+    say = _synthesize_voice(script, tmp / "voice", ffmpeg, voice, rate)
+    if say:
+        return say, f"macOS say ({voice})"
+    return None, "none (TTS unavailable - silent)"
+
+
+def _gather_media(spec: VideoSpec, assets_dir: Path) -> tuple[list[Path], str]:
+    """Collect background media: local assets first, then royalty-free Pexels."""
+
+    local_clips, _ = _list_assets(assets_dir)
+    local_images = _list_images(assets_dir)
+    media: list[Path] = [*local_clips, *local_images]
+    note_parts = []
+    if media:
+        note_parts.append(f"{len(local_clips)} local clip(s), {len(local_images)} local photo(s)")
+
+    fetched: list[Path] = []
+    try:
+        import media_fetcher
+
+        if media_fetcher.have_pexels_key():
+            fetched = media_fetcher.fetch_broll(
+                _media_queries(spec), out_dir=assets_dir, max_videos=9, max_photos=6
+            )
+            media = [*media, *[p for p in fetched if p not in media]]
+    except Exception:  # noqa: BLE001 - fetching is best-effort.
+        fetched = []
+
+    if fetched:
+        note_parts.append(f"{len(fetched)} royalty-free Pexels file(s)")
+    if not media:
+        note_parts.append("cinematic generated background (add PEXELS_API_KEY or assets/clips for footage)")
+    return media, "; ".join(note_parts)
+
+
+def _media_queries(spec: VideoSpec) -> list[str]:
+    # Varied so the edit changes look every beat: crowds, players, action, atmosphere.
+    queries = [
+        "soccer stadium crowd",
+        "football fans celebrating",
+        "football match action",
+        "soccer player close up",
+        "goalkeeper save",
+        "football crowd cheering",
+        "soccer ball net goal",
+        "stadium lights night",
+        "football trophy",
+        "soccer celebration",
+    ]
+    if spec.home_team:
+        queries.insert(0, f"{spec.home_team} football")
+    if spec.away_team:
+        queries.insert(1, f"{spec.away_team} football")
+    return queries
 
 
 # ---------------------------------------------------------------------------
@@ -265,56 +348,62 @@ def _contains_internal_metadata(texts: list[str]) -> bool:
 # ---------------------------------------------------------------------------
 
 
-def _build_scenes(
+def _build_beats(
     hook: str,
+    script: str,
     captions: list[str],
-    matchup: str,
     scoreline: str,
     voice_seconds: float | None,
+    media_available: bool,
 ) -> list[dict]:
-    """Plan ordered scenes with durations. Voice (if any) covers the body."""
+    """Plan fast football-edit beats: a new visual every ~1.7s (<=2s).
+
+    Returns ordered beats of kind hook/caption/score/end, each with a short
+    on-screen text and a duration. The voiceover (if any) sets the total length.
+    """
+
+    import math
+
+    chunks = _caption_pages(script, 4) if script else [c for c in captions if c]
+    if not chunks:
+        chunks = [hook]
 
     if voice_seconds and voice_seconds > 1:
-        narration = voice_seconds + 0.4
+        total = voice_seconds + 1.0
     else:
-        narration = sum(max(1.6, len(c.split()) / 2.2) for c in captions)
+        total = len(chunks) * BEAT_TARGET + HOOK_SECONDS
+    total = max(MIN_DURATION, min(MAX_DURATION, total))
 
-    card_scenes: list[dict] = []
-    if matchup:
-        card_scenes.append({"kind": "card", "title": "MATCHUP", "big": matchup})
-    if scoreline:
-        card_scenes.append({"kind": "card", "title": "FULL TIME", "big": scoreline})
+    num_beats = max(8, int(round(total / BEAT_TARGET)))
+    if total / num_beats > BEAT_MAX:
+        num_beats = int(math.ceil(total / BEAT_MAX))
+    beat_dur = round(total / num_beats, 3)
 
-    card_time = min(2.4, narration * 0.12)
-    cards_total = card_time * len(card_scenes)
-    caption_total = max(narration - cards_total, len(captions) * 1.2)
+    hook_beats = max(1, int(round(HOOK_SECONDS / beat_dur)))
+    hook_beats = min(hook_beats, max(1, num_beats - 3))
+    end_index = num_beats - 1
+    score_index = int(num_beats * 0.45) if scoreline else -1
 
-    weights = [max(1.0, len(c.split())) for c in captions]
-    weight_sum = sum(weights) or 1.0
-    caption_scenes = [
-        {"kind": "caption", "text": caption, "duration": round(caption_total * w / weight_sum, 3)}
-        for caption, w in zip(captions, weights)
-    ]
-    for scene in card_scenes:
-        scene["duration"] = round(card_time, 3)
+    beats: list[dict] = []
+    caption_positions: list[int] = []
+    for i in range(num_beats):
+        if i < hook_beats:
+            beats.append({"kind": "hook", "text": hook, "duration": beat_dur})
+        elif i == end_index:
+            beats.append({"kind": "end", "text": WATERMARK, "duration": beat_dur})
+        elif i == score_index:
+            beats.append({"kind": "score", "text": scoreline, "duration": beat_dur})
+        else:
+            caption_positions.append(i)
+            beats.append({"kind": "caption", "text": "", "duration": beat_dur})
 
-    scenes: list[dict] = [{"kind": "hook", "text": hook, "duration": HOOK_SECONDS}]
-    scenes.extend(card_scenes)
-    scenes.extend(caption_scenes)
-    scenes.append({"kind": "end", "text": WATERMARK, "duration": ENDCARD_SECONDS})
-
-    total = sum(s["duration"] for s in scenes)
-    if total > MAX_DURATION:
-        scale = (MAX_DURATION - HOOK_SECONDS - ENDCARD_SECONDS) / max(total - HOOK_SECONDS - ENDCARD_SECONDS, 0.1)
-        for scene in scenes:
-            if scene["kind"] in {"caption", "card"}:
-                scene["duration"] = round(scene["duration"] * scale, 3)
-    elif total < MIN_DURATION:
-        scenes[-1]["duration"] = round(scenes[-1]["duration"] + (MIN_DURATION - total), 3)
-    return scenes
+    count = len(caption_positions)
+    for j, pos in enumerate(caption_positions):
+        beats[pos]["text"] = chunks[int(j * len(chunks) / count)] if count else chunks[0]
+    return beats
 
 
-def _caption_pages(script: str, words_per_page: int = 6) -> list[str]:
+def _caption_pages(script: str, words_per_page: int = 4) -> list[str]:
     words = (script or "").split()
     if not words:
         return []
@@ -409,12 +498,13 @@ def _render_scene(spec: VideoSpec, scene: dict, index: int):
         font = _load_font(108)
         lines = _wrap(draw, scene["text"].upper(), font, WIDTH - 140)
         _draw_block(draw, lines, font, HOOK_COLOR, HEIGHT // 2, line_gap=22)
-    elif kind == "card":
+    elif kind == "score":
         label_font = _load_font(46)
         big_font = _load_font(96)
-        lw = draw.textlength(scene["title"], font=label_font)
-        draw.text(((WIDTH - lw) / 2, HEIGHT // 2 - 220), scene["title"], font=label_font, fill=accent)
-        lines = _wrap(draw, scene["big"], big_font, WIDTH - 120)
+        label = "FULL TIME"
+        lw = draw.textlength(label, font=label_font)
+        draw.text(((WIDTH - lw) / 2, HEIGHT // 2 - 220), label, font=label_font, fill=accent)
+        lines = _wrap(draw, scene["text"], big_font, WIDTH - 120)
         _draw_block(draw, lines, big_font, (255, 255, 255), HEIGHT // 2, line_gap=18)
         _watermark(draw, spec.watermark)
     elif kind == "end":
@@ -444,25 +534,238 @@ def _render_scenes(spec: VideoSpec, scenes: list[dict], tmp: Path) -> list[Path]
     return paths
 
 
+VIDEO_EXTS = {".mp4", ".mov", ".webm", ".mkv"}
+
+
+def _prepare_scene_renders(
+    spec: VideoSpec,
+    beats: list[dict],
+    backgrounds: list[Path],
+    tmp: Path,
+) -> list[dict]:
+    """For each beat, choose a background (rotating footage/photo) and a
+    transparent text overlay (hook/caption/score/end). With no media, fall back
+    to opaque generated frames so it still works offline.
+
+    Media rotates every beat so no clip/photo repeats back-to-back (football-edit
+    pacing: a new visual every beat).
+    """
+
+    media = [b for b in backgrounds if b.exists()]
+    renders: list[dict] = []
+
+    for index, beat in enumerate(beats):
+        kind = beat["kind"]
+        duration = beat["duration"]
+
+        if not media:
+            bg = tmp / f"scene_{index:04d}.png"
+            _render_scene(spec, beat, index).save(bg)
+            renders.append({"bg": bg, "is_video": False, "overlay": None, "duration": duration})
+            continue
+
+        source = media[index % len(media)]
+        overlay = tmp / f"overlay_{index:04d}.png"
+        if kind == "hook":
+            _render_hook_overlay(spec, beat["text"], index).save(overlay)
+        elif kind == "score":
+            _render_score_overlay(spec, beat["text"], index).save(overlay)
+        elif kind == "end":
+            _render_end_overlay(spec, index).save(overlay)
+        else:
+            _render_caption_overlay(spec, beat["text"], index).save(overlay)
+        renders.append(
+            {
+                "bg": source,
+                "is_video": source.suffix.lower() in VIDEO_EXTS,
+                "overlay": overlay,
+                "duration": duration,
+            }
+        )
+    return renders
+
+
+def _render_hook_overlay(spec: VideoSpec, text: str, index: int):
+    """Transparent overlay: darkened frame + big centered hook text over footage."""
+
+    from PIL import Image, ImageDraw
+
+    accent = ACCENTS[index % len(ACCENTS)]
+    image = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 110))  # darken footage for punch
+    draw = ImageDraw.Draw(image)
+    draw.rectangle([0, 0, WIDTH, 16], fill=(*accent, 240))
+    draw.rectangle([0, HEIGHT - 16, WIDTH, HEIGHT], fill=(*accent, 240))
+
+    font = _load_font(104)
+    lines = _wrap(draw, text.upper(), font, WIDTH - 130)
+    heights = [draw.textbbox((0, 0), ln, font=font)[3] - draw.textbbox((0, 0), ln, font=font)[1] for ln in lines]
+    total_h = sum(heights) + 22 * (len(lines) - 1)
+    y = HEIGHT // 2 - total_h // 2
+    for line, h in zip(lines, heights):
+        w = draw.textlength(line, font=font)
+        x = (WIDTH - w) / 2
+        draw.text((x + 4, y + 4), line, font=font, fill=(0, 0, 0, 220))
+        draw.text((x, y), line, font=font, fill=(*HOOK_COLOR, 255))
+        y += h + 22
+    return image
+
+
+def _render_score_overlay(spec: VideoSpec, text: str, index: int):
+    """Transparent overlay: a score graphic over footage."""
+
+    from PIL import Image, ImageDraw
+
+    accent = ACCENTS[index % len(ACCENTS)]
+    image = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    panel_top, panel_bottom = HEIGHT // 2 - 200, HEIGHT // 2 + 200
+    draw.rectangle([60, panel_top, WIDTH - 60, panel_bottom], fill=(0, 0, 0, 170))
+    draw.rectangle([60, panel_top, WIDTH - 60, panel_top + 10], fill=(*accent, 255))
+
+    label_font = _load_font(46)
+    big_font = _load_font(104)
+    label = "FULL TIME"
+    lw = draw.textlength(label, font=label_font)
+    draw.text(((WIDTH - lw) / 2, panel_top + 50), label, font=label_font, fill=(*accent, 255))
+    lines = _wrap(draw, text, big_font, WIDTH - 180)
+    _draw_block(draw, lines, big_font, (255, 255, 255), HEIGHT // 2 + 40, line_gap=14)
+    return image
+
+
+def _render_end_overlay(spec: VideoSpec, index: int):
+    """Transparent overlay: watermark + follow prompt over footage."""
+
+    from PIL import Image, ImageDraw
+
+    accent = ACCENTS[index % len(ACCENTS)]
+    image = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 120))
+    draw = ImageDraw.Draw(image)
+    font = _load_font(76)
+    lines = _wrap(draw, spec.watermark, font, WIDTH - 200)
+    _draw_block(draw, lines, font, (*accent, 255), HEIGHT // 2 - 30, line_gap=16)
+    sub = _load_font(42)
+    follow = "Follow for more"
+    fw = draw.textlength(follow, font=sub)
+    draw.text(((WIDTH - fw) / 2, HEIGHT // 2 + 80), follow, font=sub, fill=(*CAPTION_COLOR, 255))
+    return image
+
+
+def _render_caption_overlay(spec: VideoSpec, text: str, index: int):
+    """Transparent RGBA overlay: bottom scrim + caption + watermark, for use over footage."""
+
+    from PIL import Image, ImageDraw
+
+    accent = ACCENTS[index % len(ACCENTS)]
+    image = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+
+    # Readability scrim along the bottom third.
+    scrim_top = HEIGHT - 760
+    for y in range(scrim_top, HEIGHT):
+        alpha = int(200 * (y - scrim_top) / (HEIGHT - scrim_top))
+        draw.line([(0, y), (WIDTH, y)], fill=(0, 0, 0, min(200, alpha)))
+
+    draw.rectangle([0, 0, WIDTH, 14], fill=(*accent, 235))
+    draw.rectangle([0, HEIGHT - 14, WIDTH, HEIGHT], fill=(*accent, 235))
+
+    font = _load_font(82)
+    lines = _wrap(draw, text, font, WIDTH - 150)
+    # Caption sits in the lower third with a subtle shadow for legibility.
+    heights = [draw.textbbox((0, 0), ln, font=font)[3] - draw.textbbox((0, 0), ln, font=font)[1] for ln in lines]
+    total_h = sum(heights) + 16 * (len(lines) - 1)
+    y = HEIGHT - 430 - total_h // 2
+    for line, h in zip(lines, heights):
+        w = draw.textlength(line, font=font)
+        x = (WIDTH - w) / 2
+        draw.text((x + 3, y + 3), line, font=font, fill=(0, 0, 0, 200))
+        draw.text((x, y), line, font=font, fill=(*CAPTION_COLOR, 255))
+        y += h + 16
+
+    wm_font = _load_font(38)
+    wm_w = draw.textlength(spec.watermark, font=wm_font)
+    draw.text(((WIDTH - wm_w) / 2, HEIGHT - 110), spec.watermark, font=wm_font, fill=(*WATERMARK_COLOR, 235))
+    return image
+
+
 # ---------------------------------------------------------------------------
 # Audio
 # ---------------------------------------------------------------------------
 
 
-def _synthesize_voice(script: str, out_path: Path, ffmpeg: str) -> Path | None:
+def _synthesize_voice_elevenlabs(script: str, out_path: Path, ffmpeg: str) -> Path | None:
+    """Synthesize narration via ElevenLabs. Returns an MP3 path, or None if the
+    key is missing or the request fails (caller then falls back to `say`)."""
+
+    key = os.getenv("ELEVENLABS_API_KEY", "").strip()
+    if not key:
+        return None
+    voice_id = os.getenv("ELEVENLABS_VOICE_ID", DEFAULT_ELEVENLABS_VOICE_ID).strip()
+    model = os.getenv("ELEVENLABS_MODEL", DEFAULT_ELEVENLABS_MODEL).strip()
+    mp3_path = out_path.with_suffix(".mp3")
+    try:
+        import requests
+
+        resp = requests.post(
+            f"{ELEVENLABS_TTS_URL}/{voice_id}",
+            headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"},
+            params={"output_format": "mp3_44100_128"},
+            json={
+                "text": script,
+                "model_id": model,
+                # Energetic, dramatic, football-edit delivery (not news/documentary):
+                # lower stability = more dynamic, higher style = more expressive.
+                "voice_settings": {
+                    "stability": 0.32,
+                    "similarity_boost": 0.85,
+                    "style": 0.55,
+                    "use_speaker_boost": True,
+                },
+            },
+            timeout=120,
+        )
+    except Exception:  # noqa: BLE001 - best-effort; fall back to say.
+        return None
+    if resp.status_code != 200 or not resp.content:
+        return None
+    mp3_path.write_bytes(resp.content)
+    if mp3_path.stat().st_size < 1024:
+        return None
+    return mp3_path
+
+
+def _synthesize_voice(
+    script: str,
+    out_path: Path,
+    ffmpeg: str,
+    voice: str = DEFAULT_VOICEOVER_VOICE,
+    rate: str = DEFAULT_VOICEOVER_RATE,
+) -> Path | None:
     """Synthesize narration with macOS `say` into a clean PCM WAV.
 
-    Returns the WAV only if it contains real audio (>= 1s). On machines/CI where
-    `say` is unavailable or sandboxed (it may emit an empty file), this returns
-    None and the caller falls back to word-paced silent captions.
+    ``voice`` and ``rate`` (words/min) control the narration. Returns the WAV only
+    if it contains real audio (>= 1s). On machines/CI where `say` is unavailable
+    or sandboxed (it may emit an empty file), this returns None and the caller
+    falls back to word-paced silent captions.
     """
 
     if not shutil.which("say"):
         return None
     aiff_path = out_path.with_suffix(".aiff")
     wav_path = out_path.with_suffix(".wav")
+    say_cmd = ["say"]
+    if voice:
+        say_cmd += ["-v", voice]
+    if rate:
+        say_cmd += ["-r", str(rate)]
+    say_cmd += ["-o", str(aiff_path), script]
     try:
-        result = subprocess.run(["say", "-o", str(aiff_path), script], capture_output=True, text=True)
+        result = subprocess.run(say_cmd, capture_output=True, text=True)
+        if result.returncode != 0 and voice:
+            # Requested voice may not be installed; retry with the system default.
+            result = subprocess.run(
+                ["say", "-r", str(rate), "-o", str(aiff_path), script],
+                capture_output=True, text=True,
+            )
     except Exception:  # noqa: BLE001
         return None
     if result.returncode != 0 or not aiff_path.exists():
@@ -523,15 +826,17 @@ def _build_audio(
     # can hang on looped/padded streams).
     if music and music.exists():
         inputs += ["-stream_loop", "-1", "-i", str(music)]
-        vol = 0.12 if voice else 0.30
+        vol = _music_volume(bool(voice))
         filters.append(f"[{idx}:a]volume={vol}[mus]")
         labels.append("[mus]")
         idx += 1
 
     if voice and voice.exists():
         inputs += ["-i", str(voice)]
-        delay = int(hook_seconds * 1000)
-        filters.append(f"[{idx}:a]adelay={delay}|{delay},volume=1.7[vo]")
+        delay = int(max(0.0, hook_seconds) * 1000)
+        # Voice at full level; music is ducked low so narration is always clear.
+        delay_filter = f"adelay={delay}|{delay}," if delay > 0 else ""
+        filters.append(f"[{idx}:a]{delay_filter}volume=1.0[vo]")
         labels.append("[vo]")
         idx += 1
 
@@ -565,33 +870,54 @@ def _build_audio(
 # ---------------------------------------------------------------------------
 
 
-def _encode(
+def _encode_scenes(
     ffmpeg: str,
-    frame_paths: list[Path],
-    scenes: list[dict],
+    scene_renders: list[dict],
     audio_path: Path | None,
-    total: float,
+    tmp: Path,
     output: Path,
 ) -> None:
-    concat_lines: list[str] = []
-    for frame_path, scene in zip(frame_paths, scenes):
-        concat_lines.append(f"file '{frame_path.as_posix()}'")
-        concat_lines.append(f"duration {scene['duration']}")
-    concat_lines.append(f"file '{frame_paths[-1].as_posix()}'")
-    concat_file = frame_paths[-1].parent / "scenes.txt"
-    concat_file.write_text("\n".join(concat_lines), encoding="utf-8")
+    """Build one clip per scene (footage/photo/card + optional caption overlay),
+    concatenate them, then mux the audio."""
 
-    # Scene durations already sum to a clamped 30-45s window (see _build_scenes),
-    # so we rely on the concat length rather than -t (which mis-cuts here).
+    base = f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},setsar=1,fps={FPS}"
+    scene_files: list[Path] = []
+    for index, render in enumerate(scene_renders):
+        scene_file = tmp / f"clip_{index:04d}.mp4"
+        duration = max(0.5, float(render["duration"]))
+        cmd = [ffmpeg, "-y"]
+        if render["is_video"]:
+            cmd += ["-stream_loop", "-1", "-i", str(render["bg"])]
+        else:
+            cmd += ["-loop", "1", "-i", str(render["bg"])]
+
+        overlay = render.get("overlay")
+        if overlay:
+            cmd += ["-i", str(overlay)]
+            filt = f"[0:v]{base}[bg];[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]"
+        else:
+            filt = f"[0:v]{base},format=yuv420p[v]"
+
+        cmd += [
+            "-filter_complex", filt, "-map", "[v]",
+            "-t", f"{duration}", "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+            str(scene_file),
+        ]
+        result = subprocess.run(cmd, capture_output=True, text=True)
+        if result.returncode != 0 or not scene_file.exists():
+            raise VideoDependencyError(
+                "FFmpeg failed building a scene clip.\n" + result.stderr.strip()[-700:] + "\n\n" + INSTALL_HINT
+            )
+        scene_files.append(scene_file)
+
+    concat_file = tmp / "clips.txt"
+    concat_file.write_text("\n".join(f"file '{p.as_posix()}'" for p in scene_files), encoding="utf-8")
+
     cmd = [ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file)]
     if audio_path and audio_path.exists():
         cmd += ["-i", str(audio_path)]
-    cmd += [
-        "-map", "0:v:0",
-        "-vf", f"scale={WIDTH}:{HEIGHT},format=yuv420p",
-        "-r", str(FPS),
-        "-c:v", "libx264", "-preset", "veryfast",
-    ]
+    cmd += ["-map", "0:v:0", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(FPS)]
     if audio_path and audio_path.exists():
         cmd += ["-map", "1:a:0", "-c:a", "aac", "-shortest"]
     cmd += ["-movflags", "+faststart", str(output)]
@@ -599,13 +925,82 @@ def _encode(
     result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode != 0:
         raise VideoDependencyError(
-            "FFmpeg failed to encode the video.\n" + result.stderr.strip()[-800:] + "\n\n" + INSTALL_HINT
+            "FFmpeg failed to concatenate scenes.\n" + result.stderr.strip()[-800:] + "\n\n" + INSTALL_HINT
         )
 
 
 # ---------------------------------------------------------------------------
 # Assets + utilities
 # ---------------------------------------------------------------------------
+
+
+MUSIC_EXTS = ("*.mp3", "*.m4a", "*.wav", "*.aac", "*.ogg")
+
+# Content tier -> music style (drop royalty-free tracks into assets/music/<tier>):
+#   tier1: World Cup / Club World Cup / international  -> Brazilian/cinematic phonk (energy 8)
+#   tier2: shock upsets / underdogs / historic moments -> dark/aggressive phonk   (energy 9)
+#   tier3: transfers / Fabrizio / breaking news        -> fast trap               (energy 7)
+#   tier4: player stories / legacies / comebacks/injury -> emotional/piano trap    (energy 6)
+TIER1_TERMS = ("world cup", "club world cup", "international", "fifa")
+TIER2_TERMS = ("shock", "upset", "stun", "underdog", "historic", "history", "miracle", "comeback")
+TIER3_TERMS = ("transfer", "fabrizio", "signing", "deal", "medical", "here we go", "breaking")
+TIER4_TERMS = ("injury", "injured", "legacy", "retire", "return", "emotional", "tears")
+
+
+def _music_tier(spec: VideoSpec) -> str:
+    text = " ".join(
+        [spec.hook or "", spec.title or "", spec.script or "", " ".join(spec.hashtags or [])]
+    ).lower()
+    if any(t in text for t in TIER2_TERMS):
+        return "tier2"
+    if any(t in text for t in TIER1_TERMS):
+        return "tier1"
+    if any(t in text for t in TIER3_TERMS):
+        return "tier3"
+    if any(t in text for t in TIER4_TERMS):
+        return "tier4"
+    return "tier1"
+
+
+def _select_music_tiered(assets_dir: Path, tier: str, music_files: list[Path]) -> Path | None:
+    """Pick a track: MUSIC_FILE env, else the tier subfolder, else assets/music root."""
+
+    pinned = os.getenv("MUSIC_FILE", "").strip()
+    if pinned and Path(pinned).exists():
+        return Path(pinned)
+
+    tier_dir = assets_dir / "music" / tier
+    if tier_dir.exists():
+        tier_tracks: list[Path] = []
+        for ext in MUSIC_EXTS:
+            tier_tracks.extend(sorted(tier_dir.glob(ext)))
+        if tier_tracks:
+            return tier_tracks[0]
+    return music_files[0] if music_files else None
+
+
+def _music_volume(has_voice: bool) -> float:
+    """Background music volume; ducked under voiceover. Override with MUSIC_VOLUME.
+
+    Mix target: voice 100%, music ~15-20% so narration is always clear.
+    """
+
+    env = os.getenv("MUSIC_VOLUME", "").strip()
+    if env:
+        try:
+            return float(env)
+        except ValueError:
+            pass
+    return 0.18 if has_voice else 0.35
+
+
+def _list_images(assets_dir: Path) -> list[Path]:
+    images: list[Path] = []
+    images_dir = assets_dir / "images"
+    if images_dir.exists():
+        for ext in ("*.jpg", "*.jpeg", "*.png", "*.webp"):
+            images.extend(sorted(images_dir.glob(ext)))
+    return images
 
 
 def _list_assets(assets_dir: Path) -> tuple[list[Path], list[Path]]:
@@ -660,10 +1055,10 @@ def _write_srt(path: Path, scenes: list[dict]) -> None:
     cursor = 0.0
     index = 1
     for scene in scenes:
-        text = scene.get("text") or scene.get("big") or ""
+        text = scene.get("text") or ""
         start, end = cursor, cursor + scene["duration"]
         cursor = end
-        if scene["kind"] in {"hook", "caption", "card"} and text:
+        if scene["kind"] in {"hook", "caption", "score"} and text:
             lines += [str(index), f"{stamp(start)} --> {stamp(end)}", text, ""]
             index += 1
     path.write_text("\n".join(lines), encoding="utf-8")

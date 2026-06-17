@@ -258,6 +258,40 @@ the video and the Buffer post:
 Add background music to `assets/music/` and b-roll to `assets/clips/` to enrich
 generated videos (royalty-free / safe sources only).
 
+### Voiceover, B-roll, And Music
+
+**Voiceover (ElevenLabs preferred):** for the natural, trending AI-voiceover
+sound, set an ElevenLabs key. It falls back to the on-device macOS voice if unset.
+
+```bash
+ELEVENLABS_API_KEY=...                       # https://elevenlabs.io (free tier)
+ELEVENLABS_VOICE_ID=pNInz6obpgDQGcFmaJgB     # "Adam" by default; pick any voice id
+ELEVENLABS_MODEL=eleven_multilingual_v2
+VOICEOVER_VOICE=Samantha                     # fallback macOS voice (see: say -v '?')
+VOICEOVER_RATE=188
+```
+
+**B-roll / photos (Pexels, royalty-free):** set a Pexels key and the generator
+auto-fetches portrait soccer footage/photos and lays your captions over them.
+Anything you drop into `assets/clips/` and `assets/images/` is used first.
+
+```bash
+PEXELS_API_KEY=...   # https://www.pexels.com/api/ (free)
+```
+
+**Music:** drop royalty-free tracks into `assets/music/` (used automatically,
+ducked under the voice). Tune with `MUSIC_VOLUME` / `MUSIC_FILE`.
+
+```bash
+MUSIC_VOLUME=0.12
+# MUSIC_FILE=assets/music/track.mp3
+```
+
+> Copyright note: do **not** use copyrighted "trending" songs or clips - they
+> cause YouTube Content ID claims/strikes and defeat this project's
+> copyright-safe design. Pexels media and royalty-free music (YouTube Audio
+> Library, Pixabay, Uppbeat, Chosic) are safe and give the same trending *style*.
+
 ## Scoring And Filtering
 
 Story scoring lives in `scoring.py` and is **World Cup-first**: World Cup content

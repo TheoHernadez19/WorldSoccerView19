@@ -13,10 +13,15 @@ env/
 # Generated media (keep the folders, ignore large outputs)
 videos/*
 audio/*
-assets/*
+assets/clips/*
+assets/images/*
+assets/music/*
 !videos/.gitkeep
 !audio/.gitkeep
 !assets/.gitkeep
+!assets/clips/.gitkeep
+!assets/images/.gitkeep
+!assets/music/.gitkeep
 
 # Generated data/reports (keep the folders)
 data/raw/*
