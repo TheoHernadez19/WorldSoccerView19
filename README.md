@@ -97,15 +97,32 @@ Defaults to the latest approval file in `reports/` (override with
 ### Generate Videos
 
 ```bash
-python3 main.py generate
+python3 main.py generate            # build videos for approved posts
+python3 main.py generate --preview  # render one viral-style sample (Cape Verde vs Spain)
 ```
 
-For approved posts, generates a clean vertical (1080x1920) MP4 with a dark
-background, big headline, bullet points, animated caption pages, and a
-"World Soccer View" watermark. Videos go to `videos/` and a matching `.srt`
-subtitle file is written alongside. Uses only safe assets (text/graphics) - it
-never embeds copyrighted match footage. If video dependencies are missing it
-prints install instructions instead of crashing.
+Generates fast, story-driven vertical (1080x1920) shorts - **not** report cards:
+
+- A dramatic hook in the first ~2 seconds.
+- Voiceover narration (macOS `say`, when available) with captions synced to it.
+- Short caption chunks (viral-Shorts style), quick "cuts" via changing accents.
+- Simple soccer graphic cards (matchup, scoreline) and a small watermark.
+- Background music ducked under the voice (from `assets/music`, if present).
+- Cinematic dark background as a fallback; prefers clips from `assets/clips`.
+
+Reads **only** the `public_content` of each post. Internal review fields
+(opportunity score, copyright risk, posting recommendation, source links, etc.)
+are never rendered:
+
+- `sanitize_video_text()` strips internal labels from any text.
+- Before export, all on-screen text is scanned; if review metadata is detected,
+  generation **fails** with "Blocked internal review metadata from appearing in
+  video." instead of leaking it.
+
+Videos and a matching `.srt` go to `videos/`. Uses only safe assets
+(text/graphics, royalty-free music/clips you add) - never copyrighted match
+footage. If video dependencies are missing it prints install instructions
+instead of crashing.
 
 ### Upload Videos (public URLs)
 
@@ -208,25 +225,38 @@ at public URLs (Buffer requires a public `video_url`).
 
 ## Approval File Format
 
-Each post in `reports/<run-id>-buffer-approval-template.json`:
+Each post in `reports/<run-id>-buffer-approval-template.json` separates private
+review data from publishable content. Only `public_content` is ever used to build
+the video and the Buffer post:
 
 ```json
 {
   "id": "2026-06-16-daily-01",
   "approved": false,
   "event_title": "",
-  "caption": "",
-  "hashtags": [],
-  "script": "",
   "profile_ids": [],
-  "video_path": "",
-  "video_url": "",
-  "thumbnail_url": "",
-  "score": 0,
-  "copyright_risk": "low",
-  "scheduled_at": ""
+  "review_metadata": {
+    "opportunity_score": 0,
+    "copyright_risk": "",
+    "source_links": [],
+    "posting_recommendation": ""
+  },
+  "public_content": {
+    "hook": "",
+    "title": "",
+    "script": "",
+    "caption": "",
+    "hashtags": [],
+    "video_url": "",
+    "video_path": "",
+    "thumbnail_url": "",
+    "scheduled_at": ""
+  }
 }
 ```
+
+Add background music to `assets/music/` and b-roll to `assets/clips/` to enrich
+generated videos (royalty-free / safe sources only).
 
 ## Scoring And Filtering
 

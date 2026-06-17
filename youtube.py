@@ -404,22 +404,30 @@ def _approval_template(
 ) -> dict[str, Any]:
     posts = []
     for idx, item in enumerate(opportunities, 1):
+        hook = item.hooks[0] if item.hooks else item.title
         posts.append(
             {
                 "id": f"{run_id}-{idx:02d}",
                 "approved": False,
                 "event_title": item.event_title,
-                "title": item.title,
-                "caption": item.caption,
-                "hashtags": list(item.hashtags),
-                "script": item.voiceover_script,
                 "profile_ids": [],
-                "video_path": "",
-                "video_url": "",
-                "thumbnail_url": "",
-                "score": item.opportunity_score,
-                "copyright_risk": str(item.copyright_risk or "medium").lower(),
-                "scheduled_at": "",
+                "review_metadata": {
+                    "opportunity_score": item.opportunity_score,
+                    "copyright_risk": str(item.copyright_risk or "medium").lower(),
+                    "source_links": list(item.source_links),
+                    "posting_recommendation": item.posting_recommendation,
+                },
+                "public_content": {
+                    "hook": hook,
+                    "title": item.title,
+                    "script": item.voiceover_script,
+                    "caption": item.caption,
+                    "hashtags": list(item.hashtags),
+                    "video_url": "",
+                    "video_path": "",
+                    "thumbnail_url": "",
+                    "scheduled_at": "",
+                },
             }
         )
     return {

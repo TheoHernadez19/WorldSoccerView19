@@ -65,13 +65,14 @@ def run_review(approval_file: str | Path) -> int:
 
 
 def _print_post(position: int, total: int, post: dict[str, Any], extra: dict[str, Any]) -> None:
-    title = post.get("event_title") or post.get("title") or "(untitled)"
-    score = post.get("score", extra.get("opportunity_score", "?"))
-    risk = post.get("copyright_risk", extra.get("copyright_risk", "?"))
+    import approval as ap
+
+    title = post.get("event_title") or ap.public_field(post, "title", "") or "(untitled)"
+    score = ap.review_field(post, "opportunity_score", extra.get("opportunity_score", "?"))
+    risk = ap.review_field(post, "copyright_risk", extra.get("copyright_risk", "?"))
     why = extra.get("why_people_care", "")
-    hooks = extra.get("hooks") or []
-    hook = hooks[0] if hooks else ""
-    script = post.get("script") or extra.get("voiceover_script", "")
+    hook = ap.public_field(post, "hook", "") or (extra.get("hooks") or [""])[0]
+    script = ap.public_field(post, "script", "") or extra.get("voiceover_script", "")
     approved = "APPROVED" if post.get("approved") else "not approved"
 
     print("=" * 64)
@@ -84,7 +85,7 @@ def _print_post(position: int, total: int, post: dict[str, Any], extra: dict[str
         print(f"\nHook:\n  {hook}")
     if script:
         print(f"\nScript:\n{_indent(script)}")
-    video = post.get("video_url") or post.get("video_path") or "(none yet)"
+    video = ap.get_video_url(post) or ap.get_video_path(post) or "(none yet)"
     print(f"\nVideo : {video}")
     print("-" * 64)
 
@@ -104,7 +105,11 @@ def _edit_script(post: dict[str, Any]) -> None:
             return
         lines.append(line)
     if lines:
-        post["script"] = "\n".join(lines)
+        new_script = "\n".join(lines)
+        if isinstance(post.get("public_content"), dict):
+            post["public_content"]["script"] = new_script
+        else:
+            post["script"] = new_script
         print("-> script updated\n")
     else:
         print("-> script unchanged\n")

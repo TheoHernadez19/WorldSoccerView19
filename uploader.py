@@ -25,6 +25,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+import approval as ap
+
 DEFAULT_TAG = "wsv-media"
 API_ROOT = "https://api.github.com"
 UPLOADS_ROOT = "https://uploads.github.com"
@@ -68,12 +70,13 @@ def upload_videos(
 
     if dry_run:
         for post in pending:
+            video_path = ap.get_video_path(post)
             results.append(
                 UploadResult(
                     post_id=str(post.get("id", "")),
-                    video_path=str(post.get("video_path", "")),
+                    video_path=video_path,
                     status="dry_run",
-                    video_url=_predict_asset_url(repo, tag, Path(str(post.get("video_path"))).name),
+                    video_url=_predict_asset_url(repo, tag, Path(video_path).name),
                 )
             )
         return results
@@ -87,10 +90,10 @@ def upload_videos(
     changed = False
     for post in pending:
         post_id = str(post.get("id", ""))
-        video_path = str(post.get("video_path", ""))
+        video_path = ap.get_video_path(post)
         try:
             url = _upload_asset(backend, repo, tag, Path(video_path))
-            post["video_url"] = url
+            ap.set_video_url(post, url)
             changed = True
             results.append(UploadResult(post_id, video_path, "uploaded", video_url=url))
         except Exception as exc:  # noqa: BLE001 - keep per-file results.
@@ -103,9 +106,9 @@ def upload_videos(
 
 
 def _needs_upload(post: dict[str, Any]) -> bool:
-    if str(post.get("video_url", "")).strip():
+    if ap.get_video_url(post):
         return False
-    video_path = str(post.get("video_path", "")).strip()
+    video_path = ap.get_video_path(post)
     return bool(video_path) and Path(video_path).exists()
 
 

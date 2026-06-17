@@ -118,13 +118,15 @@ def main() -> int:
 
 
 def _auto_approve(approval_file: Path, threshold: float, logger: Logger) -> int:
+    import approval as ap
+
     payload = json.loads(approval_file.read_text(encoding="utf-8"))
     posts = payload.get("posts", [])
     approved = 0
     for post in posts:
-        score = _as_float(post.get("score"))
-        risk = str(post.get("copyright_risk", "")).strip().lower()
-        has_script = bool(str(post.get("script", "")).strip())
+        score = ap.score(post)
+        risk = ap.copyright_risk(post)
+        has_script = bool(str(ap.public_field(post, "script", "")).strip())
         eligible = score >= threshold and risk == "low" and has_script
         post["approved"] = bool(eligible)
         if eligible:
@@ -138,13 +140,15 @@ def _auto_approve(approval_file: Path, threshold: float, logger: Logger) -> int:
 def _finalize_auto_approval(approval_file: Path, logger: Logger) -> None:
     """Keep approval only when a video was generated or a public URL exists."""
 
+    import approval as ap
+
     payload = json.loads(approval_file.read_text(encoding="utf-8"))
     posts = payload.get("posts", [])
     revoked = 0
     for post in posts:
         if not post.get("approved"):
             continue
-        has_video = bool(str(post.get("video_url", "")).strip()) or bool(str(post.get("video_path", "")).strip())
+        has_video = bool(ap.get_video_url(post)) or bool(ap.get_video_path(post))
         if not has_video:
             post["approved"] = False
             revoked += 1

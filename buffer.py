@@ -21,6 +21,8 @@ from typing import Any
 
 import requests
 
+import approval as ap
+
 DEFAULT_API_BASE_URL = "https://api.buffer.com"
 
 
@@ -242,11 +244,11 @@ def publish_approved_posts(
 
     if dry_run:
         for post in approved_posts:
-            video_url = str(post.get("video_url", "")).strip()
+            video_url = ap.get_video_url(post)
             channel_ids = post.get("profile_ids") or default_profile_ids
             if video_url:
                 note = "ready to publish"
-            elif str(post.get("video_path", "")).strip():
+            elif ap.get_video_path(post):
                 note = (
                     "NOT publishable yet: Buffer needs a public video_url. "
                     "Upload the generated local video to a public URL and set video_url."
@@ -259,12 +261,12 @@ def publish_approved_posts(
                     event_title=str(post.get("event_title", "")),
                     status="dry_run",
                     response={
-                        "text": _post_text(post),
+                        "text": ap.post_text(post),
                         "channel_ids": channel_ids,
                         "video_url": video_url,
-                        "video_path": post.get("video_path", ""),
-                        "thumbnail_url": post.get("thumbnail_url", ""),
-                        "scheduled_at": post.get("scheduled_at", ""),
+                        "video_path": ap.get_video_path(post),
+                        "thumbnail_url": ap.public_field(post, "thumbnail_url", ""),
+                        "scheduled_at": ap.public_field(post, "scheduled_at", ""),
                         "note": note,
                     },
                 )
@@ -280,8 +282,8 @@ def publish_approved_posts(
         post_id = str(post.get("id", ""))
         event_title = str(post.get("event_title", ""))
         channel_ids = list(post.get("profile_ids") or default_profile_ids)
-        video_url = str(post.get("video_url", "")).strip()
-        title = str(post.get("title") or post.get("event_title") or "").strip()
+        video_url = ap.get_video_url(post)
+        title = str(ap.public_field(post, "title", "") or post.get("event_title") or "").strip()
 
         if not channel_ids:
             results.append(
@@ -311,11 +313,11 @@ def publish_approved_posts(
         for channel_id in channel_ids:
             try:
                 response = client.create_post(
-                    text=_post_text(post),
+                    text=ap.post_text(post),
                     channel_id=str(channel_id),
                     video_url=video_url,
-                    thumbnail_url=str(post.get("thumbnail_url", "")),
-                    scheduled_at=str(post.get("scheduled_at", "")),
+                    thumbnail_url=str(ap.public_field(post, "thumbnail_url", "")),
+                    scheduled_at=str(ap.public_field(post, "scheduled_at", "")),
                     service=service_by_channel.get(str(channel_id), ""),
                     title=title,
                     youtube_category_id=youtube_category_id,
@@ -345,22 +347,6 @@ def _channel_service_map(client: "BufferClient") -> dict[str, str]:
         if channel_id:
             mapping[channel_id] = str(channel.get("service", "")).lower()
     return mapping
-
-
-def _post_text(post: dict[str, Any]) -> str:
-    """Build post text from an approval entry (new caption+hashtags or legacy text)."""
-
-    text = str(post.get("text", "")).strip()
-    if text:
-        return text
-    caption = str(post.get("caption", "")).strip()
-    hashtags = post.get("hashtags") or []
-    if isinstance(hashtags, list):
-        tag_line = " ".join(str(tag).strip() for tag in hashtags if str(tag).strip())
-    else:
-        tag_line = str(hashtags).strip()
-    parts = [part for part in (caption, tag_line) if part]
-    return "\n\n".join(parts)
 
 
 def _profile_ids_from_env() -> list[str]:

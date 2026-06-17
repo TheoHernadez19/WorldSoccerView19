@@ -113,6 +113,7 @@ def build_parser() -> argparse.ArgumentParser:
     generate.add_argument("--approval-file", default="", help="Approval JSON file (defaults to the latest in reports/)")
     generate.add_argument("--video-dir", default=os.getenv("VIDEO_DIR", "videos"))
     generate.add_argument("--all", action="store_true", help="Generate for every post, not only approved ones")
+    generate.add_argument("--preview", action="store_true", help="Render one viral-style sample video (Cape Verde vs Spain)")
 
     upload = subparsers.add_parser("upload", help="Upload generated videos to GitHub Releases and set public video_url")
     upload.add_argument("--approval-file", default="", help="Approval JSON file (defaults to the latest in reports/)")
@@ -236,7 +237,26 @@ def run_review_command(args: argparse.Namespace) -> int:
 def run_generate(args: argparse.Namespace) -> int:
     import json as _json
 
-    from video_generator import VideoDependencyError, VideoSpec, dependencies_available, generate_video
+    import approval as ap
+    from video_generator import (
+        VideoDependencyError,
+        VideoMetadataError,
+        VideoSpec,
+        dependencies_available,
+        generate_video,
+    )
+
+    video_dir = Path(getattr(args, "video_dir", "videos"))
+
+    if not dependencies_available():
+        from video_generator import INSTALL_HINT
+
+        print("Cannot generate videos yet.\n")
+        print(INSTALL_HINT)
+        return 1
+
+    if getattr(args, "preview", False):
+        return _run_preview(video_dir)
 
     approval_file = _resolve_approval_file(getattr(args, "approval_file", ""))
     if approval_file is None:
@@ -249,43 +269,36 @@ def run_generate(args: argparse.Namespace) -> int:
         print("No posts found in approval file.")
         return 0
 
-    if getattr(args, "all", False):
-        targets = posts
-    else:
-        targets = [post for post in posts if bool(post.get("approved"))]
+    targets = posts if getattr(args, "all", False) else [p for p in posts if bool(p.get("approved"))]
     if not targets:
         print("No approved posts to generate. Approve some first with: python3 main.py review")
         return 0
 
-    if not dependencies_available():
-        from video_generator import INSTALL_HINT
-
-        print("Cannot generate videos yet.\n")
-        print(INSTALL_HINT)
-        return 1
-
-    video_dir = Path(getattr(args, "video_dir", "videos"))
     run_id = str(payload.get("run_id") or path.name.split("-buffer-approval")[0])
     generated = 0
 
     for index, post in enumerate(targets, 1):
-        if post.get("video_path") and Path(str(post["video_path"])).exists():
-            print(f"Skipping {post.get('id')} (video already exists): {post['video_path']}")
+        existing = ap.get_video_path(post)
+        if existing and Path(existing).exists():
+            print(f"Skipping {post.get('id')} (video already exists): {existing}")
             continue
 
+        # Build a VideoSpec from PUBLIC content only. Review metadata never enters here.
         spec = VideoSpec(
-            title=str(post.get("event_title") or post.get("title") or "World Soccer View"),
-            hook=_first_hook(post),
-            script=str(post.get("script") or post.get("caption") or ""),
-            bullets=_bullets_for(post),
+            hook=str(ap.public_field(post, "hook", "")),
+            title=str(ap.public_field(post, "title", "") or post.get("event_title", "")),
+            script=str(ap.public_field(post, "script", "") or ap.public_field(post, "caption", "")),
+            hashtags=list(ap.public_field(post, "hashtags", []) or []),
         )
         post_id = str(post.get("id") or f"{run_id}-{index:02d}")
         output = video_dir / f"{post_id}.mp4"
         try:
-            result_path = generate_video(spec, output)
-            post["video_path"] = str(result_path)
+            result = generate_video(spec, output)
+            ap.set_video_path(post, str(result.output))
             generated += 1
-            print(f"Generated {result_path}")
+            print(f"Generated {result.output}  (metadata check: {result.metadata_check})")
+        except VideoMetadataError as exc:
+            print(f"BLOCKED {post_id}: {exc}")
         except VideoDependencyError as exc:
             print(f"Video generation unavailable: {exc}")
             break
@@ -296,9 +309,35 @@ def run_generate(args: argparse.Namespace) -> int:
     print(f"\nGenerated {generated} video(s). Updated {path}.")
     if generated:
         print(
-            "Note: Buffer needs a PUBLIC video URL to publish. Upload each MP4 to a public "
-            "location and set video_url in the approval file, then run: python3 main.py publish --dry-run"
+            "Note: Buffer needs a PUBLIC video URL. Run: python3 main.py upload, "
+            "then: python3 main.py publish --dry-run"
         )
+    return 0
+
+
+def _run_preview(video_dir: Path) -> int:
+    from video_generator import VideoMetadataError, cape_verde_sample, generate_video
+
+    spec = cape_verde_sample()
+    run_id = datetime.now(timezone.utc).strftime("%Y-%m-%d-%H%M%S-utc")
+    output = video_dir / f"preview-{run_id}.mp4"
+    print("Generating preview (Cape Verde vs Spain sample, no publishing)...\n")
+    try:
+        result = generate_video(spec, output)
+    except VideoMetadataError as exc:
+        print(f"BLOCKED: {exc}")
+        return 1
+
+    print("Preview generated.")
+    print(f"  video path        : {result.output}")
+    print(f"  subtitles         : {result.srt}")
+    print(f"  scenes            : {result.scenes}")
+    print(f"  internal metadata : blocked from video (check {result.metadata_check})")
+    print(f"  voiceover         : {'yes' if result.voice_used else 'no'}")
+    print(f"  background music   : {'yes' if result.music_used else 'no'}")
+    print("  assets used       :")
+    for asset in result.assets_used:
+        print(f"    - {asset}")
     return 0
 
 
@@ -338,27 +377,6 @@ def run_upload(args: argparse.Namespace) -> int:
         print("\nvideo_url values written to the approval file.")
         print("Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute")
     return 1 if any(r.status == "failed" for r in results) else 0
-
-
-def _first_hook(post: dict[str, Any]) -> str:
-    hooks = post.get("hooks")
-    if isinstance(hooks, list) and hooks:
-        return str(hooks[0])
-    return ""
-
-
-def _bullets_for(post: dict[str, Any]) -> list[str]:
-    bullets: list[str] = []
-    caption = str(post.get("caption", "")).strip()
-    if caption:
-        bullets.append(caption)
-    risk = str(post.get("copyright_risk", "")).strip()
-    if risk:
-        bullets.append(f"Copyright risk: {risk}")
-    score = post.get("score")
-    if score not in (None, ""):
-        bullets.append(f"Opportunity score: {score}/10")
-    return bullets
 
 
 def _resolve_approval_file(approval_file: str) -> str | None:
