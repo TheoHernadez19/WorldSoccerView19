@@ -11,7 +11,6 @@ Mix target: voice 100%, music ~15-18% so the Adam voiceover stays clear.
 from __future__ import annotations
 
 import os
-import random
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +18,9 @@ SUPPORTED_EXTS = (".mp3", ".wav", ".m4a", ".aac", ".ogg")
 
 # Selection order matters: the first category whose keywords match wins.
 CATEGORIES = ["world_cup", "shock_upset", "underdog", "transfer", "player_story", "general"]
+
+# Extra pools used when category folders are thin — tier folders hold alternates.
+EXTRA_POOL_DIRS = ("tier1", "tier2", "tier3", "tier4")
 
 CATEGORY_KEYWORDS: dict[str, list[str]] = {
     "world_cup": ["world cup", "club world cup", "international", "fifa"],
@@ -71,37 +73,26 @@ def beat_pacing(category: str) -> tuple[float, float]:
 
 
 def select_music_for_story(story: Any, assets_dir: str | Path = "assets") -> Path | None:
-    """Choose a random track for the story's category.
+    """Choose a story-specific track from category + shared pools.
 
-    Falls back to ``general`` if the category folder is empty, then to no music
-    (with a clear warning). Logs which category/file was selected.
+    Uses a stable seed per story so each post gets a consistent but varied pick.
+    When local folders are thin, downloads additional royalty-free tracks.
     """
 
     music_root = Path(assets_dir) / "music"
     category = detect_category(story)
+    seed = _story_seed(story)
 
-    chosen = _random_track(music_root / category)
+    pool = _build_track_pool(music_root, category)
+    if len(pool) < 3:
+        _ensure_music_library(Path(assets_dir), category, target_count=5)
+        pool = _build_track_pool(music_root, category)
+    chosen = _seeded_track(pool, seed)
     if chosen:
-        print(f"Music: category '{category}' -> {chosen.name}")
+        print(f"Music: category '{category}' -> {chosen.name} (pool={len(pool)}, seed={seed})")
         return chosen
 
-    if category != "general":
-        fallback = _random_track(music_root / "general")
-        if fallback:
-            print(f"Music: '{category}' empty, using general -> {fallback.name}")
-            return fallback
-
-    try:
-        import music_fetcher
-
-        fetched = music_fetcher.fetch_default_track(assets_dir, category)
-        if fetched:
-            print(f"Music: downloaded -> {fetched.name}")
-            return fetched
-    except Exception:  # noqa: BLE001
-        pass
-
-    print(f"No music found. Add tracks to assets/music/{category}/.")
+    print(f"No music found. Add tracks to assets/music/{category}/ or tier folders.")
     return None
 
 
@@ -109,18 +100,72 @@ def folder_status(assets_dir: str | Path = "assets") -> dict[str, int]:
     """Return track counts per category folder."""
 
     music_root = Path(assets_dir) / "music"
-    return {category: len(_tracks(music_root / category)) for category in CATEGORIES}
+    status = {category: len(_tracks(music_root / category)) for category in CATEGORIES}
+    for tier in EXTRA_POOL_DIRS:
+        status[tier] = len(_tracks(music_root / tier))
+    return status
 
 
-def _random_track(folder: Path) -> Path | None:
-    tracks = _tracks(folder)
-    return random.choice(tracks) if tracks else None
+def _build_track_pool(music_root: Path, category: str) -> list[Path]:
+    """Category tracks first, then general + tier alternates (deduped)."""
+
+    ordered_dirs = [music_root / category, music_root / "general", *(music_root / tier for tier in EXTRA_POOL_DIRS)]
+    pool: list[Path] = []
+    seen: set[str] = set()
+    for folder in ordered_dirs:
+        for track in _tracks(folder):
+            key = str(track.resolve())
+            if key in seen:
+                continue
+            seen.add(key)
+            pool.append(track)
+    return pool
+
+
+def _ensure_music_library(assets_dir: Path, category: str, *, target_count: int) -> None:
+    folder = assets_dir / "music" / category
+    current = len(_tracks(folder))
+    if current >= target_count:
+        return
+    try:
+        import music_fetcher
+
+        music_fetcher.fetch_tracks_for_category(
+            assets_dir,
+            category,
+            want=max(1, target_count - current),
+        )
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _seeded_track(tracks: list[Path], seed: int) -> Path | None:
+    if not tracks:
+        return None
+    ordered = sorted(tracks, key=lambda p: p.name.lower())
+    return ordered[seed % len(ordered)]
 
 
 def _tracks(folder: Path) -> list[Path]:
     if not folder.exists():
         return []
     return sorted(p for p in folder.iterdir() if p.suffix.lower() in SUPPORTED_EXTS)
+
+
+def _story_seed(story: Any) -> int:
+    from story_media import story_seed
+
+    if isinstance(story, dict):
+        return story_seed(
+            str(story.get("post_id") or story.get("id") or ""),
+            str(story.get("title") or story.get("event_title") or ""),
+            str(story.get("hook") or ""),
+        )
+    return story_seed(
+        str(getattr(story, "post_id", "") or ""),
+        str(getattr(story, "title", "") or getattr(story, "event_title", "") or ""),
+        str(getattr(story, "hook", "") or ""),
+    )
 
 
 def _story_text(story: Any) -> str:

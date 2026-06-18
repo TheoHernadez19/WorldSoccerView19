@@ -12,29 +12,45 @@ USER_AGENT = "WorldSoccerView/1.0 (local content bot; non-commercial)"
 _CANDIDATE_QUERIES = (
     "collection:royalty-free AND mediatype:audio AND (instrumental OR cinematic)",
     "collection:opensource_audio AND mediatype:audio AND (electronic OR ambient)",
+    "collection:netlabels AND mediatype:audio AND (instrumental OR electronic)",
 )
-_SKIP_TITLE = ("fm ", "radio", "podcast", "talk", "news", "interview", "sermon")
+_SKIP_TITLE = ("fm ", "radio", "podcast", "talk", "news", "interview", "sermon", "speech", "audiobook")
+_STYLE_HINTS = ("phonk", "trap", "electronic", "cinematic", "ambient", "beat", "drill", "edit")
 
 
 def fetch_default_track(out_dir: str | Path, category: str = "world_cup") -> Path | None:
     """Download one background track into ``assets/music/<category>/`` if missing."""
 
+    tracks = fetch_tracks_for_category(out_dir, category, want=1)
+    return tracks[0] if tracks else None
+
+
+def fetch_tracks_for_category(out_dir: str | Path, category: str, *, want: int = 3) -> list[Path]:
+    """Download up to ``want`` distinct loop-friendly tracks for a category."""
+
     folder = Path(out_dir) / "music" / category
     folder.mkdir(parents=True, exist_ok=True)
-    existing = sorted(p for p in folder.iterdir() if p.suffix.lower() in {".mp3", ".m4a", ".wav", ".aac", ".ogg"})
-    if existing:
-        return existing[0]
+    existing = sorted(
+        p for p in folder.iterdir() if p.suffix.lower() in {".mp3", ".m4a", ".wav", ".aac", ".ogg"}
+    )
+    if len(existing) >= want:
+        return existing[:want]
 
     import requests
 
+    fetched: list[Path] = []
+    seen_ids: set[str] = {p.stem for p in existing}
+
     for query in _CANDIDATE_QUERIES:
+        if len(existing) + len(fetched) >= want:
+            break
         try:
             resp = requests.get(
                 SEARCH_URL,
                 params={
                     "q": query,
                     "fl[]": ["identifier", "title"],
-                    "rows": 5,
+                    "rows": 12,
                     "output": "json",
                 },
                 headers={"User-Agent": USER_AGENT},
@@ -46,15 +62,31 @@ def fetch_default_track(out_dir: str | Path, category: str = "world_cup") -> Pat
         except Exception:  # noqa: BLE001
             continue
 
-        for doc in docs:
+        ranked = sorted(
+            docs,
+            key=lambda doc: _style_score(str(doc.get("title", ""))),
+            reverse=True,
+        )
+        for doc in ranked:
+            if len(existing) + len(fetched) >= want:
+                break
             identifier = str(doc.get("identifier", "")).strip()
             title = str(doc.get("title", "")).lower()
-            if not identifier or any(skip in title for skip in _SKIP_TITLE):
+            if not identifier or identifier in seen_ids:
+                continue
+            if any(skip in title for skip in _SKIP_TITLE):
                 continue
             path = _download_archive_audio(identifier, folder)
             if path:
-                return path
-    return None
+                seen_ids.add(identifier)
+                fetched.append(path)
+
+    return [*existing, *fetched][:want]
+
+
+def _style_score(title: str) -> int:
+    lower = title.lower()
+    return sum(2 for hint in _STYLE_HINTS if hint in lower)
 
 
 def _download_archive_audio(identifier: str, out_dir: Path) -> Path | None:
