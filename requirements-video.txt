@@ -5,4 +5,5 @@
 # not need a system FFmpeg install. MoviePy is an optional alternative backend.
 pillow>=10.0.0
 imageio-ffmpeg>=0.4.9
+edge-tts>=6.1.0
 # moviepy>=2.0.0

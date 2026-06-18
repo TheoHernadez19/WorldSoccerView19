@@ -91,6 +91,16 @@ def select_music_for_story(story: Any, assets_dir: str | Path = "assets") -> Pat
             print(f"Music: '{category}' empty, using general -> {fallback.name}")
             return fallback
 
+    try:
+        import music_fetcher
+
+        fetched = music_fetcher.fetch_default_track(assets_dir, category)
+        if fetched:
+            print(f"Music: downloaded -> {fetched.name}")
+            return fetched
+    except Exception:  # noqa: BLE001
+        pass
+
     print(f"No music found. Add tracks to assets/music/{category}/.")
     return None
 
