@@ -18,6 +18,14 @@ from pathlib import Path
 PEXELS_VIDEO_SEARCH = "https://api.pexels.com/videos/search"
 PEXELS_PHOTO_SEARCH = "https://api.pexels.com/v1/search"
 TARGET_W, TARGET_H = 1080, 1920
+_SOCCER_QUERY_MARKERS = ("soccer", "football", "fifa", "goalkeeper", "national team", "world cup")
+
+
+def _ensure_soccer_query(query: str) -> str:
+    lowered = query.lower()
+    if any(marker in lowered for marker in _SOCCER_QUERY_MARKERS):
+        return query
+    return f"{query} soccer football"
 
 
 def have_pexels_key() -> bool:
@@ -48,6 +56,7 @@ def fetch_broll(
 
     results: list[Path] = []
     seen_queries = [q for q in dict.fromkeys(q.strip() for q in queries if q.strip())]
+    seen_queries = [_ensure_soccer_query(q) for q in seen_queries]
 
     for query in seen_queries:
         if len([p for p in results if p.suffix == ".mp4"]) >= max_videos:

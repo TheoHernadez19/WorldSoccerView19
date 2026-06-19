@@ -128,7 +128,7 @@ class Reel:
 
         result = self.check_gathered_media(spec, backgrounds, source="gather")
         if result.passed:
-            return backgrounds, "; ".join(note_parts), result
+            return self._filter_backgrounds(spec, backgrounds), "; ".join(note_parts), result
 
         if check_only and fast_preview:
             return backgrounds, "; ".join(note_parts), result
@@ -166,7 +166,15 @@ class Reel:
 
         result.corrections = corrections
         _log_check(result, corrections)
-        return backgrounds, "; ".join(p for p in note_parts if p), result
+        return self._filter_backgrounds(spec, backgrounds), "; ".join(p for p in note_parts if p), result
+
+    def _filter_backgrounds(self, spec, backgrounds: list[Path]) -> list[Path]:
+        import story_media
+
+        entities = self._script_entities(spec)
+        return story_media.filter_story_visuals(
+            backgrounds, entities, script=str(getattr(spec, "script", "") or ""),
+        )
 
     def enforce_for_generation(self, spec, backgrounds: list[Path], *, phase: str) -> ClipCheckResult:
         backgrounds, _note, result = self.correct_and_gather(
@@ -200,46 +208,71 @@ class Reel:
         self._register_result(fixed)
         return fixed
 
-    def check_gathered_media(self, spec, backgrounds: list[Path], *, source: str = "gather") -> ClipCheckResult:
+    def _script_entities(self, spec):
         import story_media
 
-        entities = story_media.extract_story_entities(
-            title=spec.title,
-            event_title=spec.event_title,
-            hook=spec.hook,
-            script=spec.script,
-            hashtags=spec.hashtags,
-            home_team=spec.home_team,
-            away_team=spec.away_team,
-        )
-        subject_paths, broll_paths = story_media.partition_story_media(backgrounds, entities)
+        return story_media.entities_from_spec(spec)
+
+    def check_gathered_media(self, spec, backgrounds: list[Path], *, source: str = "gather") -> ClipCheckResult:
+        return self._check_visual_paths(spec, backgrounds, self._script_entities(spec), source=source)
+
+    def check_scene_renders(self, spec, scene_renders: list[dict]) -> ClipCheckResult:
+        paths: list[Path] = []
+        for render in scene_renders:
+            bg = Path(render["bg"])
+            if not bg.exists():
+                continue
+            if "scene_" in bg.name and bg.parent.name.startswith("wsv-video-"):
+                continue
+            paths.append(bg)
+        return self._check_visual_paths(spec, paths, self._script_entities(spec), source="timeline")
+
+    def _check_visual_paths(self, spec, paths: list[Path], entities, *, source: str) -> ClipCheckResult:
+        import story_media
+
+        script = str(getattr(spec, "script", "") or "")
         subject: list[tuple[float, str]] = []
         broll: list[str] = []
         issues: list[str] = []
+        rejected: list[str] = []
 
-        for path in subject_paths:
-            if path.suffix.lower() not in VIDEO_EXTS:
+        for path in paths:
+            name = path.name
+            if path.suffix.lower() not in VIDEO_EXTS and path.suffix.lower() not in {
+                ".jpg", ".jpeg", ".png", ".webp",
+            }:
+                continue
+            if not story_media.is_story_visual(path, entities, script=script):
+                rejected.append(name)
+                if path.suffix.lower() in VIDEO_EXTS:
+                    issues.append(f"unrelated clip: {name}")
+                else:
+                    issues.append(f"unrelated photo: {name}")
                 continue
             score = story_media.score_media_path(path, entities)
-            if story_media.path_matches_story(path, entities, min_score=1.0):
-                subject.append((score, path.name))
-            else:
-                issues.append(f"clip failed story match: {path.name}")
-
-        for path in broll_paths:
             if path.suffix.lower() in VIDEO_EXTS:
-                broll.append(path.name)
+                if story_media._is_stadium_broll(path):
+                    broll.append(name)
+                elif score >= story_media.min_visual_match_score(entities):
+                    subject.append((score, name))
+                else:
+                    issues.append(f"clip score {score:.1f} too low: {name}")
+            elif score >= story_media.min_visual_match_score(entities):
+                subject.append((score, name))
+            else:
+                issues.append(f"photo score {score:.1f} too low: {name}")
+
+        if rejected and entities.has_subjects():
+            subject_label = entities.primary_player or ", ".join(entities.teams[:3])
+            issues.insert(0, f"blocked {len(rejected)} visual(s) not in script — must match {subject_label}")
 
         post_id = str(spec.post_id or "")
         title = str(spec.title or spec.event_title or post_id)
         return self._finalize_result(
             post_id, title, subject, broll, issues, source=source,
             story_key=_story_key(entities, title),
+            entities=entities,
         )
-
-    def check_scene_renders(self, spec, scene_renders: list[dict]) -> ClipCheckResult:
-        paths = [Path(r["bg"]) for r in scene_renders if r.get("is_video")]
-        return self.check_gathered_media(spec, paths, source="timeline")
 
     def check_approval_file(self, approval_file: Path | str, *, fast: bool = True) -> ClipCheckReport:
         path = Path(approval_file)
@@ -259,18 +292,13 @@ class Reel:
     def _fetch_additional_clips(self, spec) -> list[Path]:
         import story_media
 
-        entities = story_media.extract_story_entities(
-            title=spec.title,
-            event_title=spec.event_title,
-            hook=spec.hook,
-            script=spec.script,
-            hashtags=spec.hashtags,
-            home_team=spec.home_team,
-            away_team=spec.away_team,
+        entities = self._script_entities(spec)
+        event_queries = story_media.build_script_media_queries(
+            entities, str(getattr(spec, "script", "") or ""),
         )
-        event_queries = story_media.build_event_search_queries(
+        event_queries.extend(story_media.build_event_search_queries(
             entities, title=spec.title, event_title=spec.event_title, script=spec.script,
-        )
+        ))
         paths: list[Path] = []
 
         if entities.player_focused():
@@ -304,18 +332,15 @@ class Reel:
             except Exception:  # noqa: BLE001
                 pass
 
-        return story_media.filter_media_paths(paths, entities)
+        return story_media.filter_media_paths(
+            paths, entities, script=str(getattr(spec, "script", "") or ""),
+        )
 
     def _rescan_cached_clips(self, spec) -> list[Path]:
         import story_media
 
-        entities = story_media.extract_story_entities(
-            title=spec.title,
-            event_title=spec.event_title,
-            hook=spec.hook,
-            script=spec.script,
-            hashtags=spec.hashtags,
-        )
+        entities = self._script_entities(spec)
+        script = str(getattr(spec, "script", "") or "")
         candidates: list[Path] = []
         for folder in ("clips", "archive"):
             root = self.assets_dir / folder
@@ -324,7 +349,7 @@ class Reel:
             for path in root.rglob("*"):
                 if path.suffix.lower() in VIDEO_EXTS and path.stat().st_size > 50_000:
                     candidates.append(path)
-        return story_media.rank_media_paths(candidates, entities)
+        return story_media.rank_media_paths(candidates, entities, script=script)
 
     def _try_alternate_clip(
         self,
@@ -338,13 +363,8 @@ class Reel:
 
         import story_media
 
-        entities = story_media.extract_story_entities(
-            title=spec.title,
-            event_title=spec.event_title,
-            hook=spec.hook,
-            script=spec.script,
-            hashtags=spec.hashtags,
-        )
+        entities = self._script_entities(spec)
+        script = str(getattr(spec, "script", "") or "")
         post_id = str(spec.post_id or "")
         title = str(spec.title or spec.event_title or post_id)
         story_key = _story_key(entities, title)
@@ -378,6 +398,7 @@ class Reel:
         import story_media
 
         entities = _entities_from_manifest(manifest)
+        script = str(manifest.get("script") or "")
         clips = manifest.get("clips", [])
         subject: list[tuple[float, str]] = []
         broll: list[str] = []
@@ -388,21 +409,17 @@ class Reel:
                 continue
             path = Path(str(item.get("path", "")))
             name = path.name
-            if story_media._is_rejected_path(path):
-                issues.append(f"rejected clip in manifest: {name}")
-                continue
-            if story_media._is_stadium_broll(path):
-                broll.append(name)
+            if not story_media.is_story_visual(path, entities, script=script):
+                issues.append(f"manifest visual not story-matched: {name}")
                 continue
             score = float(item.get("score") or story_media.score_media_path(path, entities))
-            if story_media.path_matches_story(path, entities, min_score=1.0):
+            if path.suffix.lower() in VIDEO_EXTS:
                 subject.append((score, name))
-            else:
-                issues.append(f"manifest clip not story-matched: {name}")
 
         return self._finalize_result(
             post_id, title, subject, broll, issues, source="manifest",
             story_key=_story_key(entities, title),
+            entities=entities,
         )
 
     def _finalize_result(
@@ -415,21 +432,39 @@ class Reel:
         *,
         source: str,
         story_key: str,
+        entities=None,
     ) -> ClipCheckResult:
+        import story_media
+
         subject.sort(key=lambda item: item[0], reverse=True)
         subject_names = [name for _, name in subject]
         primary = subject_names[0] if subject_names else None
         primary_score = subject[0][0] if subject else 0.0
+        min_score = self.min_clip_score
+        if entities and entities.team_focused():
+            min_score = max(min_score, 1.5)
+        elif entities and entities.player_focused():
+            min_score = max(min_score, 1.25)
 
-        if not subject_names:
-            if broll:
-                issues.append("only generic stadium b-roll video, no subject clip")
-            else:
-                issues.append("no story-specific video clip for this short")
+        unrelated = [issue for issue in issues if issue.startswith("unrelated ")]
+        if unrelated and entities and entities.has_subjects():
             status = "fail"
             passed = False
-        elif primary_score < self.min_clip_score:
-            issues.append(f"best clip score {primary_score:.1f} below threshold {self.min_clip_score}")
+        elif source == "timeline" and issues:
+            status = "fail"
+            passed = False
+        elif not subject_names:
+            if broll:
+                issues.append("only generic stadium b-roll video, no subject clip")
+            elif entities and entities.team_focused():
+                teams = ", ".join(entities.teams[:3]) or "story teams"
+                issues.append(f"no script-matched soccer visual for {teams}")
+            else:
+                issues.append("no script-matched photo or video for this short")
+            status = "fail"
+            passed = False
+        elif primary_score < min_score:
+            issues.append(f"best clip score {primary_score:.1f} below threshold {min_score}")
             status = "warn"
             passed = False
         else:
@@ -514,44 +549,41 @@ def save_clip_manifest(
     import story_media
 
     if entities is None:
-        entities = story_media.extract_story_entities(
-            title=spec.title,
-            event_title=spec.event_title,
-            hook=spec.hook,
-            script=spec.script,
-            hashtags=spec.hashtags,
-            home_team=spec.home_team,
-            away_team=spec.away_team,
-        )
+        entities = story_media.entities_from_spec(spec)
 
+    script = str(getattr(spec, "script", "") or "")
     seen: set[str] = set()
-    clips: list[dict[str, Any]] = []
+    visuals: list[dict[str, Any]] = []
     for render in scene_renders:
-        if not render.get("is_video"):
-            continue
         path = Path(render["bg"])
-        key = str(path.resolve()) if path.exists() else str(path)
+        if not path.exists():
+            continue
+        if "scene_" in path.name and path.parent.name.startswith("wsv-video-"):
+            continue
+        key = str(path.resolve())
         if key in seen:
             continue
         seen.add(key)
         score = story_media.score_media_path(path, entities)
-        clips.append({
+        visuals.append({
             "path": str(path),
             "name": path.name,
-            "is_video": True,
+            "is_video": bool(render.get("is_video")),
             "score": round(score, 2),
-            "subject_matched": story_media.path_matches_story(path, entities, min_score=1.0),
+            "subject_matched": story_media.is_story_visual(path, entities, script=script),
             "stadium_broll": story_media._is_stadium_broll(path),
         })
 
-    clips.sort(key=lambda item: item["score"], reverse=True)
+    visuals.sort(key=lambda item: item["score"], reverse=True)
+    video_clips = [v for v in visuals if v["is_video"]]
     manifest = {
         "agent": AGENT_NAME,
         "post_id": spec.post_id,
         "title": spec.title or spec.event_title,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S utc"),
-        "clips": clips,
-        "primary_clip": clips[0]["name"] if clips else None,
+        "clips": video_clips,
+        "visuals": visuals,
+        "primary_clip": video_clips[0]["name"] if video_clips else None,
         "story_key": _story_key(entities, spec.title or spec.event_title),
     }
     manifest_path = output.with_suffix(".clips.json")
@@ -581,7 +613,8 @@ def _story_key(entities, title: str) -> str:
 def _entities_from_manifest(manifest: dict[str, Any]):
     import story_media
 
-    return story_media.extract_story_entities(
+    return story_media.extract_media_entities(
+        script=str(manifest.get("script") or ""),
         title=str(manifest.get("title", "")),
         event_title=str(manifest.get("title", "")),
     )

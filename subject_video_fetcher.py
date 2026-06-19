@@ -118,15 +118,7 @@ def gather_player_story_media(
 
     import story_media
 
-    entities = story_media.extract_story_entities(
-        title=spec.title,
-        event_title=spec.event_title,
-        hook=spec.hook,
-        script=spec.script,
-        hashtags=spec.hashtags,
-        home_team=spec.home_team,
-        away_team=spec.away_team,
-    )
+    entities = story_media.entities_from_spec(spec)
     player = entities.primary_player or (entities.players[0] if entities.players else "")
     if not player:
         return SubjectVideoResult(log_line="No primary player; skipping subject video search.")

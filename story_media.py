@@ -90,6 +90,7 @@ PLAYER_COUNTRIES: dict[str, str] = {
     "Florian Wirtz": "Germany",
     "Ousmane Dembele": "France",
     "Thomas Tuchel": "Germany",
+    "Folarin Balogun": "USA",
 }
 
 PLAYER_NAMES: dict[str, str] = {
@@ -121,6 +122,8 @@ PLAYER_NAMES: dict[str, str] = {
     "dembélé": "Ousmane Dembele",
     "tuchel": "Thomas Tuchel",
     "vozinha": "Vozinha",
+    "balogun": "Folarin Balogun",
+    "folarin balogun": "Folarin Balogun",
 }
 
 _SORTED_PLAYER_KEYS = sorted(PLAYER_NAMES.keys(), key=len, reverse=True)
@@ -151,6 +154,57 @@ _INVALID_TEAM_TAIL = {
     "hat", "trick", "hero", "world", "cup", "live", "the", "into", "history", "writes",
     "nets", "win", "wins", "goal", "goals", "scores", "report", "highlights",
 }
+
+_SKIP_PERSON_WORDS = frozenset({
+    "world", "cup", "fifa", "president", "trump", "american", "united", "states",
+    "world cup", "group", "match", "final", "league", "coach", "manager", "team",
+    "power", "rankings", "brand", "nike", "adidas", "post", "today", "breaking",
+})
+
+_USA_PATTERNS = (
+    r"\bunited states\b",
+    r"\busmnt\b",
+    r"\bu\.s\.\b",
+    r"\bu\.s\b",
+    r"\bthe us\b",
+    r"\bus world cup\b",
+    r"\bworld cup star who couldn't be an american\b",
+    r"\bamerican under\b",
+    r"\bpower rankings after one game: u\.s\b",
+)
+
+
+def _infer_teams_from_text(lowered: str) -> list[str]:
+    teams: list[str] = []
+    if any(re.search(pattern, lowered) for pattern in _USA_PATTERNS):
+        _add_team(teams, "USA")
+    if re.search(r"\bamerican\b", lowered) and "world cup" in lowered:
+        _add_team(teams, "USA")
+    return teams
+
+
+def _extract_script_players(blob: str) -> list[str]:
+    found: list[str] = []
+    for first, last in re.findall(r"\b([A-Z][a-z]{2,})\s+([A-Z][a-z]{2,})\b", blob):
+        if first.lower() in _SKIP_PERSON_WORDS or last.lower() in _SKIP_PERSON_WORDS:
+            continue
+        name = f"{first} {last}"
+        name_l = name.lower()
+        if any(re.search(rf"\b{re.escape(token)}\b", name_l) for token in _SORTED_TEAMS):
+            continue
+        if name not in found:
+            found.append(name)
+    for last in re.findall(
+        r"\b([A-Z][a-z]{3,})\s+(?:scored|scores|saved|assisted|netted|struck|header|equaliz)",
+        blob,
+    ):
+        if last.lower() in _SKIP_PERSON_WORDS:
+            continue
+        if any(re.search(rf"\b{re.escape(token)}\b", last.lower()) for token in _SORTED_TEAMS):
+            continue
+        if last not in found:
+            found.append(last)
+    return found[:3]
 
 
 def _clean_team_label(name: str) -> str | None:
@@ -195,19 +249,18 @@ class StoryEntities:
     def player_focused(self) -> bool:
         return bool(self.primary_player)
 
+    def team_focused(self) -> bool:
+        """Story is about national/club teams, not a single named player."""
 
-def extract_story_entities(
+        return bool(self.teams) and not self.primary_player
+
+
+def _extract_core_entities(
+    blob: str,
     *,
-    title: str = "",
-    script: str = "",
-    hook: str = "",
-    event_title: str = "",
-    hashtags: list[str] | None = None,
     home_team: str = "",
     away_team: str = "",
 ) -> StoryEntities:
-    tag_text = " ".join(str(t) for t in (hashtags or []))
-    blob = " ".join(part for part in (title, event_title, hook, script, tag_text, home_team, away_team) if part)
     lowered = blob.lower().replace("hat-trick", "hat trick")
 
     players: list[str] = []
@@ -217,11 +270,19 @@ def extract_story_entities(
             if name not in players:
                 players.append(name)
 
+    for name in _extract_script_players(blob):
+        canonical = PLAYER_NAMES.get(name.lower(), name)
+        if canonical not in players:
+            players.append(canonical)
+
     teams: list[str] = []
     for token in _SORTED_TEAMS:
         if re.search(rf"\b{re.escape(token)}\b", lowered):
             display = TEAM_DISPLAY.get(token, token.title())
             _add_team(teams, display)
+
+    for inferred in _infer_teams_from_text(lowered):
+        _add_team(teams, inferred)
 
     for match in re.finditer(
         r"\b([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\s+(?:vs\.?|v|beat|defeat|draw with|held|face|host)\s+([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\b",
@@ -245,16 +306,128 @@ def extract_story_entities(
     if away_team.strip():
         _add_team(teams, away_team.strip())
 
-    event_context = _detect_event_context(lowered)
-    visual_keywords = _extract_visual_keywords(lowered)
-    primary_player = _primary_player(title or event_title, lowered, players)
+    return StoryEntities(players=players[:3], teams=teams[:4])
+
+
+def _merge_entity_fields(base: StoryEntities, extra: StoryEntities) -> StoryEntities:
+    players = list(base.players)
+    for player in extra.players:
+        if player not in players:
+            players.append(player)
+    teams = list(base.teams)
+    for team in extra.teams:
+        if team not in teams:
+            teams.append(team)
     return StoryEntities(
         players=players[:3],
         teams=teams[:4],
-        event_context=event_context,
-        visual_keywords=visual_keywords,
-        primary_player=primary_player,
+        event_context=base.event_context or extra.event_context,
+        visual_keywords=base.visual_keywords or extra.visual_keywords,
+        primary_player=base.primary_player or extra.primary_player,
     )
+
+
+def _attach_player_countries(entities: StoryEntities) -> None:
+    for player in list(entities.players):
+        country = PLAYER_COUNTRIES.get(player, "")
+        if country:
+            _add_team(entities.teams, country)
+    if entities.primary_player:
+        country = PLAYER_COUNTRIES.get(entities.primary_player, "")
+        if country:
+            _add_team(entities.teams, country)
+
+
+def extract_media_entities(
+    *,
+    script: str = "",
+    title: str = "",
+    hook: str = "",
+    event_title: str = "",
+    hashtags: list[str] | None = None,
+    home_team: str = "",
+    away_team: str = "",
+) -> StoryEntities:
+    """Script-first subjects for media fetch + Reel validation."""
+
+    script_blob = (script or "").strip()
+    headline = " ".join(part for part in (title, event_title, hook) if part)
+
+    core = (
+        _extract_core_entities(script_blob, home_team=home_team, away_team=away_team)
+        if script_blob
+        else StoryEntities()
+    )
+    _attach_player_countries(core)
+
+    if not core.has_subjects() and headline:
+        core = _merge_entity_fields(
+            core,
+            _extract_core_entities(headline, home_team=home_team, away_team=away_team),
+        )
+        _attach_player_countries(core)
+
+    context_blob = f"{script_blob} {headline}".lower()
+    core.event_context = _detect_event_context(context_blob)
+    core.visual_keywords = _extract_visual_keywords((script_blob or headline).lower())
+
+    if script_blob:
+        script_l = script_blob.lower()
+        for player in core.players:
+            last = player.split()[-1].lower()
+            if last in script_l or player.lower() in script_l:
+                core.primary_player = player
+                break
+        if not core.primary_player and core.players:
+            core.primary_player = core.players[0]
+    else:
+        core.primary_player = _primary_player(title or event_title, context_blob, core.players)
+        if not core.primary_player and core.players:
+            core.primary_player = core.players[0]
+
+    return core
+
+
+def entities_from_spec(spec) -> StoryEntities:
+    """Media entities derived from the short's narration script."""
+
+    return extract_media_entities(
+        script=str(getattr(spec, "script", "") or ""),
+        title=str(getattr(spec, "title", "") or ""),
+        event_title=str(getattr(spec, "event_title", "") or ""),
+        hook=str(getattr(spec, "hook", "") or ""),
+        hashtags=list(getattr(spec, "hashtags", []) or []),
+        home_team=str(getattr(spec, "home_team", "") or ""),
+        away_team=str(getattr(spec, "away_team", "") or ""),
+    )
+
+
+def extract_story_entities(
+    *,
+    title: str = "",
+    script: str = "",
+    hook: str = "",
+    event_title: str = "",
+    hashtags: list[str] | None = None,
+    home_team: str = "",
+    away_team: str = "",
+) -> StoryEntities:
+    tag_text = " ".join(str(t) for t in (hashtags or []))
+    blob = " ".join(part for part in (title, event_title, hook, script, tag_text, home_team, away_team) if part)
+    core = _extract_core_entities(blob, home_team=home_team, away_team=away_team)
+    _attach_player_countries(core)
+    lowered = blob.lower().replace("hat-trick", "hat trick")
+    core.event_context = _detect_event_context(lowered)
+    core.visual_keywords = _extract_visual_keywords(lowered)
+    core.primary_player = _primary_player(title or event_title, lowered, core.players)
+    if not core.primary_player and core.players:
+        for name in core.players:
+            if name.lower() in lowered or name.split()[-1].lower() in lowered:
+                core.primary_player = name
+                break
+        if not core.primary_player:
+            core.primary_player = core.players[0]
+    return core
 
 
 def _extract_visual_keywords(text: str) -> list[str]:
@@ -320,8 +493,13 @@ def _extract_visual_keywords(text: str) -> list[str]:
     if "world cup" in text:
         visuals.append("FIFA World Cup")
 
-    if any(w in text for w in ("injury", "injured", "calf", "hamstring", "knock", "out vs", "ruled out", "miss")):
+    if re.search(r"\b(?:injury|injured|calf|hamstring|ruled out)\b", text):
         visuals.extend(["training sideline", "injury treatment", "substitution bench", "medical staff"])
+    if re.search(r"\bout vs\b", text):
+        visuals.extend(["training sideline", "substitution bench"])
+
+    if re.search(r"\b(?:gk|goalkeeper|keeper)\b", text) or " gaffe" in text:
+        visuals.extend(["goalkeeper save", "goalkeeper error", "goalkeeper football"])
 
     if any(w in text for w in ("coach", "manager", "tuchel", "deschamps", "scaloni")):
         visuals.extend(["coach press conference", "manager sideline", "team talk"])
@@ -340,6 +518,56 @@ def _extract_visual_keywords(text: str) -> list[str]:
 
 
 _SKIP_KEYWORDS = frozenset({"world", "cup", "fifa", "football", "soccer", "the", "and", "for", "with"})
+
+_SOCCER_TEXT_MARKERS = (
+    "soccer", "football", "futbol", "fifa", "world cup", "goalkeeper", "striker",
+    "midfielder", "penalty", "national team", "selección", "selecao", "pitch",
+    "stadium", "supporters", "fans", "match", "goal", "keeper", "winger",
+)
+
+_TEAM_ALIASES: dict[str, tuple[str, ...]] = {
+    "south korea": ("south korea", "korea republic", "korean", "korea", "taeguk"),
+    "mexico": ("mexico", "mexican", "méxico", "el tri"),
+    "usa": ("usa", "united states", "usmnt", "american", "u s", "u.s"),
+    "argentina": ("argentina", "argentine", "albiceleste"),
+    "brazil": ("brazil", "brazilian", "brasil"),
+    "england": ("england", "english", "three lions"),
+    "france": ("france", "french", "les bleus"),
+    "usa": ("usa", "united states", "usmnt", "american"),
+    "canada": ("canada", "canadian"),
+    "japan": ("japan", "japanese"),
+    "germany": ("germany", "german", "deutschland"),
+    "spain": ("spain", "spanish", "españa", "espana"),
+    "portugal": ("portugal", "portuguese"),
+}
+
+
+def team_aliases(team: str) -> list[str]:
+    key = team.strip().lower()
+    aliases = list(_TEAM_ALIASES.get(key, (key,)))
+    if team.strip() and team.strip().lower() not in aliases:
+        aliases.insert(0, team.strip().lower())
+    return aliases
+
+
+def text_matches_team(text: str, entities: StoryEntities) -> bool:
+    """True when text references at least one story team (not generic world-cup noise)."""
+
+    if not entities.teams:
+        return True
+    lowered = text.lower()
+    for team in entities.teams:
+        for alias in team_aliases(team):
+            if len(alias) < 3:
+                continue
+            if re.search(rf"\b{re.escape(alias)}\b", lowered) or alias in lowered:
+                return True
+    return False
+
+
+def is_soccer_related_text(text: str) -> bool:
+    lowered = text.lower()
+    return any(marker in lowered for marker in _SOCCER_TEXT_MARKERS)
 
 
 def score_media_relevance(
@@ -374,22 +602,35 @@ def score_media_relevance(
         if last not in lowered and first not in lowered:
             return 0.0
 
+    if entities.team_focused() and not text_matches_team(lowered, entities):
+        return 0.0
+
     score = 0.0
+    if entities.teams:
+        for team in entities.teams:
+            for alias in team_aliases(team):
+                if alias in lowered:
+                    score += 2.0
+                    break
+
     for kw in entities.keywords():
         if kw in _SKIP_KEYWORDS or len(kw) < 4:
             continue
         if kw in lowered:
-            score += 1.0
+            score += 0.5
 
     for visual in entities.visual_keywords:
         for word in visual.lower().split():
             if len(word) > 2 and word in lowered:
-                score += 0.6
+                score += 0.4
 
     if query:
         for word in re.sub(r"[^\w\s]", " ", query.lower()).split():
             if len(word) > 3 and word in lowered:
-                score += 0.4
+                score += 0.3
+
+    if entities.team_focused() and not is_soccer_related_text(lowered):
+        score *= 0.25
 
     return score
 
@@ -494,10 +735,41 @@ def build_event_search_queries(
             if any(visual.lower().startswith(prefix) for prefix in ("birthday", "number", "golden", "trophy", "hat trick")):
                 queries.append(visual)
     else:
-        for team in entities.teams[:2]:
-            queries.append(f"{team} national football team {ctx}".strip())
+        teams = entities.teams[:3]
+        for team in teams:
+            queries.extend(
+                [
+                    f"{team} national football team {ctx}".strip(),
+                    f"{team} football team",
+                    f"{team} soccer team",
+                    f"{team} football players",
+                    f"{team} national team training",
+                    f"{team} football fans stadium",
+                ]
+            )
             if ctx:
-                queries.append(f"{team} {ctx} match")
+                queries.extend(
+                    [
+                        f"{team} {ctx} match",
+                        f"{team} {ctx} football",
+                        f"{team} {ctx} goal",
+                    ]
+                )
+        if "goalkeeper" in blob or re.search(r"\bgk\b", blob) or " gaffe" in blob:
+            for team in teams:
+                queries.append(f"{team} goalkeeper football")
+                queries.append(f"{team} goalkeeper save")
+        if len(teams) >= 2:
+            t0, t1 = teams[0], teams[1]
+            queries.extend(
+                [
+                    f"{t0} vs {t1} football",
+                    f"{t0} {t1} {ctx} football".strip(),
+                    f"{t0} vs {t1} {ctx} match".strip(),
+                    f"{t1} vs {t0} national team football",
+                ]
+            )
+        queries.extend(build_media_queries(entities))
 
     seen: set[str] = set()
     unique: list[str] = []
@@ -572,10 +844,295 @@ _REJECT_PATH_MARKERS = (
     "tommy-robinson", "hooligan", "god-of-war", "godofwar", "minecraft", "fortnite",
     "violence-in-belgium", "marshmello", "jogosdehoje", "televisi-n-p-blica",
     "rise-of-a-legend", "documentary", "podcast", "talk-show", "news-",
-    "flip-book", "barracos-de-televis",
+    "flip-book", "barracos-de-televis", "disbanding", "parliament", "politics",
+    "protest", "election", "military", "war ", "battlefield",
 )
 
 _STADIUM_BROLL_MARKERS = ("stadium", "crowd", "lights", "atmosphere", "fans", "supporters")
+
+
+def text_matches_player(text: str, entities: StoryEntities) -> bool:
+    player = entities.primary_player
+    if not player:
+        return False
+    parts = [p.lower() for p in player.split() if p]
+    lowered = text.lower()
+    return parts[-1] in lowered or (len(parts[0]) > 2 and parts[0] in lowered)
+
+
+def _story_flag_codes(entities: StoryEntities) -> set[str]:
+    try:
+        from wikimedia_fetcher import COUNTRY_CODES
+    except ImportError:
+        return set()
+
+    codes: set[str] = set()
+    teams = list(entities.teams)
+    if entities.primary_player:
+        country = PLAYER_COUNTRIES.get(entities.primary_player, "")
+        if country and country not in teams:
+            teams.append(country)
+    for team in teams:
+        team_l = team.lower().strip()
+        for name, code in COUNTRY_CODES.items():
+            if name == team_l or name in team_l or team_l in name:
+                codes.add(code.replace("-", "_"))
+                break
+    return codes
+
+
+def _is_story_flag_path(path: Path | str, entities: StoryEntities) -> bool:
+    name = Path(path).name.lower()
+    if not name.startswith("flag-"):
+        return False
+    code = name[5:].rsplit(".", 1)[0]
+    return code in _story_flag_codes(entities)
+
+
+def _allowed_player_tokens(entities: StoryEntities) -> set[str]:
+    tokens: set[str] = set()
+    names = list(entities.players)
+    if entities.primary_player and entities.primary_player not in names:
+        names.insert(0, entities.primary_player)
+    for player in names:
+        for part in player.lower().split():
+            if len(part) > 2:
+                tokens.add(part)
+        for key, canonical in PLAYER_NAMES.items():
+            if canonical.lower() == player.lower() or key in player.lower():
+                tokens.add(key)
+                tokens.add(canonical.split()[-1].lower())
+    return tokens
+
+
+def _allowed_team_aliases(entities: StoryEntities) -> set[str]:
+    aliases: set[str] = set()
+    teams = list(entities.teams)
+    for player in entities.players:
+        country = PLAYER_COUNTRIES.get(player, "")
+        if country and country not in teams:
+            teams.append(country)
+    if entities.primary_player:
+        country = PLAYER_COUNTRIES.get(entities.primary_player, "")
+        if country and country not in teams:
+            teams.append(country)
+    for team in teams:
+        aliases.update(team_aliases(team))
+    return aliases
+
+
+def path_conflicts_with_story(path_text: str, entities: StoryEntities) -> bool:
+    """True when the file clearly depicts a different player/team than this story."""
+
+    if not entities.has_subjects():
+        return False
+
+    text = path_text.lower()
+    allowed_players = _allowed_player_tokens(entities)
+    allowed_teams = _allowed_team_aliases(entities)
+
+    for key, full_name in PLAYER_NAMES.items():
+        last = full_name.split()[-1].lower()
+        if key not in text and last not in text:
+            continue
+        if key in allowed_players or last in allowed_players:
+            continue
+        if full_name.lower() in {p.lower() for p in entities.players}:
+            continue
+        if entities.primary_player and full_name.lower() == entities.primary_player.lower():
+            continue
+        return True
+
+    for team_label in set(WORLD_CUP_TEAMS_TO_TRACK) | set(_TEAM_ALIASES):
+        display = TEAM_DISPLAY.get(team_label, team_label.title())
+        for alias in team_aliases(display):
+            if len(alias) < 3 or alias not in text:
+                continue
+            if alias in allowed_teams:
+                continue
+            return True
+    return False
+
+
+def build_script_media_queries(entities: StoryEntities, script: str = "") -> list[str]:
+    """Search phrases anchored to what the narration actually says."""
+
+    script = (script or "").strip()
+    script_l = script.lower()
+    ctx = entities.event_context or "World Cup"
+    queries: list[str] = []
+
+    script_players = [
+        p for p in entities.players
+        if p.split()[-1].lower() in script_l or p.lower() in script_l
+    ]
+    script_teams = [
+        t for t in entities.teams
+        if any(alias in script_l for alias in team_aliases(t))
+    ]
+    if not script_players:
+        script_players = list(entities.players)
+    if not script_teams:
+        script_teams = list(entities.teams)
+
+    for player in script_players[:2]:
+        last = player.split()[-1]
+        queries.extend(
+            [
+                f"{player} football",
+                f"{player} soccer",
+                f"{last} {ctx} football",
+                f"{player} {ctx}",
+            ]
+        )
+        country = PLAYER_COUNTRIES.get(player, "")
+        if country:
+            queries.extend(
+                [
+                    f"{player} {country} football",
+                    f"{country} national football team {ctx}",
+                ]
+            )
+
+    for team in script_teams[:3]:
+        queries.extend(
+            [
+                f"{team} national football team",
+                f"{team} football team {ctx}",
+                f"{team} soccer team",
+                f"{team} football players",
+            ]
+        )
+
+    if len(script_teams) >= 2:
+        queries.append(f"{script_teams[0]} vs {script_teams[1]} football")
+
+    for visual in entities.visual_keywords[:4]:
+        if script_l and any(word in script_l for word in visual.lower().split() if len(word) > 3):
+            queries.append(f"{visual} football")
+
+    seen: set[str] = set()
+    unique: list[str] = []
+    for query in queries:
+        q = re.sub(r"\s+", " ", query).strip()
+        if q and q.lower() not in seen:
+            seen.add(q.lower())
+            unique.append(q)
+    return unique[:20]
+
+
+def path_matches_script(path_text: str, entities: StoryEntities, script: str) -> bool:
+    """True when the asset matches a player/team named in the narration script."""
+
+    script = (script or "").strip()
+    if not script:
+        return True
+
+    script_l = script.lower()
+    script_players = [
+        p for p in entities.players
+        if p.split()[-1].lower() in script_l or p.lower() in script_l
+    ]
+    script_teams = [
+        t for t in entities.teams
+        if any(alias in script_l for alias in team_aliases(t))
+    ]
+
+    for player in script_players:
+        country = PLAYER_COUNTRIES.get(player, "")
+        if country and country not in script_teams:
+            script_teams.append(country)
+
+    if script_players:
+        player_entities = StoryEntities(
+            players=script_players,
+            teams=script_teams,
+            primary_player=script_players[0],
+        )
+        if text_matches_player(path_text, player_entities):
+            return True
+        country = PLAYER_COUNTRIES.get(script_players[0], "")
+        if country and text_matches_team(path_text, StoryEntities(teams=[country])):
+            return True
+
+    if script_teams and text_matches_team(path_text, StoryEntities(teams=script_teams)):
+        return True
+
+    if not script_players and not script_teams:
+        return text_matches_player(path_text, entities) or text_matches_team(path_text, entities)
+
+    return False
+
+
+def min_visual_match_score(entities: StoryEntities) -> float:
+    if entities.player_focused():
+        return 1.25
+    if entities.team_focused():
+        return 1.5
+    return 0.75
+
+
+def is_story_visual(
+    path: Path | str,
+    entities: StoryEntities,
+    *,
+    script: str = "",
+    min_score: float | None = None,
+) -> bool:
+    """Strict gate — every photo/clip must match the short's script subjects."""
+
+    if _is_rejected_path(path):
+        return False
+
+    if not entities.has_subjects():
+        return False
+
+    p = Path(path)
+    path_text = _path_subject_tokens(p)
+
+    if path_conflicts_with_story(path_text, entities):
+        return False
+
+    if _is_story_flag_path(p, entities):
+        return True
+
+    if script and not path_matches_script(path_text, entities, script):
+        return False
+
+    is_video = p.suffix.lower() in {".mp4", ".webm", ".mov", ".m4v"}
+
+    if entities.player_focused():
+        country = PLAYER_COUNTRIES.get(entities.primary_player, "")
+        player_ok = text_matches_player(path_text, entities)
+        country_ok = bool(country) and text_matches_team(path_text, StoryEntities(teams=[country]))
+        if not player_ok and not country_ok:
+            return False
+    elif entities.team_focused() and not text_matches_team(path_text, entities):
+        return False
+
+    if is_video and not is_soccer_related_text(path_text):
+        return False
+
+    if _is_stadium_broll(p):
+        if entities.team_focused():
+            return False
+        if not text_matches_player(path_text, entities) and not text_matches_team(path_text, entities):
+            return False
+
+    threshold = min_score if min_score is not None else min_visual_match_score(entities)
+    return score_media_path(p, entities) >= threshold
+
+
+def filter_story_visuals(paths: list, entities: StoryEntities, *, script: str = "") -> list[Path]:
+    """Keep only paths that pass the strict script-visual gate."""
+
+    matched: list[Path] = []
+    for path in paths:
+        if _is_generic_stock(path, entities, script=script):
+            continue
+        if is_story_visual(path, entities, script=script):
+            matched.append(Path(path))
+    return matched
 
 
 def _path_subject_tokens(path: Path | str) -> str:
@@ -629,9 +1186,13 @@ def score_media_path(path: Path | str, entities: StoryEntities) -> float:
             score += 1.0
     if entities.teams:
         for team in entities.teams:
-            if team.lower() in text:
-                score += 0.5
+            for alias in team_aliases(team):
+                if alias in text:
+                    score += 2.5
+                    break
     if score <= 0:
+        return 0.0
+    if entities.team_focused() and not is_soccer_related_text(text):
         return 0.0
     score += media_recency.recency_bonus(text)
     if str(path).lower().endswith((".mp4", ".webm")):
@@ -649,35 +1210,21 @@ def _is_stadium_broll(path: Path | str) -> bool:
     return "pexels-" in name and any(marker in name for marker in _STADIUM_BROLL_MARKERS)
 
 
-def path_matches_story(path: Path | str, entities: StoryEntities, *, min_score: float = 1.0) -> bool:
+def path_matches_story(
+    path: Path | str,
+    entities: StoryEntities,
+    *,
+    script: str = "",
+    min_score: float = 1.0,
+) -> bool:
     """True when a local file clearly belongs to this story's player/team."""
 
-    if _is_rejected_path(path):
-        return False
-    p = Path(path)
-    if _is_stadium_broll(p):
-        return entities.player_focused() or bool(entities.teams)
-    score = score_media_path(p, entities)
-    if score >= min_score:
-        return True
-    if entities.player_focused() and _is_archive_clip(p):
-        path_text = _path_subject_tokens(p)
-        player = entities.primary_player or ""
-        parts = [part.lower() for part in player.split() if len(part) > 2]
-        if parts and not any(part in path_text for part in parts):
-            return False
-    if not (_is_archive_clip(p) or _is_trusted_fetched_media(p)):
-        return False
-    try:
-        import archive_fetcher
-
-        path_text = _path_subject_tokens(p)
-        return archive_fetcher.is_archive_relevant(path_text, entities, title=path_text, min_prominence=2.0)
-    except Exception:  # noqa: BLE001
-        return score > 0
+    if min_score != 1.0:
+        return is_story_visual(path, entities, script=script, min_score=min_score)
+    return is_story_visual(path, entities, script=script)
 
 
-def _is_generic_stock(path: Path | str, entities: StoryEntities) -> bool:
+def _is_generic_stock(path: Path | str, entities: StoryEntities, *, script: str = "") -> bool:
     """True for anonymous/wrong-player Pexels clips."""
 
     name = str(path).lower()
@@ -685,8 +1232,8 @@ def _is_generic_stock(path: Path | str, entities: StoryEntities) -> bool:
         return False
     if _is_stadium_broll(path):
         return False
-    if entities.player_focused() or entities.has_subjects():
-        return not path_matches_story(path, entities, min_score=0.5)
+    if entities.team_focused() or entities.player_focused():
+        return not path_matches_story(path, entities, script=script, min_score=0.5)
     return any(marker in name for marker in _GENERIC_STOCK_MARKERS)
 
 
@@ -702,26 +1249,17 @@ def _is_archive_clip(path: Path | str) -> bool:
     return "archive" in parts or str(path).startswith("archive-")
 
 
-def filter_media_paths(paths: list, entities: StoryEntities) -> list:
-    matched = []
-    for path in paths:
-        if _is_rejected_path(path):
-            continue
-        if _is_generic_stock(path, entities):
-            continue
-        if not path_matches_story(path, entities, min_score=0.75):
-            continue
-        matched.append(path)
-    return matched
+def filter_media_paths(paths: list, entities: StoryEntities, *, script: str = "") -> list:
+    return filter_story_visuals(paths, entities, script=script)
 
 
-def rank_media_paths(paths: list, entities: StoryEntities) -> list:
-    """Filter to subject-relevant files and sort best match first (videos preferred)."""
+def rank_media_paths(paths: list, entities: StoryEntities, *, script: str = "") -> list:
+    """Filter to script-relevant files and sort best match first (videos preferred)."""
 
     scored: list[tuple[float, Path]] = []
     for path in paths:
         p = Path(path)
-        if _is_rejected_path(p) or not path_matches_story(p, entities, min_score=0.75):
+        if _is_rejected_path(p) or not is_story_visual(p, entities, script=script):
             continue
         score = score_media_path(p, entities)
         if _is_stadium_broll(p):
@@ -755,14 +1293,21 @@ def rank_media_paths(paths: list, entities: StoryEntities) -> list:
     return ranked
 
 
-def partition_story_media(paths: list[Path], entities: StoryEntities) -> tuple[list[Path], list[Path]]:
-    """Split subject-matched assets from generic stadium b-roll filler."""
+def partition_story_media(
+    paths: list[Path],
+    entities: StoryEntities,
+    *,
+    script: str = "",
+) -> tuple[list[Path], list[Path]]:
+    """Split strict subject visuals from disallowed filler."""
 
     subject: list[Path] = []
     broll: list[Path] = []
     for path in paths:
+        if not is_story_visual(path, entities, script=script):
+            continue
         if _is_stadium_broll(path):
             broll.append(path)
-        elif path_matches_story(path, entities, min_score=0.75):
+        else:
             subject.append(path)
     return subject, broll

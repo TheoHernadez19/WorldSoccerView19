@@ -326,18 +326,18 @@ def primary_story_subject(entities: StoryEntities, *, title: str = "", hook: str
 
 
 def story_subject_terms(entities: StoryEntities, *, title: str = "", hook: str = "") -> list[str]:
-    """All terms that identify the story subject (must appear in archive item text)."""
+    """All terms that identify teams/players in this story."""
 
     from story_media import PLAYER_COUNTRIES
 
     terms: list[str] = []
     primary = primary_story_subject(entities, title=title, hook=hook)
-    if primary:
-        terms.extend(_team_aliases(primary))
 
-    for team in entities.teams:
-        if team.lower() != (primary or "").lower():
-            continue
+    teams_to_cover = list(entities.teams)
+    if primary and primary not in teams_to_cover:
+        teams_to_cover.insert(0, primary)
+
+    for team in teams_to_cover:
         for alias in _team_aliases(team):
             if alias not in terms:
                 terms.append(alias)
@@ -368,13 +368,15 @@ def rival_subject_terms(entities: StoryEntities, *, title: str = "", hook: str =
 
 
 def matches_story_subject(text: str, entities: StoryEntities, *, title: str = "", hook: str = "") -> bool:
-    """True when archive text actually references the story's subject."""
+    """True when archive text references a story team/player and is football-related."""
 
     subjects = story_subject_terms(entities, title=title, hook=hook)
     if not subjects:
         return True
     lowered = text.lower()
-    return any(term in lowered for term in subjects)
+    if not any(term in lowered for term in subjects):
+        return False
+    return _is_football_related(text, entities)
 
 
 def subject_prominence(title: str, description: str, entities: StoryEntities, *, hook: str = "") -> float:

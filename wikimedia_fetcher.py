@@ -131,16 +131,10 @@ def fetch_story_media(
             if path not in results:
                 results.append(path)
 
-    # Flag for the primary team/country (not every team mentioned in the story).
-    if not entities.player_focused():
-        try:
-            import archive_fetcher
-
-            primary = archive_fetcher.primary_story_subject(entities, title=title, hook=hook)
-        except Exception:  # noqa: BLE001
-            primary = entities.teams[0] if entities.teams else ""
-        if primary:
-            flag = _fetch_flag(primary, images_dir)
+    # Country flags for every team in the story (matchup shorts need both sides).
+    if not entities.player_focused() and entities.teams:
+        for team in entities.teams[:3]:
+            flag = _fetch_flag(team, images_dir)
             if flag and flag not in results:
                 results.append(flag)
 
