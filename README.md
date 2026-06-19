@@ -23,10 +23,13 @@ stories, generates videos, and publishes.
 
 ## Files
 
-- `main.py` - CLI: `scout`, `review`, `generate`, `upload`, `publish`, `profiles`.
+- `main.py` - CLI: `scout`, `review`, `dashboard`, `worker`, `generate`, `upload`, `publish`, `profiles`, `music`, `assets`.
+- `worker.py` - continuous loop: scout + live-publish site-approved posts.
 - `run_daily.py` - full daily pipeline (manual or auto).
 - `youtube.py` - content model, AI/fallback generation, report + approval output.
-- `review_queue.py` - interactive approval review.
+- `review_queue.py` - interactive (terminal) approval review.
+- `review_server.py` - local web dashboard for preview + one-click approve.
+- `music.py` - automatic football-edit music selection by story type.
 - `video_generator.py` - safe vertical video creation (Pillow + FFmpeg, or MoviePy).
 - `uploader.py` - upload videos to GitHub Releases for public `video_url`s.
 - `buffer.py` - Buffer GraphQL API client and publisher.
@@ -82,16 +85,52 @@ Outputs (per run id):
 - `reports/<run-id>-soccer-content-opportunities.md`
 - `reports/<run-id>-buffer-approval-template.json`
 
-### Review
+### Review (web dashboard - one-click approve)
+
+```bash
+python3 main.py dashboard      # opens http://localhost:8770
+```
+
+A local web page to **preview each short and Approve/Reject in one click**. It
+shows the generated video, hook, caption, script, score, and copyright risk for
+every post, and writes your decisions straight back into the approval file.
+Switch between runs with the buttons at the top. Runs locally only (no data
+leaves your machine); use `--port` to change the port or `--no-open` to skip
+auto-opening the browser.
+
+Each card also has a **"Publish to YouTube"** button that posts that short live
+through Buffer (with a confirmation). The toolbar has **Generate / Upload /
+Publish (dry-run)** buttons to run those steps for the whole queue.
+
+#### Always-on dashboard (auto-start at login)
+
+Install the included LaunchAgent so `http://localhost:8770` is always running:
+
+```bash
+cp deploy/com.worldsoccerview.dashboard.plist ~/Library/LaunchAgents/
+launchctl load ~/Library/LaunchAgents/com.worldsoccerview.dashboard.plist
+```
+
+It restarts on crash and starts at login. Stop / uninstall:
+
+```bash
+launchctl unload ~/Library/LaunchAgents/com.worldsoccerview.dashboard.plist
+rm ~/Library/LaunchAgents/com.worldsoccerview.dashboard.plist
+```
+
+Security: this is localhost-only. Do **not** expose it to the internet without
+adding authentication - the Publish button can post to your channel.
+
+### Review (terminal)
 
 ```bash
 python3 main.py review
 ```
 
-Interactive. For each post it shows the title, score, why it matters, hook, and
-script, then lets you choose: **A** approve, **R** reject, **S** skip,
-**E** edit script, **Q** quit. Decisions are saved back to the approval file.
-Defaults to the latest approval file in `reports/` (override with
+Interactive CLI alternative. For each post it shows the title, score, why it
+matters, hook, and script, then lets you choose: **A** approve, **R** reject,
+**S** skip, **E** edit script, **Q** quit. Decisions are saved back to the
+approval file. Defaults to the latest approval file in `reports/` (override with
 `--approval-file PATH`).
 
 ### Generate Videos
@@ -167,6 +206,40 @@ python3 main.py profiles
 
 Lists your connected Buffer channels. Use the returned `id` values in
 `BUFFER_PROFILE_IDS` or in a post's `profile_ids`.
+
+## Continuous Worker (manual approval, runs live)
+
+For a hands-off "always running" setup where **you approve on the site** and the
+rest happens automatically:
+
+```bash
+python3 main.py worker
+```
+
+It loops forever and:
+1. Scouts new stories on a schedule (`WORKER_SCOUT_MIN`, default 180 min).
+2. For every post you **approved in the dashboard** (and not yet published):
+   generates the video → uploads to a public URL → **publishes live** through
+   Buffer, then marks it `published` so it never reposts.
+
+It **never auto-approves** - approval is only via `python3 main.py dashboard`.
+Logs to `data/worker.log`. Tune with `WORKER_POLL_SEC` / `WORKER_SCOUT_MIN`.
+
+### Always-on worker + dashboard (auto-start at login)
+
+```bash
+cp deploy/com.worldsoccerview.dashboard.plist ~/Library/LaunchAgents/
+cp deploy/com.worldsoccerview.worker.plist ~/Library/LaunchAgents/
+launchctl load ~/Library/LaunchAgents/com.worldsoccerview.dashboard.plist
+launchctl load ~/Library/LaunchAgents/com.worldsoccerview.worker.plist
+```
+
+Now the dashboard is always at `http://localhost:8770` and the worker runs
+continuously. Approve a short on the site and it goes live within ~a minute.
+Stop / uninstall either with `launchctl unload <plist>` then `rm` it.
+
+Duplicate protection: once a post is published it's marked `published` and is
+skipped everywhere (worker, CLI, and dashboard button) unless forced.
 
 ## Daily Automation
 

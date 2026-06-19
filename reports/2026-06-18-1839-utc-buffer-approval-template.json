@@ -1,0 +1,294 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-18-1839-utc-01",
+      "approved": false,
+      "event_title": "Brazil's Neymar (calf injury) also out vs. Haiti",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49107492/neymar-play-brazil-vs-haiti-race-fit-world-cup-knockout-stages"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "NEYMAR WORLD CUP MOMENT",
+        "title": "Brazil's Neymar (calf injury) also out vs. Haiti",
+        "script": "Neymar will not play or travel with the Brazil team to Philadelphia for their FIFA World Cup Group C match against Haiti, the Brazil federation confirmed Thursday",
+        "caption": "Neymar will not play or travel with the Brazil team to Philadelphia for their FIFA World Cup Group C match against...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Neymar",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-1839-utc-02",
+      "approved": false,
+      "event_title": "Clarke backs Scotland to embrace underdog tag",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.skysports.com/football/news/12040/13555452/scotland-at-world-cup-steve-clarke-says-his-side-are-more-comfortable-as-underdogs-ahead-of-morocco-match"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "NOBODY SAW THIS COMING",
+        "title": "Clarke backs Scotland to embrace underdog tag",
+        "script": "Steve Clarke believes Scotland are often at their best when expectations are against them as they prepare for a World Cup showdown with Morocco",
+        "caption": "Steve Clarke believes Scotland are often at their best when expectations are against them as they prepare for a...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-1839-utc-03",
+      "approved": false,
+      "event_title": "Ivory Coast's Wahi denied Canada WCup visa",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49106661/ivory-coast-elye-wahi-denied-canada-visa-amid-match-fixing-allegations"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Ivory Coast's Wahi denied Canada WCup visa",
+        "script": "Ivory Coast striker Elye Wahi, who is being investigated into suspected spot-fixing, has not been authorized to travel to Canada for his team's next World Cup match against Germany, the Ivorian soccer federation said Thursday",
+        "caption": "Ivory Coast striker Elye Wahi, who is being investigated into suspected spot-fixing, has not been authorized to...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-1839-utc-04",
+      "approved": false,
+      "event_title": "Rice expected to be fit to face Ghana despite back pain",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/cdr45g01vk3o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Rice expected to be fit to face Ghana despite back pain",
+        "script": "Declan Rice is expected to be available for England's World Cup match against Ghana after suffering from lower back pain during the win over Croatia",
+        "caption": "Declan Rice is expected to be available for England's World Cup match against Ghana after suffering from lower back...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-1839-utc-05",
+      "approved": false,
+      "event_title": "New Zealand make World Cup history with first mother-son duo",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/cly7r603vrno?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "New Zealand make World Cup history with first mother-son duo",
+        "script": "New Zealand make history as Tyler and Jenny Bindon become the first mother-son duo to play at the World Cup",
+        "caption": "New Zealand make history as Tyler and Jenny Bindon become the first mother-son duo to play at the World Cup",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "videos/2026-06-18-1839-utc-05.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-1839-utc-06",
+      "approved": false,
+      "event_title": "Late penalty gifts South Africa first point against wasteful Czech Republic",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.1,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.skysports.com/football/czech-republic-vs-south-africa/report/549790"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "THIS VAR CALL IS INSANE",
+        "title": "Late penalty gifts South Africa first point against wasteful Czech Republic",
+        "script": "Teboho Mokoena's late penalty gifted South Africa their first point of the World Cup after wasteful Czech Republic failed to make their chances pay in a 1-1 draw in Atlanta",
+        "caption": "Teboho Mokoena's late penalty gifted South Africa their first point of the World Cup after wasteful Czech Republic...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-1839-utc-07",
+      "approved": false,
+      "event_title": "Messi's family confirm father has health issue",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.9,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49108360/argentina-star-lionel-messi-family-confirm-father-jorge-health-issue"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "MESSI WORLD CUP MOMENT",
+        "title": "Messi's family confirm father has health issue",
+        "script": "The family of Lionel Messi family confirmed on Thursday that the Argentina star's father, Jorge Messi, is currently experiencing a health issue",
+        "caption": "The family of Lionel Messi family confirmed on Thursday that the Argentina star's father, Jorge Messi, is currently...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Messi",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "videos/2026-06-18-1839-utc-07.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-1839-utc-08",
+      "approved": false,
+      "event_title": "Messi's father dealing with 'health-related situation'",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.8,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.co.ukundefined/?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "DEAL ALERT",
+        "title": "Messi's father dealing with 'health-related situation'",
+        "script": "Lionel Messi's father is currently dealing with a \"health-related situation\", the family said in a statement on Thursday",
+        "caption": "Lionel Messi's father is currently dealing with a \"health-related situation\", the family said in a statement on Thursday",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Messi",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "videos/2026-06-18-1839-utc-08.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-17-0312-utc-01",
+      "approved": false,
+      "event_title": "Brilliant Mbappe becomes France's top scorer in win over Senegal",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.skysports.com/football/france-vs-senegal/report/549782"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Brilliant Mbappe becomes France's top scorer in win over Senegal",
+        "script": "Brilliant Mbappe becomes France's top scorer in win over Senegal is one of the soccer stories to watch today. Here is what happened: Kylian Mbappe became the highest scorer in France's history as his sensational double powered Les Bleus to a 3-1 win over Senegal in their Group I World Cup opener in New Jersey. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Brilliant Mbappe becomes France's top scorer in win over Senegal What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0312-utc-02",
+      "approved": false,
+      "event_title": "Messi ties Klose record with 16th World Cup goal",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49089516/messi-nets-hat-trick-ties-klose-record-1th-world-cup-goal"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Messi ties Klose record with 16th World Cup goal",
+        "script": "Messi ties Klose record with 16th World Cup goal is one of the soccer stories to watch today. Here is what happened: Lionel Messi made history Tuesday night by tying the record for most World Cup goals at 16 with Miroslav Kolse after scoring a hat trick and staking Argentina to a 3-0 lead over Algeria before coming off late in the second half. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Messi ties Klose record with 16th World Cup goal What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0312-utc-03",
+      "approved": false,
+      "event_title": "Mbapp\u00e9 scores twice, sets France record in win",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49084969/kylian-mbappe-breaks-goal-record-france-kick-world-cup-senegal-win"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Mbapp\u00e9 scores twice, sets France record in win",
+        "script": "Mbapp\u00e9 scores twice, sets France record in win is one of the soccer stories to watch today. Here is what happened: Kylian Mbapp\u00e9 moved ahead of Lionel Messi in the all-time World Cup scoring charts and became France's record goalscorer with two goals in Les Bleus' 3-1 Group I win against Senegal. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Mbapp\u00e9 scores twice, sets France record in win What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0312-utc-04",
+      "approved": false,
+      "event_title": "Norway win as Haaland nets two in debut at WC",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49087413/erling-haaland-scores-two-world-cup-debut-norway-win"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Norway win as Haaland nets two in debut at WC",
+        "script": "Norway win as Haaland nets two in debut at WC is one of the soccer stories to watch today. Here is what happened: Erling Haaland took just 29 minutes to score his first ever World Cup goal on his tournament debut against Iraq on Tuesday. By the end, he had scored twice in a convincing 4-1 victory and delivered on his tag as one of this tournament's biggest stars. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Norway win as Haaland nets two in debut at WC What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0312-utc-05",
+      "approved": false,
+      "event_title": "The VAR call that dumbfounded the world's best refs",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/c4gyr9dr4yvo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "The VAR call that dumbfounded the world's best refs",
+        "script": "The VAR call that dumbfounded the world's best refs is one of the soccer stories to watch today. Here is what happened: France are left stunned at the decision not to award a penalty as Kylian Mbappe goes down under Sadio Mane's tackle. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "The VAR call that dumbfounded the world's best refs What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#VAR",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0312-utc-06",
+      "approved": false,
+      "event_title": "England will not adapt style despite USA heat - Tuchel",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/clyr5zn4440o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "England will not adapt style despite USA heat - Tuchel",
+        "script": "England will not adapt style despite USA heat - Tuchel is one of the soccer stories to watch today. Here is what happened: Thomas Tuchel says he is \"not ready to adapt\" England's playing style at the World Cup despite the heat - as it would \"give up\" the team's strengths. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "England will not adapt style despite USA heat - Tuchel What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0312-utc-07",
+      "approved": false,
+      "event_title": "Highlights: Haaland scores twice in Norway win over Iraq",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/videos/cql1v6vlg1qo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Highlights: Haaland scores twice in Norway win over Iraq",
+        "script": "Highlights: Haaland scores twice in Norway win over Iraq is one of the soccer stories to watch today. Here is what happened: Erling Haland scores two goals as Norway begin their World Cup 2026 campaign with a 4-1 win against Iraq. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Highlights: Haaland scores twice in Norway win over Iraq What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0312-utc-08",
+      "approved": false,
+      "event_title": "From tragedy to World Cup history - Iraq scorer Hussein's story",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/ckg055dj259o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "From tragedy to World Cup history - Iraq scorer Hussein's story",
+        "script": "From tragedy to World Cup history - Iraq scorer Hussein's story is one of the soccer stories to watch today. Here is what happened: Iraq striker Aymen Hussein's journey to the World Cup is one that could easily have taken a different turn. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "From tragedy to World Cup history - Iraq scorer Hussein's story What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}

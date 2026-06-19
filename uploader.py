@@ -50,6 +50,7 @@ def upload_videos(
     dry_run: bool = False,
     tag: str | None = None,
     repo: str | None = None,
+    post_id: str | None = None,
 ) -> list[UploadResult]:
     """Upload local videos referenced by an approval file to GitHub Releases."""
 
@@ -66,6 +67,8 @@ def upload_videos(
     repo = repo or _resolve_repo()
 
     pending = [post for post in posts if _needs_upload(post)]
+    if post_id:
+        pending = [post for post in pending if str(post.get("id", "")) == post_id]
     results: list[UploadResult] = []
 
     if dry_run:

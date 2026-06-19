@@ -17,7 +17,93 @@ schema so existing approval files keep working.
 
 from __future__ import annotations
 
+import re
 from typing import Any
+
+
+def _parse_scoreline(text: str) -> tuple[str, str, str]:
+    """Return (home_team, away_team, scoreline) when a result is mentioned."""
+
+    blob = text or ""
+    draw = re.search(
+        r"([A-Z][A-Za-z\s'.]+?)\s+were\s+held(?:\s+to)?\s+a\s+(\d+)\s*[-–]\s*(\d+)\s+draw\s+by\s+([A-Z][A-Za-z\s'.]+?)(?:[\.\,]|$)",
+        blob,
+        flags=re.IGNORECASE,
+    )
+    if draw:
+        home, s1, s2, away = draw.group(1).strip(), draw.group(2), draw.group(3), draw.group(4).strip()
+        return home, away, f"{s1} - {s2}"
+
+    held = re.search(
+        r"held\s+(?:one of the pre-tournament favorites,\s*)?([A-Z][A-Za-z\s'.]+?),\s+to\s+a\s+(\d+)\s*[-–]\s*(\d+)\s+draw",
+        blob,
+        flags=re.IGNORECASE,
+    )
+    if held:
+        away, s1, s2 = held.group(1).strip(), held.group(2), held.group(3)
+        home_match = re.search(r"([A-Z][A-Za-z\s'.]+?)\s+produced", blob)
+        home = home_match.group(1).strip() if home_match else ""
+        return home, away, f"{s1} - {s2}"
+
+    simple = re.search(r"\b(\d+)\s*[-–]\s*(\d+)\b", blob)
+    if simple:
+        return "", "", f"{simple.group(1)} - {simple.group(2)}"
+    return "", "", ""
+
+
+def post_to_video_spec(post: dict[str, Any]):
+    """Build a VideoSpec from an approval post (public content + story entities)."""
+
+    from story_media import extract_story_entities
+    from video_generator import VideoSpec, _caption_pages
+
+    hook = str(public_field(post, "hook", ""))
+    title = str(public_field(post, "title", "") or post.get("event_title", ""))
+    event_title = str(post.get("event_title", "") or title)
+    script = str(public_field(post, "script", "") or public_field(post, "caption", ""))
+    hashtags = list(public_field(post, "hashtags", []) or [])
+    home_team = str(public_field(post, "home_team", ""))
+    away_team = str(public_field(post, "away_team", ""))
+    scoreline = str(public_field(post, "scoreline", ""))
+
+    entities = extract_story_entities(
+        title=title,
+        event_title=event_title,
+        hook=hook,
+        script=script,
+        hashtags=hashtags,
+        home_team=home_team,
+        away_team=away_team,
+    )
+    if not home_team and len(entities.teams) >= 2:
+        home_team, away_team = entities.teams[0], entities.teams[1]
+    elif not home_team and entities.teams:
+        home_team = entities.teams[0]
+
+    if not scoreline:
+        parsed_home, parsed_away, parsed_score = _parse_scoreline(f"{title}. {script}")
+        if parsed_score:
+            scoreline = parsed_score
+            if parsed_home and not home_team:
+                home_team = parsed_home
+            if parsed_away and not away_team:
+                away_team = parsed_away
+
+    stored_captions = public_field(post, "captions", []) or []
+    captions = [str(c).strip() for c in stored_captions if str(c).strip()] if stored_captions else _caption_pages(script)
+
+    return VideoSpec(
+        hook=hook,
+        title=title,
+        event_title=event_title,
+        script=script,
+        captions=captions,
+        home_team=home_team,
+        away_team=away_team,
+        scoreline=scoreline,
+        hashtags=hashtags,
+        post_id=str(post.get("id") or ""),
+    )
 
 
 def public_content(post: dict[str, Any]) -> dict[str, Any]:
@@ -79,6 +165,15 @@ def score(post: dict[str, Any]) -> float:
 
 def copyright_risk(post: dict[str, Any]) -> str:
     return str(review_field(post, "copyright_risk", "") or "").strip().lower()
+
+
+def set_public_field(post: dict[str, Any], name: str, value: Any) -> None:
+    """Write a public field into public_content (or legacy top-level)."""
+
+    if isinstance(post.get("public_content"), dict):
+        post["public_content"][name] = value
+    else:
+        post[name] = value
 
 
 def post_text(post: dict[str, Any]) -> str:

@@ -1,0 +1,421 @@
+[2026-06-17 03:12:47 utc] Worker started. poll=60s scout=180min (manual approval via dashboard; auto-approve OFF).
+[2026-06-17 03:12:47 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-17-0312-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 2 non-soccer (e.g. cricket) stories.
+Saved 22 raw ranked stories to data/raw/2026-06-17-0312-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Brilliant Mbappe becomes France's top scorer in win over Senegal (9.5/10) - Post Immediately [REACHES YOU]
+2. Messi ties Klose record with 16th World Cup goal (9.5/10) - Post Immediately [REACHES YOU]
+3. Mbappé scores twice, sets France record in win (9.5/10) - Post Immediately [REACHES YOU]
+4. Norway win as Haaland nets two in debut at WC (9.5/10) - Post Immediately [REACHES YOU]
+5. The VAR call that dumbfounded the world's best refs (9.4/10) - Post Immediately [REACHES YOU]
+6. England will not adapt style despite USA heat - Tuchel (9.3/10) - Post Immediately [REACHES YOU]
+7. Highlights: Haaland scores twice in Norway win over Iraq (9.3/10) - Post Immediately [REACHES YOU]
+8. From tragedy to World Cup history - Iraq scorer Hussein's story (9.2/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-17-0312-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-17-0312-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-17-0312-utc-buffer-approval-template.json
+
+Report: reports/2026-06-17-0312-utc-soccer-content-opportunities.md
+[2026-06-17 03:13:00 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-17 04:18:06 utc] 2026-06-17-0412-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-17 04:18:06 utc]   generating videos...
+No music found. Add tracks to assets/music/world_cup/.
+Generated videos/2026-06-17-0412-utc-01.mp4  (metadata check: passed)
+
+Generated 1 video(s). Updated reports/2026-06-17-0412-utc-buffer-approval-template.json.
+Note: Buffer needs a PUBLIC video URL. Run: python3 main.py upload, then: python3 main.py publish --dry-run
+[2026-06-17 04:19:13 utc]   uploading to public URLs...
+Upload mode: UPLOAD  (reports/2026-06-17-0412-utc-buffer-approval-template.json)
+FAILED 2026-06-17-0412-utc-01 (videos/2026-06-17-0412-utc-01.mp4): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-17 04:19:32 utc]   skip 2026-06-17-0412-utc-01: no public video_url yet.
+[2026-06-17 06:57:54 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-17-0657-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 2 non-soccer (e.g. cricket) stories.
+Saved 22 raw ranked stories to data/raw/2026-06-17-0657-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Extraordinary Messi makes more history in masterclass for the ages (9.6/10) - Post Immediately [REACHES YOU]
+2. Hat-trick hero Messi writes himself into history as Argentina beat Algeria (9.5/10) - Post Immediately [REACHES YOU]
+3. Brilliant Mbappe becomes France's top scorer in win over Senegal (9.5/10) - Post Immediately [REACHES YOU]
+4. On the World Cup's day of stars, Messi towers over Haaland and Mbappe (9.5/10) - Post Immediately [REACHES YOU]
+5. Messi ties Klose record with 16th World Cup goal (9.5/10) - Post Immediately [REACHES YOU]
+6. Scaloni at 'loss for words' on record-setting Mess... (9.5/10) - Post Immediately [REACHES YOU]
+7. Mbappé scores twice, sets France record in win (9.5/10) - Post Immediately [REACHES YOU]
+8. Norway win as Haaland nets two in debut at WC (9.5/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-17-0657-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-17-0657-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-17-0657-utc-buffer-approval-template.json
+
+Report: reports/2026-06-17-0657-utc-soccer-content-opportunities.md
+[2026-06-17 06:58:01 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-17 15:04:02 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-17-1504-utc
+[2026-06-17 16:27:08 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)
+[2026-06-17 16:28:08 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-17-1628-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 2 non-soccer (e.g. cricket) stories.
+Saved 22 raw ranked stories to data/raw/2026-06-17-1628-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Extraordinary Messi makes more history in masterclass for the ages (9.6/10) - Post Immediately [REACHES YOU]
+2. World Cup VAR review: Should Messi have been sent ... (9.5/10) - Post Immediately [REACHES YOU]
+3. Haaland: I'm not 'statistically' No.1 goalscorer (9.5/10) - Post Immediately [REACHES YOU]
+4. Can Bellingham become England's superstar once more at the World Cup? (9.3/10) - Post Immediately [REACHES YOU]
+5. How sweltering Scotland can handle World Cup heat (9.3/10) - Post Immediately [REACHES YOU]
+6. Messi rolls back the clock for Argentina to start ... (8.9/10) - Post Immediately [REACHES YOU]
+7. World Cup daily attendance record broken (8.8/10) - Post Immediately [REACHES YOU]
+8. Hull could face points deduction in Premier League (8.4/10) - Post Today [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-17-1628-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-17-1628-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-17-1628-utc-buffer-approval-template.json
+
+Report: reports/2026-06-17-1628-utc-soccer-content-opportunities.md
+[2026-06-17 16:28:19 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-17 19:12:22 utc] Worker started. poll=60s scout=180min (manual approval via dashboard; auto-approve OFF).
+[2026-06-17 19:12:22 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-17-1912-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Saved 24 raw ranked stories to data/raw/2026-06-17-1912-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Extraordinary Messi makes more history in masterclass for the ages (9.6/10) - Post Immediately [REACHES YOU]
+2. Ronaldo flatters to deceive as Portugal slump to DR Congo draw (9.5/10) - Post Immediately [REACHES YOU]
+3. Haaland: I'm not 'statistically' No.1 goalscorer (9.5/10) - Post Immediately [REACHES YOU]
+4. Ronaldo frustrated as Congo stun Portugal in draw (9.4/10) - Post Immediately [REACHES YOU]
+5. Can Bellingham become England's superstar once more at the World Cup? (9.3/10) - Post Immediately [REACHES YOU]
+6. How sweltering Scotland can handle World Cup heat (9.3/10) - Post Immediately [REACHES YOU]
+7. World Cup live updates: Ronaldo, Portugal held to ... (9.2/10) - Post Immediately [REACHES YOU]
+8. Vozinha's mom gets visa OK for Cape Verde game (9.2/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-17-1912-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-17-1912-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-17-1912-utc-buffer-approval-template.json
+
+Report: reports/2026-06-17-1912-utc-soccer-content-opportunities.md
+[2026-06-17 19:12:31 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-17 19:13:10 utc] Worker started. poll=60s scout=180min (manual approval via dashboard; auto-approve OFF).
+[2026-06-17 19:13:10 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-17-1913-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Saved 24 raw ranked stories to data/raw/2026-06-17-1913-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Extraordinary Messi makes more history in masterclass for the ages (9.6/10) - Post Immediately [REACHES YOU]
+2. Ronaldo flatters to deceive as Portugal slump to DR Congo draw (9.5/10) - Post Immediately [REACHES YOU]
+3. Haaland: I'm not 'statistically' No.1 goalscorer (9.5/10) - Post Immediately [REACHES YOU]
+4. Ronaldo frustrated as Congo stun Portugal in draw (9.4/10) - Post Immediately [REACHES YOU]
+5. Can Bellingham become England's superstar once more at the World Cup? (9.3/10) - Post Immediately [REACHES YOU]
+6. How sweltering Scotland can handle World Cup heat (9.3/10) - Post Immediately [REACHES YOU]
+7. World Cup live updates: Ronaldo, Portugal held to ... (9.2/10) - Post Immediately [REACHES YOU]
+8. Vozinha's mom gets visa OK for Cape Verde game (9.2/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-17-1913-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-17-1913-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-17-1913-utc-buffer-approval-template.json
+
+Report: reports/2026-06-17-1913-utc-soccer-content-opportunities.md
+[2026-06-17 19:13:19 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-17 23:52:29 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-17-2352-utc
+[2026-06-18 00:06:27 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)
+[2026-06-18 00:07:27 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-18-0007-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 2 non-soccer (e.g. cricket) stories.
+Saved 22 raw ranked stories to data/raw/2026-06-18-0007-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Tuchel praises 'all-in' Kane and 'team player' Bellingham after Croatia win (9.5/10) - Post Immediately [REACHES YOU]
+2. 'Scared to take him off' - Ronaldo struggles after fellow superstars sparkle (9.4/10) - Post Immediately [REACHES YOU]
+3. England vs Croatia ratings: Kane & Madueke shine but issues at the back (9.4/10) - Post Immediately [REACHES YOU]
+4. Kane and Bellingham put on a show in England's thr... (9.3/10) - Post Immediately [REACHES YOU]
+5. Ivory Coast's Elye Wahi arrested for spot-fixing (9.3/10) - Post Immediately [REACHES YOU]
+6. 'If we lose, we lose in our way' - how Tuchel inspired England at half-time (9.2/10) - Post Immediately [REACHES YOU]
+7. England hit four in World Cup opener against Croatia (9.2/10) - Post Immediately [REACHES YOU]
+8. Kane leads England to statement win over Croatia (9.2/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-18-0007-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-18-0007-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-18-0007-utc-buffer-approval-template.json
+
+Report: reports/2026-06-18-0007-utc-soccer-content-opportunities.md
+[2026-06-18 00:07:39 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-18 03:07:52 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-18-0307-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 2 non-soccer (e.g. cricket) stories.
+Saved 22 raw ranked stories to data/raw/2026-06-18-0307-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Tuchel praises 'all-in' Kane and 'team player' Bellingham after Croatia win (9.5/10) - Post Immediately [REACHES YOU]
+2. 'Scared to take him off' - Ronaldo struggles after fellow superstars sparkle (9.4/10) - Post Immediately [REACHES YOU]
+3. England vs Croatia ratings: Kane & Madueke shine but issues at the back (9.4/10) - Post Immediately [REACHES YOU]
+4. 'Chip on shoulder' may help Bellingham to best form (9.3/10) - Post Immediately [REACHES YOU]
+5. Ivory Coast's Elye Wahi arrested for spot-fixing (9.3/10) - Post Immediately [REACHES YOU]
+6. England hit four in World Cup opener against Croatia (9.2/10) - Post Immediately [REACHES YOU]
+7. 'If we lose, we lose in our way' - how Tuchel inspired England at half-time (9.2/10) - Post Immediately [REACHES YOU]
+8. Portugal have a Ronaldo problem (again) after draw... (8.9/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-18-0307-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-18-0307-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-18-0307-utc-buffer-approval-template.json
+
+Report: reports/2026-06-18-0307-utc-soccer-content-opportunities.md
+[2026-06-18 03:08:28 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-18 03:47:09 utc] 2026-06-18-0307-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-18 03:47:09 utc]   generating videos...
+ElevenLabs quota exceeded for this narration chunk. Trying Edge TTS neural fallback.
+No safe Bellingham video found; using photos + b-roll.
+Music: category 'world_cup' -> archive-collapse-824.mp3
+Generated videos/2026-06-18-0307-utc-01.mp4  (metadata check: passed)
+
+Generated 1 video(s). Updated reports/2026-06-18-0307-utc-buffer-approval-template.json.
+Note: Buffer needs a PUBLIC video URL. Run: python3 main.py upload, then: python3 main.py publish --dry-run
+[2026-06-18 04:28:23 utc]   uploading to public URLs...
+Upload mode: UPLOAD  (reports/2026-06-18-0307-utc-buffer-approval-template.json)
+UPLOADED 2026-06-18-0307-utc-01: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-0307-utc-01.mp4
+UPLOADED 2026-06-18-0307-utc-04: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-0307-utc-04.mp4
+
+video_url values written to the approval file.
+Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-18 04:28:42 utc]   PUBLISHED 2026-06-18-0307-utc-01@6a3081d838b55793459c4bd7 - Tuchel praises 'all-in' Kane and 'team player' Bellingham after Croatia win
+[2026-06-18 04:28:42 utc] 2026-06-17-1913-utc-buffer-approval-template.json: 2 approved + unpublished post(s).
+[2026-06-18 04:28:42 utc]   uploading to public URLs...
+Upload mode: UPLOAD  (reports/2026-06-17-1913-utc-buffer-approval-template.json)
+FAILED 2026-06-17-1913-utc-01 (videos/2026-06-17-1913-utc-01.mp4): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+UPLOADED 2026-06-17-1913-utc-02: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-02.mp4
+UPLOADED 2026-06-17-1913-utc-03: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-03.mp4
+UPLOADED 2026-06-17-1913-utc-04: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-04.mp4
+UPLOADED 2026-06-17-1913-utc-05: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-05.mp4
+UPLOADED 2026-06-17-1913-utc-06: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-06.mp4
+UPLOADED 2026-06-17-1913-utc-07: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-07.mp4
+UPLOADED 2026-06-17-1913-utc-08: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-08.mp4
+
+video_url values written to the approval file.
+Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-18 04:29:40 utc]   skip 2026-06-17-1913-utc-01: no public video_url yet.
+[2026-06-18 04:29:43 utc]   PUBLISHED 2026-06-17-1913-utc-02@6a3081d838b55793459c4bd7 - Ronaldo flatters to deceive as Portugal slump to DR Congo draw
+[2026-06-18 04:30:43 utc] 2026-06-17-1913-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-18 04:30:43 utc]   uploading to public URLs...
+Upload mode: UPLOAD  (reports/2026-06-17-1913-utc-buffer-approval-template.json)
+UPLOADED 2026-06-17-1913-utc-01: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-01.mp4
+
+video_url values written to the approval file.
+Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-18 04:30:53 utc]   PUBLISHED 2026-06-17-1913-utc-01@6a3081d838b55793459c4bd7 - Extraordinary Messi makes more history in masterclass for the ages
+[2026-06-18 05:08:52 utc] 2026-06-18-0307-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-18 05:08:52 utc]   uploading to public URLs...
+Upload mode: UPLOAD  (reports/2026-06-18-0307-utc-buffer-approval-template.json)
+UPLOADED 2026-06-18-0307-utc-02: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-0307-utc-02.mp4
+UPLOADED 2026-06-18-0307-utc-07: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-0307-utc-07.mp4
+
+video_url values written to the approval file.
+Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-18 05:09:09 utc]   PUBLISHED 2026-06-18-0307-utc-07@6a3081d838b55793459c4bd7 - 'If we lose, we lose in our way' - how Tuchel inspired England at half-time
+[2026-06-18 05:12:09 utc] 2026-06-18-0307-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-18 05:12:09 utc]   uploading to public URLs...
+Upload mode: UPLOAD  (reports/2026-06-18-0307-utc-buffer-approval-template.json)
+UPLOADED 2026-06-18-0307-utc-02: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-0307-utc-02.mp4
+UPLOADED 2026-06-18-0307-utc-05: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-0307-utc-05.mp4
+
+video_url values written to the approval file.
+Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-18 05:12:26 utc]   PUBLISHED 2026-06-18-0307-utc-05@6a3081d838b55793459c4bd7 - Ivory Coast's Elye Wahi arrested for spot-fixing
+[2026-06-18 05:18:36 utc] 2026-06-18-0307-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-18 05:18:36 utc]   uploading to public URLs...
+Upload mode: UPLOAD  (reports/2026-06-18-0307-utc-buffer-approval-template.json)
+UPLOADED 2026-06-18-0307-utc-02: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-0307-utc-02.mp4
+UPLOADED 2026-06-18-0307-utc-05: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-0307-utc-05.mp4
+UPLOADED 2026-06-18-0307-utc-07: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-0307-utc-07.mp4
+
+video_url values written to the approval file.
+Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-18 05:19:09 utc]   PUBLISHED 2026-06-18-0307-utc-07@6a3081d838b55793459c4bd7 - 'If we lose, we lose in our way' - how Tuchel inspired England at half-time
+[2026-06-18 05:49:59 utc] 2026-06-18-0307-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-18 05:49:59 utc]   generating videos...
+ElevenLabs quota exceeded for this narration chunk. Trying Edge TTS neural fallback.
+No safe Ronaldo video found; using photos + b-roll.
+Music: category 'world_cup' -> archive-collapse-824.mp3
+Generated videos/2026-06-18-0307-utc-08.mp4  (metadata check: passed)
+
+Generated 1 video(s). Updated reports/2026-06-18-0307-utc-buffer-approval-template.json.
+Note: Buffer needs a PUBLIC video URL. Run: python3 main.py upload, then: python3 main.py publish --dry-run
+[2026-06-18 17:41:00 utc]   uploading to public URLs...
+Upload mode: UPLOAD  (reports/2026-06-18-0307-utc-buffer-approval-template.json)
+UPLOADED 2026-06-18-0307-utc-02: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-0307-utc-02.mp4
+UPLOADED 2026-06-18-0307-utc-06: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-0307-utc-06.mp4
+UPLOADED 2026-06-18-0307-utc-08: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-0307-utc-08.mp4
+
+video_url values written to the approval file.
+Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-18 17:41:27 utc]   PUBLISHED 2026-06-18-0307-utc-08@6a3081d838b55793459c4bd7 - Portugal have a Ronaldo problem (again) after draw...
+[2026-06-18 17:42:27 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-18-1742-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 1 non-soccer (e.g. cricket) stories.
+Saved 23 raw ranked stories to data/raw/2026-06-18-1742-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Brazil's Neymar (calf injury) also out vs. Haiti (9.5/10) - Post Immediately [REACHES YOU]
+2. The celebration photo that sums up my relationship with Mbappe - Giroud (9.4/10) - Post Immediately [REACHES YOU]
+3. Ronaldo: Portugal's World Cup 'far from over' (9.4/10) - Post Immediately [REACHES YOU]
+4. Ivory Coast's Wahi denied Canada WCup visa (9.4/10) - Post Immediately [REACHES YOU]
+5. Rice expected to be fit to face Ghana despite back pain (9.3/10) - Post Immediately [REACHES YOU]
+6. Ivory Coast's Wahi denied entry to Canada (9.3/10) - Post Immediately [REACHES YOU]
+7. New Zealand make World Cup history with first mother-son duo (9.2/10) - Post Immediately [REACHES YOU]
+8. Messi's family confirm father has health issue (8.9/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-18-1742-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-18-1742-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-18-1742-utc-buffer-approval-template.json
+
+Report: reports/2026-06-18-1742-utc-soccer-content-opportunities.md
+[2026-06-18 17:42:34 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-18 18:07:45 utc] 2026-06-18-1648-utc-buffer-approval-template.json: 3 approved + unpublished post(s).
+[2026-06-18 18:07:45 utc]   uploading to public URLs...
+Upload mode: UPLOAD  (reports/2026-06-18-1648-utc-buffer-approval-template.json)
+UPLOADED 2026-06-18-1648-utc-01: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-1648-utc-01.mp4
+UPLOADED 2026-06-18-1648-utc-02: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-1648-utc-02.mp4
+UPLOADED 2026-06-18-1648-utc-03: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-1648-utc-03.mp4
+UPLOADED 2026-06-18-1648-utc-05: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-18-1648-utc-05.mp4
+
+video_url values written to the approval file.
+Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-18 18:08:15 utc]   PUBLISHED 2026-06-18-1648-utc-01@6a3081d838b55793459c4bd7 - Brazil's Neymar (calf injury) also out vs. Haiti
+[2026-06-18 18:08:19 utc]   PUBLISHED 2026-06-18-1648-utc-02@6a3081d838b55793459c4bd7 - The celebration photo that sums up my relationship with Mbappe - Giroud
+[2026-06-18 18:08:24 utc]   PUBLISHED 2026-06-18-1648-utc-03@6a3081d838b55793459c4bd7 - Ronaldo: Portugal's World Cup 'far from over'
+[2026-06-18 18:36:25 utc] Worker started. poll=60s scout=180min (manual approval via dashboard; auto-approve OFF).
+[2026-06-18 18:36:25 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-18-1836-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 1 non-soccer (e.g. cricket) stories.
+Saved 23 raw ranked stories to data/raw/2026-06-18-1836-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Brazil's Neymar (calf injury) also out vs. Haiti (9.5/10) - Post Immediately [REACHES YOU]
+2. Clarke backs Scotland to embrace underdog tag (9.4/10) - Post Immediately [REACHES YOU]
+3. Ivory Coast's Wahi denied Canada WCup visa (9.4/10) - Post Immediately [REACHES YOU]
+4. Rice expected to be fit to face Ghana despite back pain (9.3/10) - Post Immediately [REACHES YOU]
+5. New Zealand make World Cup history with first mother-son duo (9.2/10) - Post Immediately [REACHES YOU]
+6. Late penalty gifts South Africa first point against wasteful Czech Republic (9.1/10) - Post Immediately [REACHES YOU]
+7. Messi's family confirm father has health issue (8.9/10) - Post Immediately [REACHES YOU]
+8. Kane is England's greatest striker, says Lineker (8.8/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-18-1836-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-18-1836-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-18-1836-utc-buffer-approval-template.json
+
+Report: reports/2026-06-18-1836-utc-soccer-content-opportunities.md
+[2026-06-18 18:36:34 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-18 18:36:47 utc] Worker started. poll=60s scout=180min (manual approval via dashboard; auto-approve OFF).
+[2026-06-18 18:36:47 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-18-1836-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 1 non-soccer (e.g. cricket) stories.
+Saved 23 raw ranked stories to data/raw/2026-06-18-1836-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Brazil's Neymar (calf injury) also out vs. Haiti (9.5/10) - Post Immediately [REACHES YOU]
+2. Clarke backs Scotland to embrace underdog tag (9.4/10) - Post Immediately [REACHES YOU]
+3. Ivory Coast's Wahi denied Canada WCup visa (9.4/10) - Post Immediately [REACHES YOU]
+4. Rice expected to be fit to face Ghana despite back pain (9.3/10) - Post Immediately [REACHES YOU]
+5. New Zealand make World Cup history with first mother-son duo (9.2/10) - Post Immediately [REACHES YOU]
+6. Late penalty gifts South Africa first point against wasteful Czech Republic (9.1/10) - Post Immediately [REACHES YOU]
+7. Messi's family confirm father has health issue (8.9/10) - Post Immediately [REACHES YOU]
+8. Kane is England's greatest striker, says Lineker (8.8/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-18-1836-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-18-1836-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-18-1836-utc-buffer-approval-template.json
+
+Report: reports/2026-06-18-1836-utc-soccer-content-opportunities.md
+[2026-06-18 18:36:55 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-18 18:39:21 utc] Worker started. poll=60s scout=180min (manual approval via dashboard; auto-approve OFF).
+[2026-06-18 18:39:21 utc] Scouting new stories...
+[2026-06-18 18:39:22 utc] Worker started. poll=60s scout=180min (manual approval via dashboard; auto-approve OFF).
+[2026-06-18 18:39:22 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-18-1839-utc
+World Soccer View scouting run: 2026-06-18-1839-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 1 non-soccer (e.g. cricket) stories.
+Saved 23 raw ranked stories to data/raw/2026-06-18-1839-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Brazil's Neymar (calf injury) also out vs. Haiti (9.5/10) - Post Immediately [REACHES YOU]
+2. Clarke backs Scotland to embrace underdog tag (9.4/10) - Post Immediately [REACHES YOU]
+3. Ivory Coast's Wahi denied Canada WCup visa (9.4/10) - Post Immediately [REACHES YOU]
+4. Rice expected to be fit to face Ghana despite back pain (9.3/10) - Post Immediately [REACHES YOU]
+5. New Zealand make World Cup history with first mother-son duo (9.2/10) - Post Immediately [REACHES YOU]
+6. Late penalty gifts South Africa first point against wasteful Czech Republic (9.1/10) - Post Immediately [REACHES YOU]
+7. Messi's family confirm father has health issue (8.9/10) - Post Immediately [REACHES YOU]
+8. Messi's father dealing with 'health-related situation' (8.8/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-18-1839-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-18-1839-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-18-1839-utc-buffer-approval-template.json
+
+Report: reports/2026-06-18-1839-utc-soccer-content-opportunities.md
+[2026-06-18 18:40:23 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-18 22:14:37 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-18-2214-utc
+[2026-06-18 22:37:28 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)
+[2026-06-18 23:17:59 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-18-2317-utc
+[2026-06-19 00:40:24 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)
+[2026-06-19 00:51:37 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-19-0051-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 2 non-soccer (e.g. cricket) stories.
+Saved 22 raw ranked stories to data/raw/2026-06-19-0051-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Jonathan David's hat trick carries Canada in domin... (9.5/10) - Post Immediately [REACHES YOU]
+2. Manzambi double propels Switzerland to win against Bosnia (9.4/10) - Post Immediately [REACHES YOU]
+3. David hat trick leads Canada to historic WC rout (9.4/10) - Post Immediately [REACHES YOU]
+4. Rice expected to be fit to face Ghana despite back pain (9.3/10) - Post Immediately [REACHES YOU]
+5. Sutton's World Cup score predictions - second group games (9.0/10) - Post Immediately [REACHES YOU]
+6. Canada's Koné stretchered off after hard tackle (9.0/10) - Post Immediately [REACHES YOU]
+7. Messi's family confirm father has health issue (8.9/10) - Post Immediately [REACHES YOU]
+8. Messi's father dealing with 'health-related situation' (8.8/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-19-0051-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-19-0051-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-19-0051-utc-buffer-approval-template.json
+
+Report: reports/2026-06-19-0051-utc-soccer-content-opportunities.md
+[2026-06-19 00:51:51 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-19 14:00:03 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-19-1400-utc
+[2026-06-19 14:14:54 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)

@@ -1,0 +1,296 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-17-0412-utc-01",
+      "approved": true,
+      "event_title": "Hat-trick hero Messi writes himself into history as Argentina beat Algeria",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.skysports.com/football/argentina-vs-algeria/report/549784"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "MESSI JUST MADE HISTORY",
+        "title": "Hat-trick hero Messi writes himself into history as Argentina beat Algeria",
+        "script": "When Messi steps up, the moment usually follows. The eyes of the world were mesmerised by the untouchable Lionel Messi as he wrote himself into history by scoring a stunning hat-trick to give Argentina the perfect start to their World Cup title defence, beating... Another line in an incredible career \u2014 and another reason this World Cup is unmissable.",
+        "caption": "Messi with a moment people will talk about for years.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-0412-utc-01.mp4",
+        "video_path": "videos/2026-06-17-0412-utc-01.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-17T04:19:51.965761+00:00"
+    },
+    {
+      "id": "2026-06-17-0412-utc-02",
+      "approved": false,
+      "event_title": "Brilliant Mbappe becomes France's top scorer in win over Senegal",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.skysports.com/football/france-vs-senegal/report/549782"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "MBAPP\u00c9 JUST MADE HISTORY",
+        "title": "Brilliant Mbappe becomes France's top scorer in win over Senegal",
+        "script": "When Mbapp\u00e9 steps up, the moment usually follows. Kylian Mbappe became the highest scorer in France's history as his sensational double powered Les Bleus to a 3-1 win over Senegal in their Group I World Cup opener in New Jersey. Another line in an incredible career \u2014 and another reason this World Cup is unmissable.",
+        "caption": "Mbapp\u00e9 with a moment people will talk about for years.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0412-utc-03",
+      "approved": false,
+      "event_title": "On the World Cup's day of stars, Messi towers over Haaland and Mbappe",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49088695/on-world-cups-day-stars-messi-towers-haaland-mbappe"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "MBAPP\u00c9 JUST MADE HISTORY",
+        "title": "On the World Cup's day of stars, Messi towers over Haaland and Mbappe",
+        "script": "On a day that Kylian Mbapp\u00e9 and Erling Haaland excelled, Lionel Messi offered a timely reminder of his greatness. World Cup nights like this do not need full match footage to hit \u2014 the story, the stakes, and the reaction are enough.",
+        "caption": "Tell me you are not watching this tournament obsessively.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0412-utc-04",
+      "approved": false,
+      "event_title": "Messi ties Klose record with 16th World Cup goal",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49089516/messi-nets-hat-trick-ties-klose-record-1th-world-cup-goal"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "MESSI JUST MADE HISTORY",
+        "title": "Messi ties Klose record with 16th World Cup goal",
+        "script": "When Messi steps up, the moment usually follows. Lionel Messi made history Tuesday night by tying the record for most men's World Cup goals at 16 with Miroslav Klose after scoring a hat trick and staking Argentina to a 3-0 lead over Algeria before coming off late... Another line in an incredible career \u2014 and another reason this World Cup is unmissable.",
+        "caption": "When Messi shows up like this, the whole tournament feels different.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0412-utc-05",
+      "approved": false,
+      "event_title": "Mbapp\u00e9 scores twice, sets France record in win",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49084969/kylian-mbappe-breaks-goal-record-france-kick-world-cup-senegal-win"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "MBAPP\u00c9 JUST MADE HISTORY",
+        "title": "Mbapp\u00e9 scores twice, sets France record in win",
+        "script": "When Mbapp\u00e9 steps up, the moment usually follows. Kylian Mbapp\u00e9 moved ahead of Lionel Messi in the all-time World Cup scoring charts and became France's record goalscorer with two goals in Les Bleus' 3-1 Group I win against Senegal. Another line in an incredible career \u2014 and another reason this World Cup is unmissable.",
+        "caption": "Mbapp\u00e9 scores twice, sets France record in win \u2014 and Mbapp\u00e9 is right in the middle of it.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0412-utc-06",
+      "approved": false,
+      "event_title": "Norway win as Haaland nets two in debut at WC",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49087413/erling-haaland-scores-two-world-cup-debut-norway-win"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "HAALAND JUST MADE HISTORY",
+        "title": "Norway win as Haaland nets two in debut at WC",
+        "script": "When Haaland steps up, the moment usually follows. Erling Haaland took just 29 minutes to score his first ever World Cup goal on his tournament debut against Iraq on Tuesday. By the end, he had scored twice in a convincing 4-1 victory and delivered on his tag as one... Another line in an incredible career \u2014 and another reason this World Cup is unmissable.",
+        "caption": "Tell me you are not watching this tournament obsessively.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0412-utc-07",
+      "approved": false,
+      "event_title": "The VAR call that dumbfounded the world's best refs",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/c4gyr9dr4yvo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "THIS VAR CALL IS INSANE",
+        "title": "The VAR call that dumbfounded the world's best refs",
+        "script": "Nobody had this scripted. France are left stunned at the decision not to award a penalty as Kylian Mbappe goes down under Sadio Mane's tackle. On the biggest stage, the team nobody expected to compete just made everyone pay attention. That is World Cup football.",
+        "caption": "The VAR call that dumbfounded the world's best refs. The kind of World Cup night nobody forgets.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#VAR",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0412-utc-08",
+      "approved": false,
+      "event_title": "England will not adapt style despite USA heat - Tuchel",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/clyr5zn4440o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "England will not adapt style despite USA heat - Tuchel",
+        "script": "Thomas Tuchel says he is \"not ready to adapt\" England's playing style at the World Cup despite the heat - as it would \"give up\" the team's strengths. World Cup nights like this do not need full match footage to hit \u2014 the story, the stakes, and the reaction are enough.",
+        "caption": "England will not adapt style despite USA heat - Tuchel. This is why the World Cup hits different.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}

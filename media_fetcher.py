@@ -29,8 +29,9 @@ def fetch_broll(
     out_dir: str | Path = "assets",
     max_videos: int = 4,
     max_photos: int = 3,
+    videos_per_query: int = 2,
 ) -> list[Path]:
-    """Fetch a mix of portrait videos and photos for the given search queries.
+    """Fetch portrait videos and photos for the given search queries.
 
     Returns local file paths (videos first, then photos). Best-effort.
     """
@@ -51,37 +52,41 @@ def fetch_broll(
     for query in seen_queries:
         if len([p for p in results if p.suffix == ".mp4"]) >= max_videos:
             break
-        path = _fetch_one_video(key, query, clips_dir)
-        if path:
-            results.append(path)
+        fetched = _fetch_videos(key, query, clips_dir, limit=videos_per_query)
+        for path in fetched:
+            if path not in results:
+                results.append(path)
 
     for query in seen_queries:
         if len([p for p in results if p.suffix in {".jpg", ".jpeg"}]) >= max_photos:
             break
         path = _fetch_one_photo(key, query, images_dir)
-        if path:
+        if path and path not in results:
             results.append(path)
 
     return results
 
 
-def _fetch_one_video(key: str, query: str, out_dir: Path) -> Path | None:
+def _fetch_videos(key: str, query: str, out_dir: Path, limit: int = 1) -> list[Path]:
     import requests
 
+    found: list[Path] = []
     try:
         resp = requests.get(
             PEXELS_VIDEO_SEARCH,
             headers={"Authorization": key},
-            params={"query": query, "orientation": "portrait", "per_page": 5, "size": "medium"},
+            params={"query": query, "orientation": "portrait", "per_page": 15, "size": "medium"},
             timeout=30,
         )
         if resp.status_code != 200:
-            return None
+            return found
         videos = resp.json().get("videos", [])
     except Exception:  # noqa: BLE001 - best-effort.
-        return None
+        return found
 
     for video in videos:
+        if len(found) >= limit:
+            break
         files = sorted(
             (f for f in video.get("video_files", []) if f.get("file_type") == "video/mp4"),
             key=lambda f: abs((f.get("height") or 0) - TARGET_H),
@@ -89,13 +94,19 @@ def _fetch_one_video(key: str, query: str, out_dir: Path) -> Path | None:
         for f in files:
             height = f.get("height") or 0
             width = f.get("width") or 0
-            if height >= width and height >= 1080:  # portrait, decent resolution
+            if height >= width and height >= 720:
                 link = f.get("link")
                 if link:
                     dest = out_dir / f"pexels-{_slug(query)}-{video.get('id')}.mp4"
                     if dest.exists() or _download(link, dest):
-                        return dest
-    return None
+                        found.append(dest)
+                        break
+    return found
+
+
+def _fetch_one_video(key: str, query: str, out_dir: Path) -> Path | None:
+    videos = _fetch_videos(key, query, out_dir, limit=1)
+    return videos[0] if videos else None
 
 
 def _fetch_one_photo(key: str, query: str, out_dir: Path) -> Path | None:

@@ -1,0 +1,294 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-19-0051-utc-01",
+      "approved": false,
+      "event_title": "Jonathan David's hat trick carries Canada in domin...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49096431/world-cup-daily-congo-dr-fans-hit-portugal-cristiano-ronaldo-siuuu"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Jonathan David's hat trick carries Canada in domin...",
+        "script": "The second round of matches at the 2026 FIFA World Cup is underway today! Enjoy all the features, news, video analysis and color from around the competition",
+        "caption": "The second round of matches at the 2026 FIFA World Cup is underway today!",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-19-0051-utc-02",
+      "approved": false,
+      "event_title": "Manzambi double propels Switzerland to win against Bosnia",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/videos/c8x2e857755o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Manzambi double propels Switzerland to win against Bosnia",
+        "script": "Substitute Johan Manzambi scores twice in a thrilling final 20 minutes, as Switzerland beat Bosnia-Herzegovina 4-1 to edge towards a place in the World Cup round of 32",
+        "caption": "Substitute Johan Manzambi scores twice in a thrilling final 20 minutes, as Switzerland beat Bosnia-Herzegovina 4-1...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-19-0051-utc-03",
+      "approved": false,
+      "event_title": "David hat trick leads Canada to historic WC rout",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49112625/canada-qatar-first-world-cup-win-2026-jonathan-david"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "David hat trick leads Canada to historic WC rout",
+        "script": "Jonathan David's hat trick propelled Canada to a historic 6-0 rout of Qatar in Vancouver on Thursday to go top of their World Cup group",
+        "caption": "Jonathan David's hat trick propelled Canada to a historic 6-0 rout of Qatar in Vancouver on Thursday to go top of...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-19-0051-utc-04",
+      "approved": false,
+      "event_title": "Rice expected to be fit to face Ghana despite back pain",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/cdr45g01vk3o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Rice expected to be fit to face Ghana despite back pain",
+        "script": "Declan Rice is expected to be available for England's World Cup match against Ghana after suffering from lower back pain during the win over Croatia",
+        "caption": "Declan Rice is expected to be available for England's World Cup match against Ghana after suffering from lower back...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-19-0051-utc-05",
+      "approved": false,
+      "event_title": "Sutton's World Cup score predictions - second group games",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.0,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/cwykwyp001xo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Sutton's World Cup score predictions - second group games",
+        "script": "BBC Sport's football expert Chris Sutton gives his predictions for the scores of the second round of group games at the 2026 World Cup",
+        "caption": "BBC Sport's football expert Chris Sutton gives his predictions for the scores of the second round of group games at...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-19-0051-utc-06",
+      "approved": false,
+      "event_title": "Canada's Kon\u00e9 stretchered off after hard tackle",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.0,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49112391/canada-ismael-kone-stretchered-hard-tackle"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "CANADA'S KON\u00c9 STRETCHERED OFF AFTER HARD TACKLE",
+        "title": "Canada's Kon\u00e9 stretchered off after hard tackle",
+        "script": "Canada midfielder Isma\u00ebl Kon\u00e9 was stretchered off the field in the second half of the host nation's match against Qatar on Thursday at BC Place in Vancouver",
+        "caption": "Canada midfielder Isma\u00ebl Kon\u00e9 was stretchered off the field in the second half of the host nation's match against...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Shorts",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-19-0051-utc-07",
+      "approved": false,
+      "event_title": "Messi's family confirm father has health issue",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.9,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49108360/argentina-star-lionel-messi-family-confirm-father-jorge-health-issue"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "MESSI WORLD CUP MOMENT",
+        "title": "Messi's family confirm father has health issue",
+        "script": "The family of Lionel Messi confirmed on Thursday that the Argentina star's father, Jorge Messi, is currently experiencing a health issue",
+        "caption": "The family of Lionel Messi confirmed on Thursday that the Argentina star's father, Jorge Messi, is currently...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Messi",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-19-0051-utc-08",
+      "approved": false,
+      "event_title": "Messi's father dealing with 'health-related situation'",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.8,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/c1wy33x389no?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "DEAL ALERT",
+        "title": "Messi's father dealing with 'health-related situation'",
+        "script": "Lionel Messi's father is currently dealing with a \"health-related situation\", the family said in a statement on Thursday",
+        "caption": "Lionel Messi's father is currently dealing with a \"health-related situation\", the family said in a statement on Thursday",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Messi",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-17-1913-utc-01",
+      "approved": true,
+      "event_title": "Extraordinary Messi makes more history in masterclass for the ages",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.6,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/ce8k2zzejklo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "HISTORY FOR MESSI",
+        "title": "Extraordinary Messi makes more history in masterclass for the ages",
+        "script": "Kylian Mbappe and Erling Haaland both enjoyed a fine start to the World Cup - but on a day packed with superstars, Lionel Messi still took top billing",
+        "caption": "Kylian Mbappe and Erling Haaland both enjoyed a fine start to the World Cup - but on a day packed with superstars,...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-01.mp4",
+        "video_path": "videos/2026-06-17-1913-utc-01.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": "",
+        "captions": []
+      },
+      "published": true,
+      "published_at": "2026-06-18T04:30:53.753283+00:00"
+    },
+    {
+      "id": "2026-06-17-1913-utc-02",
+      "approved": true,
+      "event_title": "Ronaldo flatters to deceive as Portugal slump to DR Congo draw",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.skysports.com/football/portugal-vs-dr-congo/report/549786"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "ALL EYES ON RONALDO",
+        "title": "Ronaldo flatters to deceive as Portugal slump to DR Congo draw",
+        "script": "Cristiano Ronaldo struggled during his first performance in the 2026 World Cup as a disappointing Portugal were held to a 1-1 draw by DR Congo",
+        "caption": "Cristiano Ronaldo struggled during his first performance in the 2026 World Cup as a disappointing Portugal were held...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Ronaldo",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-02.mp4",
+        "video_path": "videos/2026-06-17-1913-utc-02.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": "",
+        "captions": []
+      },
+      "published": true,
+      "published_at": "2026-06-18T04:29:43.711852+00:00"
+    },
+    {
+      "id": "2026-06-17-1913-utc-03",
+      "approved": false,
+      "event_title": "Haaland: I'm not 'statistically' No.1 goalscorer",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49092315/erling-haaland-world-cup-best-goalscorer"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "HAALAND STRIKES",
+        "title": "Haaland: I'm not 'statistically' No.1 goalscorer",
+        "script": "Despite Erling Haaland successfully launching Norway's 2026 World Cup campaign with a brace against Iraq, the striker still believes Harry Kane and Kylian Mbapp\u00e9 are ahead of him in the race to be regarded as",
+        "caption": "Despite Erling Haaland successfully launching Norway's 2026 World Cup campaign with a brace against Iraq, the...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-03.mp4",
+        "video_path": "videos/2026-06-17-1913-utc-03.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": "",
+        "captions": []
+      }
+    },
+    {
+      "id": "2026-06-17-1913-utc-04",
+      "approved": false,
+      "event_title": "Ronaldo frustrated as Congo stun Portugal in draw",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49097269/portugal-congo-dr-world-cup-2026-cristiano-ronaldo"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "THE WORLD CUP JUST GOT WILD",
+        "title": "Ronaldo frustrated as Congo stun Portugal in draw",
+        "script": "Nobody had this scripted. Congo DR produced another stunning result at the 2026 World Cup, as the African side held one of the pre-tournament favorites, Portugal, to a 1-1 draw in Houston on Wednesday",
+        "caption": "Ronaldo frustrated as Congo stun Portugal in draw",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Ronaldo",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-04.mp4",
+        "video_path": "videos/2026-06-17-1913-utc-04.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": "",
+        "captions": []
+      }
+    },
+    {
+      "id": "2026-06-17-1913-utc-05",
+      "approved": false,
+      "event_title": "Can Bellingham become England's superstar once more at the World Cup?",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/c23y4zkv4z0o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "THIS BELLINGHAM CLIP",
+        "title": "Can Bellingham become England's superstar once more at the World Cup?",
+        "script": "After tough love from England head coach Thomas Tuchel, Jude Bellingham's World Cup build-up points to a special talent who can be a key figure in their quest to win the World Cup",
+        "caption": "After tough love from England head coach Thomas Tuchel, Jude Bellingham's World Cup build-up points to a special...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-05.mp4",
+        "video_path": "videos/2026-06-17-1913-utc-05.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": "",
+        "captions": []
+      }
+    },
+    {
+      "id": "2026-06-17-1913-utc-06",
+      "approved": false,
+      "event_title": "How sweltering Scotland can handle World Cup heat",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/cx26geg0elgo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "THIS IS WHY WE WATCH",
+        "title": "How sweltering Scotland can handle World Cup heat",
+        "script": "With Scotland's World Cup games expected to take place in temperatures of around 30C, Steve Clarke and his team will have to battle the conditions as well as Morocco and Brazil",
+        "caption": "With Scotland's World Cup games expected to take place in temperatures of around 30C, Steve Clarke and his team will...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-06.mp4",
+        "video_path": "videos/2026-06-17-1913-utc-06.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": "",
+        "captions": []
+      }
+    },
+    {
+      "id": "2026-06-17-1913-utc-07",
+      "approved": false,
+      "event_title": "World Cup live updates: Ronaldo, Portugal held to ...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49090581/world-cup-daily-nfl-star-winston-dresses-goat-messi-tribute-goat"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "RONALDO DID IT AGAIN",
+        "title": "World Cup live updates: Ronaldo, Portugal held to ...",
+        "script": "Cristiano Ronaldo struggled during his first performance in the 2026 World Cup as a disappointing Portugal were held to a 1-1 draw by DR Congo",
+        "caption": "Cristiano Ronaldo struggled during his first performance in the 2026 World Cup as a disappointing Portugal were held...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Ronaldo",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-07.mp4",
+        "video_path": "videos/2026-06-17-1913-utc-07.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": "",
+        "captions": []
+      }
+    },
+    {
+      "id": "2026-06-17-1913-utc-08",
+      "approved": false,
+      "event_title": "Vozinha's mom gets visa OK for Cape Verde game",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49096457/mom-cape-verde-vozinha-gets-visa-attend-next-world-cup-match"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "VOZINHA WORLD CUP MOMENT",
+        "title": "Vozinha's mom gets visa OK for Cape Verde game",
+        "script": "The mother of Cape Verde star goalkeeper Vozinha has been granted a visa to enter the United States in time for her 40-year-old son's next World Cup match, House Democratic Leader Hakeem Jeffries said Wednesday",
+        "caption": "The mother of Cape Verde star goalkeeper Vozinha has been granted a visa to enter the United States in time for her...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-17-1913-utc-08.mp4",
+        "video_path": "videos/2026-06-17-1913-utc-08.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": "",
+        "captions": []
+      }
+    }
+  ]
+}

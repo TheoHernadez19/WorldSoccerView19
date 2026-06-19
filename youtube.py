@@ -122,7 +122,8 @@ class ContentGenerator:
                         "You are an elite soccer content scout for World Soccer View. "
                         "Find viral short-form opportunities that can be transformed "
                         "through commentary, storytelling, education, analysis, or opinion. "
-                        "Avoid recommending direct reposts of copyrighted match footage."
+                        "Avoid recommending direct reposts of copyrighted match footage. "
+                        "Write like a real soccer creator, not a report bot."
                     ),
                 },
                 {
@@ -167,7 +168,18 @@ class ContentGenerator:
             f"{sorted(CONTENT_ANGLES)}, hooks array of 3 hooks under 10 seconds, "
             "voiceover_script complete 30 second script optimized for retention, title, "
             "caption, hashtags array of 10, posting_recommendation one of "
-            f"{sorted(POSTING_RECOMMENDATIONS)}. Prioritize World Cup emotional stories, "
+            f"{sorted(POSTING_RECOMMENDATIONS)}. "
+            "HOOK RULES: each of the 3 hooks must be unique, story-specific, and written "
+            "like a viral YouTube Short (often ALL CAPS, 3-8 words, dramatic). Never use "
+            "generic hooks like 'This soccer story is moving fast' or 'Do not miss this'. "
+            "CAPTION RULES: write like a human posting on YouTube/TikTok — conversational, "
+            "1-2 short sentences, reaction or context. Never end with 'What is your take?' "
+            "or ask generic engagement bait. Never paste the headline alone as the caption. "
+            "SCRIPT RULES: sound like spoken narration, not a report template. "
+            "Never open with 'X is the name on everyone's lips' or any repeated template. "
+            "Each voiceover_script must open differently. "
+            "End every voiceover_script with: Like and subscribe for more short stories with WorldSoccerView. "
+            "Prioritize World Cup emotional stories, "
             "fights, mistakes, celebrations, underdogs, unusual moments, transfer controversies, "
             "international soccer, Premier League, Champions League, La Liga, Bundesliga, "
             "Serie A, and MLS. Prefer low copyright approaches: photos, stats, maps, old clips, "
@@ -185,6 +197,7 @@ class ContentGenerator:
         )
         hashtags = _clean_hashtags(item.get("hashtags", []))
         hooks = _clean_list(item.get("hooks", []), limit=3)
+        hooks = _sanitize_hooks(hooks, str(item.get("event_title", "")))
 
         return ContentOpportunity(
             opportunity_score=_bounded_float(item.get("opportunity_score"), 1.0, 10.0, 6.0),
@@ -197,9 +210,15 @@ class ContentGenerator:
             copyright_risk_notes=str(item.get("copyright_risk_notes", "")).strip(),
             best_content_angle=angle,
             hooks=hooks[:3],
-            voiceover_script=str(item.get("voiceover_script", "")).strip(),
+            voiceover_script=_sanitize_script(
+                str(item.get("voiceover_script", "")).strip(),
+                str(item.get("event_title", item.get("title", ""))).strip(),
+            ),
             title=str(item.get("title", item.get("event_title", ""))).strip(),
-            caption=str(item.get("caption", "")).strip(),
+            caption=_sanitize_caption(
+                str(item.get("caption", "")).strip(),
+                str(item.get("event_title", item.get("title", ""))).strip(),
+            ),
             hashtags=hashtags[:10],
             posting_recommendation=recommendation,
         )
@@ -212,41 +231,30 @@ class ContentGenerator:
         recommendation = "Post Immediately" if score >= 8.5 else "Post Today" if score >= 7 else "Monitor"
         title = _short_title(story.title)
         hashtags = _hashtags_for_story(lowered)
+        what = story.summary or f"Reporting broke on: {story.title}."
+        why = _fallback_why_people_care(story, angle)
+        hooks = _fallback_hooks(story, angle)
+        voiceover = _fallback_voiceover(story, angle, title, what)
+        caption = _fallback_caption(story, angle, title, what)
 
         return ContentOpportunity(
             opportunity_score=round(score, 1),
             event_title=title,
             source_links=[story.url],
-            what_happened=story.summary or f"Recent reporting surfaced this soccer story: {story.title}.",
-            why_people_care=(
-                "Fans care because the story connects a current soccer news moment with "
-                "emotion, stakes, debate, or a recognizable club/player audience."
-            ),
+            what_happened=what,
+            why_people_care=why,
             viral_potential=(
-                "This can work as a short-form explainer using headline screenshots, "
-                "player photos, flags, stat cards, and opinionated voiceover instead of reposted footage."
+                "Strong short-form angle: headline + stills + voiceover, no match footage needed."
             ),
             copyright_risk=risk,
             copyright_risk_notes=(
-                "Avoid match footage unless licensed. Make it low risk with original graphics, "
-                "licensed stills, maps, timelines, and commentary."
+                "Avoid match footage unless licensed. Use original graphics, stills, and commentary."
             ),
             best_content_angle=angle,
-            hooks=[
-                f"This soccer story is moving fast.",
-                f"Here is why fans are talking.",
-                f"Do not miss this football moment.",
-            ],
-            voiceover_script=(
-                f"{title} is one of the soccer stories to watch today. "
-                f"Here is what happened: {story.summary or story.title} "
-                "The reason it matters is simple: it gives fans a clear debate, a human angle, "
-                "or a stakes-driven update that can be explained without relying on copyrighted clips. "
-                "Use the headline, a player photo, a simple timeline, and your own take. "
-                "That is how this becomes original content, not just a repost."
-            ),
+            hooks=hooks,
+            voiceover_script=voiceover,
             title=title,
-            caption=f"{title} What is your take?",
+            caption=caption,
             hashtags=hashtags,
             posting_recommendation=recommendation,
         )
@@ -416,6 +424,8 @@ def _approval_template(
                     "copyright_risk": str(item.copyright_risk or "medium").lower(),
                     "source_links": list(item.source_links),
                     "posting_recommendation": item.posting_recommendation,
+                    "what_happened": item.what_happened,
+                    "why_people_care": item.why_people_care,
                 },
                 "public_content": {
                     "hook": hook,
@@ -493,8 +503,331 @@ def _title_case_choice(value: Any, choices: set[str], default: str) -> str:
     return default
 
 
+_GENERIC_HOOKS = {
+    "this soccer story is moving fast",
+    "here is why fans are talking",
+    "do not miss this football moment",
+    "don't miss this football moment",
+}
+
+_BANNED_CAPTION_SUFFIXES = (
+    "what is your take?",
+    "what's your take?",
+    "what do you think?",
+    "let me know in the comments",
+)
+
+_BOILERPLATE_SCRIPT_PHRASES = (
+    "is one of the soccer stories to watch today",
+    "the reason it matters is simple: it gives fans a clear debate",
+    "that is how this becomes original content, not just a repost",
+    "use the headline, a player photo, a simple timeline, and your own take",
+    "world cup nights like this do not need full match footage",
+    "the story, the stakes, and the reaction are enough",
+    "another line in an incredible career",
+    "another reason this world cup is unmissable",
+    "when mbappé steps up, the moment usually follows",
+    "when mbappe steps up, the moment usually follows",
+    "on the biggest stage, the team nobody expected to compete just made everyone pay attention",
+    "that is world cup football",
+    "it is the kind of soccer headline that spreads fast because fans instantly have an opinion",
+    "is the name on everyone's lips",
+    "is the name on everyones lips",
+    "on the world cup stage, moments like this separate legends from the rest of the field",
+    "every pass, every run, and every roar from the crowd adds to a story the whole planet is watching",
+    "this headline is still trending everywhere",
+    "fans still breaking down every detail",
+)
+
+_BANNED_SCRIPT_RES = (
+    re.compile(r"[^.]+\bis the name on everyone'?s lips\b[^.]*\.?\s*", re.IGNORECASE),
+    re.compile(r"on the world cup stage[^.]*\.?\s*", re.IGNORECASE),
+    re.compile(r"every pass,\s*every run[^.]*\.?\s*", re.IGNORECASE),
+)
+
+_PLAYER_DISPLAY: dict[str, str] = {
+    "mbappe": "Mbappé",
+    "mbappé": "Mbappé",
+    "messi": "Messi",
+    "ronaldo": "Ronaldo",
+    "haaland": "Haaland",
+    "yamal": "Yamal",
+    "bellingham": "Bellingham",
+    "neymar": "Neymar",
+    "vinicius": "Vinicius",
+    "saka": "Saka",
+    "palmer": "Palmer",
+    "musiala": "Musiala",
+    "wirtz": "Wirtz",
+    "dembele": "Dembele",
+    "dembélé": "Dembele",
+    "kane": "Kane",
+    "de bruyne": "De Bruyne",
+    "salah": "Salah",
+    "lewandowski": "Lewandowski",
+    "modric": "Modric",
+    "modrić": "Modric",
+    "vozinha": "Vozinha",
+}
+
+_SORTED_PLAYER_KEYS = sorted(_PLAYER_DISPLAY.keys(), key=len, reverse=True)
+
+
+def _story_text(story: StorySource) -> str:
+    return f"{story.title} {story.summary}".strip()
+
+
+def _story_lower(story: StorySource) -> str:
+    return _story_text(story).lower()
+
+
+def _find_player(text: str, *, title: str = "") -> str | None:
+    """Return the story's main player — title match wins over body mentions."""
+
+    title_l = (title or text).lower()
+    body_l = text.lower()
+    for key in _SORTED_PLAYER_KEYS:
+        if key in title_l:
+            return _PLAYER_DISPLAY[key]
+    for key in _SORTED_PLAYER_KEYS:
+        if key in body_l:
+            return _PLAYER_DISPLAY[key]
+    return None
+
+
+def _strip_boilerplate(text: str) -> str:
+    cleaned = (text or "").strip()
+    if cleaned.lower() in {"null", "none", "n/a"}:
+        return ""
+    for pattern in _BANNED_SCRIPT_RES:
+        cleaned = pattern.sub("", cleaned)
+    for phrase in _BOILERPLATE_SCRIPT_PHRASES:
+        cleaned = re.sub(re.escape(phrase), "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bto hit\s*[—–-]?\s*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*[—–-]\s*and\s*$", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*[—–-]\s*$", "", cleaned)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip(" .,-—–")
+    return cleaned
+
+
+def _has_boilerplate_remnants(text: str) -> bool:
+    lower = (text or "").lower()
+    if any(phrase in lower for phrase in _BOILERPLATE_SCRIPT_PHRASES):
+        return True
+    return bool(re.search(r"\bto hit\b|—\s*and\b|\.\.\.\s*$", text, flags=re.IGNORECASE))
+
+
+def _hook_phrase(text: str, max_words: int = 7) -> str:
+    cleaned = re.sub(r"[^\w\s'-]", " ", text)
+    words = [w for w in cleaned.split() if w.lower() not in {"the", "a", "an", "in", "at", "to", "for", "of", "and"}]
+    phrase = " ".join(words[:max_words]).strip()
+    return phrase.upper() if phrase else "THIS CHANGES EVERYTHING"
+
+
+def _sanitize_hooks(hooks: list[str], event_title: str) -> list[str]:
+    cleaned: list[str] = []
+    for hook in hooks:
+        text = str(hook).strip()
+        if not text or text.lower() in _GENERIC_HOOKS:
+            continue
+        cleaned.append(text)
+    if len(cleaned) >= 3:
+        return cleaned[:3]
+    story = StorySource(title=event_title, url="", summary="")
+    angle = _infer_angle(event_title.lower())
+    generated = _fallback_hooks(story, angle)
+    for hook in generated:
+        if hook not in cleaned:
+            cleaned.append(hook)
+        if len(cleaned) >= 3:
+            break
+    return cleaned[:3]
+
+
+def _sanitize_caption(caption: str, event_title: str) -> str:
+    text = caption.strip()
+    for suffix in _BANNED_CAPTION_SUFFIXES:
+        if text.lower().endswith(suffix):
+            text = text[: -len(suffix)].strip(" .-")
+    if not text or text.lower() == event_title.lower() or "what is your take" in text.lower():
+        story = StorySource(title=event_title, url="", summary="")
+        return _fallback_caption(story, _infer_angle(event_title.lower()), _short_title(event_title), "")
+    return text
+
+
+def _sanitize_script(script: str, event_title: str = "") -> str:
+    cleaned = _strip_boilerplate(script)
+    if cleaned and len(cleaned.split()) >= 8 and not _has_boilerplate_remnants(cleaned):
+        return cleaned
+    if event_title:
+        story = StorySource(title=event_title, url="", summary=cleaned or script)
+        angle = _infer_angle(_story_lower(story) or event_title.lower())
+        return _strip_boilerplate(
+            _fallback_voiceover(story, angle, _short_title(event_title), cleaned or script or event_title)
+        )
+    return cleaned or script
+
+
+def _fallback_why_people_care(story: StorySource, angle: str) -> str:
+    text = _story_lower(story)
+    player = _find_player(story.title + " " + story.summary, title=story.title)
+    if angle == "Underdog Story":
+        return "A smaller nation or unfancied team grabbing a result on the biggest stage always stops the scroll."
+    if angle == "Controversy":
+        return "Fans are arguing about the call, the fallout, and what it means for the rest of the tournament."
+    if angle == "Player Spotlight" and player:
+        return f"{player} doing something historic or decisive is exactly the kind of moment short-form soccer thrives on."
+    if "world cup" in text:
+        return "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+    if "transfer" in text or "deal" in text:
+        return "Transfer windows move fast — fans want the story behind the headline, not just the rumor."
+    return "It is a clear, emotional soccer moment that fans can react to without needing full match footage."
+
+
+def _pick_hook(hooks: list[str], seed_key: str, fallback: str = "") -> str:
+    from story_media import story_seed
+
+    cleaned = [h.strip() for h in hooks if h and str(h).strip()]
+    if not cleaned:
+        return fallback
+    return cleaned[story_seed(seed_key) % len(cleaned)]
+
+
+def _fallback_hooks(story: StorySource, angle: str) -> list[str]:
+    text = _story_lower(story).replace("hat-trick", "hat trick")
+    title = story.title
+    player = _find_player(story.title + " " + story.summary, title=story.title)
+    hooks: list[str] = []
+
+    if player and any(w in text for w in ["record", "history", "historic", "first", "top scorer", "hat trick", "goals", "masterclass"]):
+        if "record" in text or "history" in text or "top scorer" in text:
+            hooks.extend([
+                f"{player.upper()} JUST MADE HISTORY",
+                f"HISTORY FOR {player.upper()}",
+                f"{player.split()[-1].upper()} REWROTE THE RECORD BOOKS",
+            ])
+        elif "masterclass" in text:
+            hooks.extend([
+                f"{player.upper()} MASTERCLASS",
+                f"THAT WAS ALL {player.split()[-1].upper()}",
+                f"{player.upper()} TOOK OVER",
+            ])
+        elif "hat trick" in text:
+            hooks.extend([
+                f"{player.upper()} HAT TRICK ENERGY",
+                f"THREE FOR {player.split()[-1].upper()}",
+                f"{player.upper()} COULD NOT STOP",
+            ])
+        else:
+            hooks.extend([
+                f"{player.upper()} DID IT AGAIN",
+                f"{player.split()[-1].upper()} STRIKES",
+                f"ALL EYES ON {player.split()[-1].upper()}",
+            ])
+    elif any(w in text for w in ["var", "referee", "offside", "penalty", "controversy"]):
+        hooks.extend(["THIS VAR CALL IS INSANE", "THE REFS GOT THIS WRONG", _hook_phrase(title)])
+    elif any(w in text for w in ["shock", "stunned", "upset", "underdog", "draw", "held", "stun"]):
+        hooks.extend(["NOBODY SAW THIS COMING", "THE WORLD CUP JUST GOT WILD", _hook_phrase(title)])
+    elif any(w in text for w in ["transfer", "deal", "signing", "medical", "here we go"]):
+        hooks.extend(["DEAL ALERT", "THIS MOVE CHANGES EVERYTHING", _hook_phrase(title)])
+    elif player:
+        last = player.split()[-1].upper()
+        hooks.extend([
+            f"{player.upper()} WORLD CUP MOMENT",
+            f"{last} SHOWED UP",
+            f"THIS {last} CLIP",
+            _hook_phrase(title),
+        ])
+    elif "world cup" in text:
+        hooks.extend(["WORLD CUP DRAMA", _hook_phrase(title), "THIS IS WHY WE WATCH"])
+    else:
+        hooks.extend([_hook_phrase(title), "FOOTBALL JUST GOT CRAZY", "YOU NEED TO SEE THIS"])
+
+    # Angle-specific alternates so all 3 differ
+    if angle == "Underdog Story" and not player and "NOBODY SAW THIS COMING" not in hooks:
+        hooks.insert(0, "THE UNDERDOG STRUCK")
+    if angle == "Player Spotlight" and player:
+        spotlight_hook = f"{player.upper()} WORLD CUP MOMENT"
+        if spotlight_hook not in hooks and not hooks:
+            hooks.insert(0, spotlight_hook)
+
+    unique: list[str] = []
+    for hook in hooks:
+        hook = hook.strip()
+        if hook and hook not in unique:
+            unique.append(hook)
+    alternates = [
+        _hook_phrase(title, max_words=5),
+        "THIS IS WORLD CUP FOOTBALL",
+        "THE INTERNET IS SPLIT",
+        "WHAT A STORY",
+    ]
+    for alt in alternates:
+        if len(unique) >= 3:
+            break
+        if alt not in unique:
+            unique.append(alt)
+    return unique[:3]
+
+
+def _fallback_caption(story: StorySource, angle: str, title: str, what: str) -> str:
+    text = _story_lower(story)
+    player = _find_player(story.title + " " + story.summary, title=story.title)
+    lead = _short_title(title, max_chars=72)
+    fact = _strip_boilerplate(what) or lead
+    first_sentence = re.split(r"(?<=[.!?])\s+", fact)[0].strip()
+    if first_sentence and len(first_sentence) >= 30:
+        return first_sentence if len(first_sentence) <= 120 else first_sentence[:117].rsplit(" ", 1)[0] + "..."
+
+    if player:
+        player_lower = player.lower()
+        if player_lower in lead.lower() and len(lead) > 40:
+            return lead
+        return f"{player} — {lead}"
+    if angle == "Underdog Story":
+        return f"{lead}. The underdog story the World Cup needed."
+    if "world cup" in text:
+        return f"{lead}. This is why the World Cup hits different."
+    return lead
+
+
+def _fallback_voiceover(story: StorySource, angle: str, title: str, what: str) -> str:
+    text = _story_lower(story)
+    player = _find_player(story.title + " " + story.summary, title=story.title)
+    fact = _strip_boilerplate(what) or title
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", fact) if s.strip()]
+    sentences = [s for s in sentences if not any(p in s.lower() for p in _BOILERPLATE_SCRIPT_PHRASES)]
+    if sentences:
+        body = " ".join(sentences[:3])
+        if len(body.split()) >= 12:
+            return body
+
+    if angle == "Underdog Story":
+        return f"Nobody had this scripted. {fact}".strip()
+    if angle == "Controversy":
+        return f"This one is already dividing fans. {title}. The fallout will follow this team all tournament."
+    if player:
+        from story_media import story_seed
+
+        openers = [
+            f"{player} is back in the headlines.",
+            f"All eyes on {player} again.",
+            f"This is a big moment for {player}.",
+        ]
+        lead = openers[story_seed(title, player) % len(openers)]
+        return f"{lead} {fact}".strip()
+    if "world cup" in text:
+        return f"{title}. {fact}".strip()
+    return f"{title}. {fact}".strip()
+
+
 def _infer_angle(text: str) -> str:
-    if any(word in text for word in ["underdog", "shock", "stun", "historic", "debut"]):
+    normalized = text.replace("hat-trick", "hat trick")
+    if any(key in normalized for key in _SORTED_PLAYER_KEYS) and any(
+        word in normalized for word in ["goal", "scored", "record", "hat trick", "debut", "nets", "brace", "masterclass"]
+    ):
+        return "Player Spotlight"
+    if any(word in normalized for word in ["underdog", "shock", "stun"]):
         return "Underdog Story"
     if any(word in text for word in ["controversy", "backlash", "fifa", "var", "gesture", "fight"]):
         return "Controversy"
@@ -502,7 +835,7 @@ def _infer_angle(text: str) -> str:
         return "Breaking News"
     if any(word in text for word in ["save", "tactical", "mistake", "goalkeeper", "pressing"]):
         return "Tactical Breakdown"
-    if any(word in text for word in ["injury", "star", "player", "captain"]):
+    if re.search(r"\b(superstar|star player|injury|captain)\b", normalized):
         return "Player Spotlight"
     return "Storytelling"
 
@@ -542,3 +875,103 @@ def _production_complexity(item: ContentOpportunity) -> int:
     risk_score = {"Low": 0, "Medium": 2, "High": 4}.get(item.copyright_risk, 2)
     controversy_score = 2 if item.best_content_angle == "Controversy" else 0
     return risk_score + controversy_score
+
+
+def repair_post_public_content(post: dict[str, Any], *, summary: str = "") -> bool:
+    """Rebuild hook/script/caption for one approval post from its headline + source summary."""
+
+    import approval as ap
+
+    event_title = str(post.get("event_title") or ap.public_field(post, "title", "")).strip()
+    if not event_title:
+        return False
+
+    old_script = str(ap.public_field(post, "script", ""))
+    fact = _strip_boilerplate(old_script)
+    source_summary = _strip_boilerplate(summary)
+    if source_summary and (
+        not fact
+        or len(fact.split()) < 8
+        or _has_boilerplate_remnants(old_script)
+        or "..." in old_script
+        or old_script.lower().count(event_title[:24].lower()) > 1
+    ):
+        fact = source_summary
+    if not fact or len(fact.split()) < 8:
+        fact = source_summary or event_title
+    if fact.lower() in {"null", "none"} or len(fact.split()) < 6:
+        fact = event_title
+
+    story = StorySource(title=event_title, url="", summary=fact)
+    angle = _infer_angle(_story_lower(story) or event_title.lower())
+    title = _short_title(event_title)
+    hooks = _fallback_hooks(story, angle)
+    post_id = str(post.get("id") or event_title)
+    hook = _pick_hook(hooks, post_id, _hook_phrase(event_title))
+    script = _sanitize_script(_fallback_voiceover(story, angle, title, fact), event_title)
+    script = _strip_boilerplate(script)
+    caption = _fallback_caption(story, angle, title, fact)
+
+    ap.set_public_field(post, "hook", hook)
+    ap.set_public_field(post, "title", event_title)
+    ap.set_public_field(post, "script", script)
+    ap.set_public_field(post, "caption", caption)
+    ap.set_public_field(post, "captions", [])
+    return True
+
+
+def repair_approval_file(approval_path: Path, *, raw_dir: Path | None = None) -> int:
+    """Repair all posts in an approval JSON using matching raw source summaries."""
+
+    import approval as ap
+
+    payload = json.loads(approval_path.read_text(encoding="utf-8"))
+    posts = payload.get("posts", [])
+    if not isinstance(posts, list):
+        return 0
+
+    run_id = approval_path.name.split("-buffer-approval")[0]
+    raw_path = (raw_dir or Path("data/raw")) / f"{run_id}-ranked-source-stories.json"
+    sources_by_url: dict[str, str] = {}
+    sources_by_title: dict[str, str] = {}
+    if raw_path.exists():
+        for item in json.loads(raw_path.read_text(encoding="utf-8")):
+            if not isinstance(item, dict):
+                continue
+            src_title = str(item.get("title", "")).strip()
+            src_summary = _strip_boilerplate(str(item.get("summary", "")))
+            url = str(item.get("url", "")).strip()
+            if src_title:
+                sources_by_title[src_title.lower()] = src_summary
+            if url:
+                sources_by_url[url] = src_summary
+
+    repaired = 0
+    for post in posts:
+        event_title = str(post.get("event_title") or ap.public_field(post, "title", "")).strip()
+        links = ap.review_field(post, "source_links", []) or []
+        summary = sources_by_title.get(event_title.lower(), "")
+        if not summary:
+            for link in links:
+                summary = sources_by_url.get(str(link).strip(), "")
+                if summary:
+                    break
+        if not summary and raw_path.exists():
+            title_tokens = {t for t in re.findall(r"[a-z]{4,}", event_title.lower()) if t not in {"world", "live", "updates", "held"}}
+            best_score = 0
+            for item in json.loads(raw_path.read_text(encoding="utf-8")):
+                if not isinstance(item, dict):
+                    continue
+                candidate = _strip_boilerplate(str(item.get("summary", "")))
+                if not candidate or len(candidate.split()) < 8:
+                    continue
+                other_title = str(item.get("title", "")).lower()
+                overlap = len(title_tokens & {t for t in re.findall(r"[a-z]{4,}", other_title + " " + candidate.lower())})
+                if overlap > best_score:
+                    best_score = overlap
+                    summary = candidate
+        if repair_post_public_content(post, summary=summary):
+            repaired += 1
+
+    approval_path.write_text(json.dumps(payload, indent=2, ensure_ascii=True), encoding="utf-8")
+    return repaired

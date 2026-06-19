@@ -1,0 +1,294 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-18-0007-utc-01",
+      "approved": false,
+      "event_title": "Tuchel praises 'all-in' Kane and 'team player' Bellingham after Croatia win",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.skysports.com/football/news/12040/13555059/world-cup-2026-england-boss-thomas-tuchel-praises-all-in-harry-kane-and-team-player-jude-bellingham-after-win-over-croatia"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "BELLINGHAM JUST MADE HISTORY",
+        "title": "Tuchel praises 'all-in' Kane and 'team player' Bellingham after Croatia win",
+        "script": "Thomas Tuchel was effusive in his praise of England captain Harry Kane and No 10 Jude Bellingham after the pair helped the Three Lions to victory in their World Cup opener with Croatia. World Cup nights like this do not need full match footage to hit \u2014 the story, the stakes, and the reaction are enough.",
+        "caption": "Tell me you are not watching this tournament obsessively.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-0007-utc-02",
+      "approved": false,
+      "event_title": "'Scared to take him off' - Ronaldo struggles after fellow superstars sparkle",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/cpq3734ln8yo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "RONALDO JUST MADE HISTORY",
+        "title": "'Scared to take him off' - Ronaldo struggles after fellow superstars sparkle",
+        "script": "Three superstars delivered for their countries at the World Cup on Tuesday. But Cristiano Ronaldo could not follow suit on Wednesday as Portugal were held to a surprise draw by DR Congo. World Cup nights like this do not need full match footage to hit \u2014 the story, the stakes, and the reaction are enough.",
+        "caption": "'Scared to take him off' - Ronaldo struggles after fellow superstars.... World Cup nights do not get much better than this.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Ronaldo",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-0007-utc-03",
+      "approved": false,
+      "event_title": "England vs Croatia ratings: Kane & Madueke shine but issues at the back",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.skysports.com/football/news/12040/13555073/england-4-2-croatia-ratings-harry-kane-and-noni-madueke-shine-but-will-thomas-tuchel-make-changes-in-defence"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "England vs Croatia ratings: Kane & Madueke shine but issues at the back",
+        "script": "England opened their 2026 World Cup with a 4-2 victory over Croatia at the Dallas Stadium. World Cup nights like this do not need full match footage to hit \u2014 the story, the stakes, and the reaction are enough.",
+        "caption": "England vs Croatia ratings: Kane & Madueke shine but issues at the back. World Cup nights do not get much better than this.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-0007-utc-04",
+      "approved": false,
+      "event_title": "Kane and Bellingham put on a show in England's thr...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49100772/kane-bellingham-put-show-england-thrilling-win-croatia"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Kane and Bellingham put on a show in England's thr...",
+        "script": "When have England been this fun at a World Cup? We react to it all: Kane, Bellingham, Tuchel. As for Croatia: Where was Modric? World Cup nights like this do not need full match footage to hit \u2014 the story, the stakes, and the reaction are enough.",
+        "caption": "Tell me you are not watching this tournament obsessively.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-0007-utc-05",
+      "approved": false,
+      "event_title": "Ivory Coast's Elye Wahi arrested for spot-fixing",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49098237/ivory-coast-elye-wahi-arrested-ligue-1-spot-fixing"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Ivory Coast's Elye Wahi arrested for spot-fixing",
+        "script": "Ivory Coast's Elye Wahi, who is playing at the 2026 World Cup, was arrested for alleged spot-fixing just a couple of weeks before the tournament began, ABC News confirmed on Wednesday. World Cup nights like this do not need full match footage to hit \u2014 the story, the stakes, and the reaction are enough.",
+        "caption": "Tell me you are not watching this tournament obsessively.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-0007-utc-06",
+      "approved": false,
+      "event_title": "'If we lose, we lose in our way' - how Tuchel inspired England at half-time",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/cx2k7zvxee8o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "'If we lose, we lose in our way' - how Tuchel inspired England at half-time",
+        "script": "England players were on the receiving end of a half-time reproach from manager Thomas Tuchel as their World Cup campaign got off to a victorious start against Croatia. World Cup nights like this do not need full match footage to hit \u2014 the story, the stakes, and the reaction are enough.",
+        "caption": "'If we lose, we lose in our way' - how Tuchel inspired England at hal.... World Cup nights do not get much better than this.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-0007-utc-07",
+      "approved": false,
+      "event_title": "England hit four in World Cup opener against Croatia",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.com/sport/football/videos/c4gy52zj5peo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "England hit four in World Cup opener against Croatia",
+        "script": "England make a winning start to their World Cup 2026 campaign, beating Croatia 4-2 in a thrilling match in Dallas. World Cup nights like this do not need full match footage to hit \u2014 the story, the stakes, and the reaction are enough.",
+        "caption": "Tell me you are not watching this tournament obsessively.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-18-0007-utc-08",
+      "approved": false,
+      "event_title": "Kane leads England to statement win over Croatia",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49100768/harry-kane-england-2026-world-cup-croatia"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "KANE JUST MADE HISTORY",
+        "title": "Kane leads England to statement win over Croatia",
+        "script": "Harry Kane's brace helped England to a pulsating 4-2 victory against Croatia as Thomas Tuchel's side made a breathless start to their quest for World Cup glory. World Cup nights like this do not need full match footage to hit \u2014 the story, the stakes, and the reaction are enough.",
+        "caption": "Kane leads England to statement win over Croatia. World Cup nights do not get much better than this.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}

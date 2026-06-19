@@ -243,94 +243,140 @@ def publish_approved_posts(
     results: list[BufferPostResult] = []
 
     if dry_run:
-        for post in approved_posts:
-            video_url = ap.get_video_url(post)
-            channel_ids = post.get("profile_ids") or default_profile_ids
-            if video_url:
-                note = "ready to publish"
-            elif ap.get_video_path(post):
-                note = (
-                    "NOT publishable yet: Buffer needs a public video_url. "
-                    "Upload the generated local video to a public URL and set video_url."
-                )
-            else:
-                note = "NOT publishable yet: no video_url or video_path."
-            results.append(
-                BufferPostResult(
-                    post_id=str(post.get("id", "")),
-                    event_title=str(post.get("event_title", "")),
-                    status="dry_run",
-                    response={
-                        "text": ap.post_text(post),
-                        "channel_ids": channel_ids,
-                        "video_url": video_url,
-                        "video_path": ap.get_video_path(post),
-                        "thumbnail_url": ap.public_field(post, "thumbnail_url", ""),
-                        "scheduled_at": ap.public_field(post, "scheduled_at", ""),
-                        "note": note,
-                    },
-                )
-            )
-        return results
+        return [_dry_run_result(post, default_profile_ids) for post in approved_posts]
 
     client = BufferClient()
     service_by_channel = _channel_service_map(client)
+    posted_any = False
+    for post in approved_posts:
+        if post.get("published"):
+            results.append(
+                BufferPostResult(str(post.get("id", "")), str(post.get("event_title", "")),
+                                 "skipped", error="already published")
+            )
+            continue
+        post_results = _publish_one_post(client, post, default_profile_ids, service_by_channel)
+        results.extend(post_results)
+        if any(r.status == "posted" for r in post_results):
+            _mark_published(post)
+            posted_any = True
+    if posted_any:
+        path.write_text(json.dumps(payload, indent=2, ensure_ascii=True), encoding="utf-8")
+    return results
+
+
+def publish_post(
+    approval_file: str | Path,
+    post_id: str,
+    dry_run: bool = False,
+    default_profile_ids: list[str] | None = None,
+    force: bool = False,
+) -> list[BufferPostResult]:
+    """Publish a single post (by id) - used by the dashboard's per-short button.
+
+    Skips posts already marked ``published`` (unless ``force``) and records the
+    ``published`` flag back into the approval file to prevent duplicate posts.
+    """
+
+    path = Path(approval_file)
+    if not path.exists():
+        raise BufferError(f"Approval file does not exist: {approval_file}")
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    post = next((p for p in payload.get("posts", []) if str(p.get("id", "")) == post_id), None)
+    if post is None:
+        raise BufferError(f"Post id not found: {post_id}")
+
+    default_profile_ids = default_profile_ids or _profile_ids_from_env()
+    if dry_run:
+        return [_dry_run_result(post, default_profile_ids)]
+
+    if post.get("published") and not force:
+        return [
+            BufferPostResult(str(post.get("id", "")), str(post.get("event_title", "")),
+                             "skipped", error="already published (use force to repost)")
+        ]
+
+    client = BufferClient()
+    service_by_channel = _channel_service_map(client)
+    results = _publish_one_post(client, post, default_profile_ids, service_by_channel)
+    if any(r.status == "posted" for r in results):
+        _mark_published(post)
+        path.write_text(json.dumps(payload, indent=2, ensure_ascii=True), encoding="utf-8")
+    return results
+
+
+def _mark_published(post: dict[str, Any]) -> None:
+    from datetime import datetime, timezone
+
+    post["published"] = True
+    post["published_at"] = datetime.now(timezone.utc).isoformat()
+
+
+def _dry_run_result(post: dict[str, Any], default_profile_ids: list[str]) -> BufferPostResult:
+    video_url = ap.get_video_url(post)
+    if video_url:
+        note = "ready to publish"
+    elif ap.get_video_path(post):
+        note = (
+            "NOT publishable yet: Buffer needs a public video_url. "
+            "Upload the generated local video to a public URL and set video_url."
+        )
+    else:
+        note = "NOT publishable yet: no video_url or video_path."
+    return BufferPostResult(
+        post_id=str(post.get("id", "")),
+        event_title=str(post.get("event_title", "")),
+        status="dry_run",
+        response={
+            "text": ap.post_text(post),
+            "channel_ids": post.get("profile_ids") or default_profile_ids,
+            "video_url": video_url,
+            "video_path": ap.get_video_path(post),
+            "thumbnail_url": ap.public_field(post, "thumbnail_url", ""),
+            "scheduled_at": ap.public_field(post, "scheduled_at", ""),
+            "note": note,
+        },
+    )
+
+
+def _publish_one_post(
+    client: "BufferClient",
+    post: dict[str, Any],
+    default_profile_ids: list[str],
+    service_by_channel: dict[str, str],
+) -> list[BufferPostResult]:
+    post_id = str(post.get("id", ""))
+    event_title = str(post.get("event_title", ""))
+    channel_ids = list(post.get("profile_ids") or default_profile_ids)
+    video_url = ap.get_video_url(post)
+    title = str(ap.public_field(post, "title", "") or post.get("event_title") or "").strip()
     youtube_category_id = os.getenv("BUFFER_YOUTUBE_CATEGORY_ID", "17")
     youtube_privacy = os.getenv("BUFFER_YOUTUBE_PRIVACY", "public")
 
-    for post in approved_posts:
-        post_id = str(post.get("id", ""))
-        event_title = str(post.get("event_title", ""))
-        channel_ids = list(post.get("profile_ids") or default_profile_ids)
-        video_url = ap.get_video_url(post)
-        title = str(ap.public_field(post, "title", "") or post.get("event_title") or "").strip()
+    if not channel_ids:
+        return [BufferPostResult(post_id, event_title, "failed",
+                                 error="No channel ids (set profile_ids or BUFFER_PROFILE_IDS)")]
+    if not video_url:
+        return [BufferPostResult(post_id, event_title, "skipped",
+                                 error="Buffer needs a public video_url. Run upload first.")]
 
-        if not channel_ids:
-            results.append(
-                BufferPostResult(
-                    post_id,
-                    event_title,
-                    "failed",
-                    error="No channel ids (set profile_ids on the post or BUFFER_PROFILE_IDS)",
-                )
+    results: list[BufferPostResult] = []
+    for channel_id in channel_ids:
+        try:
+            response = client.create_post(
+                text=ap.post_text(post),
+                channel_id=str(channel_id),
+                video_url=video_url,
+                thumbnail_url=str(ap.public_field(post, "thumbnail_url", "")),
+                scheduled_at=str(ap.public_field(post, "scheduled_at", "")),
+                service=service_by_channel.get(str(channel_id), ""),
+                title=title,
+                youtube_category_id=youtube_category_id,
+                youtube_privacy=youtube_privacy,
             )
-            continue
-
-        if not video_url:
-            results.append(
-                BufferPostResult(
-                    post_id,
-                    event_title,
-                    "skipped",
-                    error=(
-                        "Buffer needs a public video_url. Upload the generated local video to a "
-                        "public URL and set video_url before publishing."
-                    ),
-                )
-            )
-            continue
-
-        for channel_id in channel_ids:
-            try:
-                response = client.create_post(
-                    text=ap.post_text(post),
-                    channel_id=str(channel_id),
-                    video_url=video_url,
-                    thumbnail_url=str(ap.public_field(post, "thumbnail_url", "")),
-                    scheduled_at=str(ap.public_field(post, "scheduled_at", "")),
-                    service=service_by_channel.get(str(channel_id), ""),
-                    title=title,
-                    youtube_category_id=youtube_category_id,
-                    youtube_privacy=youtube_privacy,
-                )
-                results.append(
-                    BufferPostResult(f"{post_id}@{channel_id}", event_title, "posted", response=response)
-                )
-            except Exception as exc:  # noqa: BLE001 - preserve per-post results.
-                results.append(
-                    BufferPostResult(f"{post_id}@{channel_id}", event_title, "failed", error=str(exc))
-                )
-
+            results.append(BufferPostResult(f"{post_id}@{channel_id}", event_title, "posted", response=response))
+        except Exception as exc:  # noqa: BLE001 - preserve per-post results.
+            results.append(BufferPostResult(f"{post_id}@{channel_id}", event_title, "failed", error=str(exc)))
     return results
 
 

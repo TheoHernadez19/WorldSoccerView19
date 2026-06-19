@@ -91,6 +91,16 @@ def main() -> int:
             return run_music(args)
         if args.command == "assets":
             return run_assets(args)
+        if args.command == "dashboard":
+            return run_dashboard(args)
+        if args.command == "worker":
+            return run_worker_command(args)
+        if args.command == "monitor":
+            return run_monitor_command(args)
+        if args.command == "check-clips":
+            return run_check_clips_command(args)
+        if args.command == "write-scripts":
+            return run_write_scripts_command(args)
         return run_scout(args)
     except ModuleNotFoundError as exc:
         if exc.name in {"requests", "dotenv"}:
@@ -122,7 +132,28 @@ def build_parser() -> argparse.ArgumentParser:
     generate.add_argument("--approval-file", default="", help="Approval JSON file (defaults to the latest in reports/)")
     generate.add_argument("--video-dir", default=os.getenv("VIDEO_DIR", "videos"))
     generate.add_argument("--all", action="store_true", help="Generate for every post, not only approved ones")
+    generate.add_argument("--force", action="store_true", help="Regenerate even when a video file already exists")
+    generate.add_argument("--repair", action="store_true", help="Rebuild hooks/scripts/captions from source summaries before generating")
     generate.add_argument("--preview", action="store_true", help="Render one viral-style sample video (Cape Verde vs Spain)")
+    generate.add_argument(
+        "--skip-clip-check",
+        action="store_true",
+        help="Disable clip relevance agent gate (not recommended)",
+    )
+    generate.add_argument(
+        "--skip-script-agent",
+        action="store_true",
+        help="Disable script writer agent (not recommended)",
+    )
+
+    write_scripts = subparsers.add_parser(
+        "write-scripts",
+        help="Script agent: write exact spoken voiceover scripts for approval posts",
+    )
+    write_scripts.add_argument("--approval-file", default="", help="Approval JSON (defaults to latest)")
+    write_scripts.add_argument("--post-id", default="", help="Single post id only")
+    write_scripts.add_argument("--approved-only", action="store_true", help="Only approved posts")
+    write_scripts.add_argument("--json", action="store_true", help="Print JSON results")
 
     upload = subparsers.add_parser("upload", help="Upload generated videos to GitHub Releases and set public video_url")
     upload.add_argument("--approval-file", default="", help="Approval JSON file (defaults to the latest in reports/)")
@@ -141,6 +172,32 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser("profiles", help="List connected Buffer channels (formerly profiles)")
     subparsers.add_parser("music", help="Show music folder status (tracks per category)")
     subparsers.add_parser("assets", help="Show media + music asset status")
+
+    dashboard = subparsers.add_parser("dashboard", help="Open the web review dashboard (preview + 1-click approve)")
+    dashboard.add_argument("--port", type=int, default=8770)
+    dashboard.add_argument("--no-open", action="store_true", help="Do not auto-open the browser")
+
+    worker = subparsers.add_parser("worker", help="Run continuously: scout + auto-process site-approved posts (live)")
+    worker.add_argument("--poll", type=int, default=int(os.getenv("WORKER_POLL_SEC", "60")))
+    worker.add_argument("--scout-min", type=int, default=int(os.getenv("WORKER_SCOUT_MIN", "180")))
+    worker.add_argument("--no-initial-scout", action="store_true")
+
+    monitor = subparsers.add_parser("monitor", help="Check worker/dashboard/generate health and approval backlog")
+    monitor.add_argument("--poll", type=int, default=0, help="Loop every N seconds (0 = one shot)")
+    monitor.add_argument("--json", action="store_true", help="Print JSON snapshot")
+    monitor.add_argument("--expect-worker", action="store_true", help="Fail exit code when worker is down")
+    monitor.add_argument("--expect-dashboard", action="store_true", help="Fail exit code when dashboard is down")
+    monitor.add_argument("--port", type=int, default=int(os.getenv("DASHBOARD_PORT", "8770")))
+
+    check_clips = subparsers.add_parser(
+        "check-clips",
+        help="Clip relevance agent: verify each short has a story-specific video clip",
+    )
+    check_clips.add_argument("--approval-file", default="", help="Approval JSON (defaults to latest)")
+    check_clips.add_argument("--post-id", default="", help="Check a single post id only")
+    check_clips.add_argument("--full", action="store_true", help="Run full network media search (slow; default is cached only)")
+    check_clips.add_argument("--json", action="store_true", help="Print JSON report")
+    check_clips.add_argument("--assets-dir", default=os.getenv("ASSETS_DIR", "assets"))
     return parser
 
 
@@ -252,10 +309,21 @@ def run_generate(args: argparse.Namespace) -> int:
     from video_generator import (
         VideoDependencyError,
         VideoMetadataError,
-        VideoSpec,
         dependencies_available,
         generate_video,
     )
+
+    try:
+        from agents.clip_agent import ClipRelevanceError
+    except ModuleNotFoundError:
+        class ClipRelevanceError(Exception):
+            """Placeholder when agents package is unavailable."""
+
+    try:
+        from agents.script_agent import ScriptError
+    except ModuleNotFoundError:
+        class ScriptError(Exception):
+            """Placeholder when agents package is unavailable."""
 
     video_dir = Path(getattr(args, "video_dir", "videos"))
 
@@ -274,6 +342,12 @@ def run_generate(args: argparse.Namespace) -> int:
         return 1
 
     path = Path(approval_file)
+    if getattr(args, "repair", False):
+        from youtube import repair_approval_file
+
+        count = repair_approval_file(path)
+        print(f"Repaired public content for {count} post(s) in {path.name}.")
+
     payload = _json.loads(path.read_text(encoding="utf-8"))
     posts = payload.get("posts", [])
     if not isinstance(posts, list) or not posts:
@@ -288,26 +362,36 @@ def run_generate(args: argparse.Namespace) -> int:
     run_id = str(payload.get("run_id") or path.name.split("-buffer-approval")[0])
     generated = 0
 
+    force = bool(getattr(args, "force", False))
     for index, post in enumerate(targets, 1):
         existing = ap.get_video_path(post)
-        if existing and Path(existing).exists():
+        if existing and Path(existing).exists() and not force:
             print(f"Skipping {post.get('id')} (video already exists): {existing}")
             continue
 
-        # Build a VideoSpec from PUBLIC content only. Review metadata never enters here.
-        spec = VideoSpec(
-            hook=str(ap.public_field(post, "hook", "")),
-            title=str(ap.public_field(post, "title", "") or post.get("event_title", "")),
-            script=str(ap.public_field(post, "script", "") or ap.public_field(post, "caption", "")),
-            hashtags=list(ap.public_field(post, "hashtags", []) or []),
-        )
+        spec = ap.post_to_video_spec(post)
         post_id = str(post.get("id") or f"{run_id}-{index:02d}")
         output = video_dir / f"{post_id}.mp4"
         try:
-            result = generate_video(spec, output)
+            if not getattr(args, "skip_script_agent", False) and _script_agent_enabled():
+                from agents.script_agent import Marco
+
+                Marco().write_post_script(post)
+                spec = ap.post_to_video_spec(post)
+            result = generate_video(
+                spec,
+                output,
+                skip_clip_check=bool(getattr(args, "skip_clip_check", False)),
+                skip_script_agent=bool(getattr(args, "skip_script_agent", False)),
+                post=post,
+            )
             ap.set_video_path(post, str(result.output))
             generated += 1
             print(f"Generated {result.output}  (metadata check: {result.metadata_check})")
+        except ClipRelevanceError as exc:
+            print(f"BLOCKED {post_id}: {exc}")
+        except ScriptError as exc:
+            print(f"BLOCKED {post_id}: {exc}")
         except VideoMetadataError as exc:
             print(f"BLOCKED {post_id}: {exc}")
         except VideoDependencyError as exc:
@@ -437,6 +521,135 @@ def run_profiles() -> int:
     return 0
 
 
+def run_dashboard(args: argparse.Namespace) -> int:
+    import review_server
+
+    return review_server.serve(
+        port=int(getattr(args, "port", 8770)),
+        open_browser=not getattr(args, "no_open", False),
+    )
+
+
+def _script_agent_enabled() -> bool:
+    import os
+
+    return os.getenv("SCRIPT_AGENT_ENFORCE", "1").strip().lower() not in {"0", "false", "no", "off"}
+
+
+def run_write_scripts_command(args: argparse.Namespace) -> int:
+    from agents.script_agent import Marco, print_scripts_report
+
+    agent = Marco()
+    approval_file = getattr(args, "approval_file", "") or ""
+    post_id = getattr(args, "post_id", "") or ""
+
+    if post_id:
+        path = Path(approval_file) if approval_file else _latest_approval_file()
+        if not path or not path.exists():
+            print("No approval file found.")
+            return 1
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        posts = [p for p in payload.get("posts", []) if str(p.get("id", "")) == post_id]
+        if not posts:
+            print(f"Post not found: {post_id}")
+            return 1
+    else:
+        path = Path(approval_file) if approval_file else _latest_approval_file()
+        if not path or not path.exists():
+            print("No approval file found in reports/.")
+            return 1
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        posts = payload.get("posts", [])
+        if getattr(args, "approved_only", False):
+            posts = [p for p in posts if p.get("approved")]
+
+    results = [agent.write_post_script(post) for post in posts]
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=True), encoding="utf-8")
+
+    if getattr(args, "json", False):
+        print(json.dumps([r.to_dict() for r in results], indent=2, ensure_ascii=True))
+    else:
+        print_scripts_report(results)
+        print(f"\nUpdated {path.name} with {len(results)} spoken script(s).")
+    return 0 if all(r.passed for r in results) else 1
+
+
+def run_check_clips_command(args: argparse.Namespace) -> int:
+    from agents.clip_agent import Reel, print_report
+
+    agent = Reel(assets_dir=getattr(args, "assets_dir", "assets"))
+    fast = not getattr(args, "full", False)
+
+    approval_file = getattr(args, "approval_file", "") or ""
+    post_id = getattr(args, "post_id", "") or ""
+
+    if post_id:
+        import approval as ap
+
+        path = Path(approval_file) if approval_file else _latest_approval_file()
+        if not path or not path.exists():
+            print("No approval file found.")
+            return 1
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        posts = [p for p in payload.get("posts", []) if str(p.get("id", "")) == post_id]
+        if not posts:
+            print(f"Post not found: {post_id}")
+            return 1
+        report = agent.check_posts(posts, fast=fast)
+    elif approval_file:
+        report = agent.check_approval_file(approval_file, fast=fast)
+    else:
+        path = _latest_approval_file()
+        if not path:
+            print("No approval file found in reports/.")
+            return 1
+        report = agent.check_approval_file(path, fast=fast)
+
+    print_report(report, json_mode=getattr(args, "json", False))
+    return report.exit_code()
+
+
+def _latest_approval_file() -> Path | None:
+    reports = Path("reports")
+    if not reports.exists():
+        return None
+    files = sorted(reports.glob("*-buffer-approval-template.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+    return files[0] if files else None
+
+
+def run_monitor_command(args: argparse.Namespace) -> int:
+    import monitor as mon
+
+    if args.poll > 0:
+        return mon.run_monitor_loop(
+            args.poll,
+            expect_worker=args.expect_worker,
+            expect_dashboard=args.expect_dashboard,
+            dashboard_port=args.port,
+            stale_generate_min=int(os.getenv("MONITOR_STALE_GENERATE_MIN", "45")),
+            stale_worker_min=int(os.getenv("MONITOR_STALE_WORKER_MIN", "30")),
+        )
+    snapshot = mon.run_monitor(
+        expect_worker=args.expect_worker,
+        expect_dashboard=args.expect_dashboard,
+        dashboard_port=args.port,
+        stale_generate_min=int(os.getenv("MONITOR_STALE_GENERATE_MIN", "45")),
+        stale_worker_min=int(os.getenv("MONITOR_STALE_WORKER_MIN", "30")),
+    )
+    mon._emit_snapshot(snapshot, json_mode=args.json)
+    return snapshot.exit_code()
+
+
+def run_worker_command(args: argparse.Namespace) -> int:
+    import worker
+
+    return worker.run_worker(
+        poll_sec=int(getattr(args, "poll", 60)),
+        scout_min=int(getattr(args, "scout_min", 180)),
+        initial_scout=not getattr(args, "no_initial_scout", False),
+    )
+
+
 def run_music(args: argparse.Namespace) -> int:
     import music
 
@@ -467,11 +680,19 @@ def run_assets(args: argparse.Namespace) -> int:
     assets_dir = Path("assets")
     clips, _ = _list_assets(assets_dir)
     images = _list_images(assets_dir)
+    archive_clips: list = []
+    try:
+        import archive_fetcher
+
+        archive_clips = archive_fetcher.list_cached_clips(assets_dir)
+    except Exception:  # noqa: BLE001
+        pass
 
     print("World Soccer View assets")
     print("-" * 48)
-    print(f"  Video b-roll (assets/clips/) : {len(clips)} file(s)")
-    print(f"  Photos (assets/images/)      : {len(images)} file(s)")
+    print(f"  Video b-roll (assets/clips/)   : {len(clips)} file(s)")
+    print(f"  Archive clips (assets/archive/): {len(archive_clips)} file(s)")
+    print(f"  Photos (assets/images/)        : {len(images)} file(s)")
     print("  Music (assets/music/):")
     for category, count in music.folder_status(assets_dir).items():
         marker = "  (empty)" if count == 0 else ""
@@ -480,7 +701,10 @@ def run_assets(args: argparse.Namespace) -> int:
     print("Capabilities:")
     print(f"  video deps (pillow+ffmpeg) : {'yes' if dependencies_available() else 'no (pip install -r requirements-video.txt)'}")
     print(f"  ElevenLabs voice key       : {'set' if os.getenv('ELEVENLABS_API_KEY') else 'not set (uses macOS say)'}")
-    print(f"  Pexels b-roll key          : {'set' if os.getenv('PEXELS_API_KEY') else 'not set (uses cinematic fallback)'}")
+    print(f"  Getty Images API           : {'set' if os.getenv('GETTY_API_KEY') and os.getenv('GETTY_API_SECRET') else 'not set (editorial clips need Getty subscription)'}")
+    print(f"  Wikimedia Commons          : enabled (no key needed)")
+    print(f"  Internet Archive           : enabled (no key needed; clips in assets/archive/)")
+    print(f"  Pexels b-roll key          : {'set (not used by default)' if os.getenv('PEXELS_API_KEY') else 'not set'}")
     print(f"  MUSIC_VOLUME               : {music.music_volume()}")
     return 0
 

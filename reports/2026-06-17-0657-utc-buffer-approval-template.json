@@ -1,0 +1,294 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-17-0657-utc-01",
+      "approved": false,
+      "event_title": "Extraordinary Messi makes more history in masterclass for the ages",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.6,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/ce8k2zzejklo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Extraordinary Messi makes more history in masterclass for the ages",
+        "script": "Extraordinary Messi makes more history in masterclass for the ages is one of the soccer stories to watch today. Here is what happened: Kylian Mbappe and Erling Haaland both enjoyed a fine start to the World Cup - but on a day packed with superstars, Lionel Messi still took top billing. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Extraordinary Messi makes more history in masterclass for the ages What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0657-utc-02",
+      "approved": false,
+      "event_title": "Hat-trick hero Messi writes himself into history as Argentina beat Algeria",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.skysports.com/football/argentina-vs-algeria/report/549784"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Hat-trick hero Messi writes himself into history as Argentina beat Algeria",
+        "script": "Hat-trick hero Messi writes himself into history as Argentina beat Algeria is one of the soccer stories to watch today. Here is what happened: The eyes of the world were mesmerised by the untouchable Lionel Messi as he wrote himself into history by scoring a stunning hat-trick to give Argentina the perfect start to their World Cup title defence, beating Algeria 3-0 in Kansas. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Hat-trick hero Messi writes himself into history as Argentina beat Algeria What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0657-utc-03",
+      "approved": false,
+      "event_title": "Brilliant Mbappe becomes France's top scorer in win over Senegal",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.skysports.com/football/france-vs-senegal/report/549782"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Brilliant Mbappe becomes France's top scorer in win over Senegal",
+        "script": "Brilliant Mbappe becomes France's top scorer in win over Senegal is one of the soccer stories to watch today. Here is what happened: Kylian Mbappe became the highest scorer in France's history as his sensational double powered Les Bleus to a 3-1 win over Senegal in their Group I World Cup opener in New Jersey. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Brilliant Mbappe becomes France's top scorer in win over Senegal What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0657-utc-04",
+      "approved": false,
+      "event_title": "On the World Cup's day of stars, Messi towers over Haaland and Mbappe",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49088695/on-world-cups-day-stars-messi-towers-haaland-mbappe"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "On the World Cup's day of stars, Messi towers over Haaland and Mbappe",
+        "script": "On the World Cup's day of stars, Messi towers over Haaland and Mbappe is one of the soccer stories to watch today. Here is what happened: On a day when Kylian Mbapp\u00e9 and Erling Haaland excelled, Lionel Messi offered a timely reminder of his greatness. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "On the World Cup's day of stars, Messi towers over Haaland and Mbappe What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0657-utc-05",
+      "approved": false,
+      "event_title": "Messi ties Klose record with 16th World Cup goal",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49089516/messi-nets-hat-trick-ties-klose-record-1th-world-cup-goal"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Messi ties Klose record with 16th World Cup goal",
+        "script": "Messi ties Klose record with 16th World Cup goal is one of the soccer stories to watch today. Here is what happened: Lionel Messi made history Tuesday night by tying the record for most men's World Cup goals at 16 with Miroslav Klose after scoring a hat trick and staking Argentina to a 3-0 lead over Algeria before coming off late in the second half. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Messi ties Klose record with 16th World Cup goal What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0657-utc-06",
+      "approved": false,
+      "event_title": "Scaloni at 'loss for words' on record-setting Mess...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49090349/argentina-scaloni-loss-words-record-setting-messi"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Scaloni at 'loss for words' on record-setting Mess...",
+        "script": "Scaloni at 'loss for words' on record-setting Mess... is one of the soccer stories to watch today. Here is what happened: Argentina coach Lionel Scaloni admitted he has no words left to describe Lionel Messi's brilliance after his hat trick secured a 3-0 win over Algeria in their World Cup opener. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Scaloni at 'loss for words' on record-setting Mess... What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0657-utc-07",
+      "approved": false,
+      "event_title": "Mbapp\u00e9 scores twice, sets France record in win",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49084969/kylian-mbappe-breaks-goal-record-france-kick-world-cup-senegal-win"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Mbapp\u00e9 scores twice, sets France record in win",
+        "script": "Mbapp\u00e9 scores twice, sets France record in win is one of the soccer stories to watch today. Here is what happened: Kylian Mbapp\u00e9 moved ahead of Lionel Messi in the all-time World Cup scoring charts and became France's record goalscorer with two goals in Les Bleus' 3-1 Group I win against Senegal. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Mbapp\u00e9 scores twice, sets France record in win What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-0657-utc-08",
+      "approved": false,
+      "event_title": "Norway win as Haaland nets two in debut at WC",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49087413/erling-haaland-scores-two-world-cup-debut-norway-win"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Norway win as Haaland nets two in debut at WC",
+        "script": "Norway win as Haaland nets two in debut at WC is one of the soccer stories to watch today. Here is what happened: Erling Haaland took just 29 minutes to score his first ever World Cup goal on his tournament debut against Iraq on Tuesday. By the end, he had scored twice in a convincing 4-1 victory and delivered on his tag as one of this tournament's biggest stars. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Norway win as Haaland nets two in debut at WC What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}

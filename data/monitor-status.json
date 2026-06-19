@@ -1,0 +1,110 @@
+{
+  "checked_at": "2026-06-19 01:51:04 utc",
+  "overall": "warn",
+  "checks": [
+    {
+      "name": "process.worker",
+      "status": "ok",
+      "detail": "running (pid 61524)",
+      "data": {
+        "pids": [
+          61524
+        ]
+      }
+    },
+    {
+      "name": "process.dashboard",
+      "status": "ok",
+      "detail": "running (pid 61321)",
+      "data": {
+        "pids": [
+          61321
+        ]
+      }
+    },
+    {
+      "name": "dashboard.http",
+      "status": "ok",
+      "detail": "responding on :8770 (HTTP 401)",
+      "data": {
+        "port": 8770,
+        "ok": true,
+        "status_code": 401
+      }
+    },
+    {
+      "name": "process.generate",
+      "status": "info",
+      "detail": "not running",
+      "data": {
+        "pids": []
+      }
+    },
+    {
+      "name": "approval.queue",
+      "status": "ok",
+      "detail": "latest=2026-06-19-0051-utc-buffer-approval-template.json posts=8 approved=0 | backlog: 0 need video, 0 need upload, 0 ready to publish",
+      "data": {
+        "latest_file": "2026-06-19-0051-utc-buffer-approval-template.json",
+        "totals": {
+          "posts": 64,
+          "approved": 6,
+          "published": 6,
+          "pending_video": 0,
+          "pending_url": 0,
+          "ready": 0
+        },
+        "backlog_files": []
+      }
+    },
+    {
+      "name": "logs.recent_errors",
+      "status": "warn",
+      "detail": "worker.log: [2026-06-18 22:37:28 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read; worker.log: [2026-06-19 00:40:24 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read; worker.out.log: [2026-06-18 22:37:28 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read; worker.out.log: [2026-06-19 00:40:24 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read",
+      "data": {
+        "errors": [
+          {
+            "log": "worker.log",
+            "line": "[2026-06-18 22:37:28 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)"
+          },
+          {
+            "log": "worker.log",
+            "line": "[2026-06-19 00:40:24 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)"
+          },
+          {
+            "log": "worker.out.log",
+            "line": "[2026-06-18 22:37:28 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)"
+          },
+          {
+            "log": "worker.out.log",
+            "line": "[2026-06-19 00:40:24 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "logs.elevenlabs_quota",
+      "status": "info",
+      "detail": "generate.log: ElevenLabs quota exceeded for this narration chunk. Trying Edge TTS neural fallback.; generate.log: ElevenLabs quota exceeded for this narration chunk. Trying Edge TTS neural fallback.; generate.log: ElevenLabs quota exceeded for this narration chunk. Trying Edge TTS neural fallback.",
+      "data": {
+        "notes": [
+          {
+            "log": "generate.log",
+            "line": "ElevenLabs quota exceeded for this narration chunk. Trying Edge TTS neural fallback.",
+            "severity": "info"
+          },
+          {
+            "log": "generate.log",
+            "line": "ElevenLabs quota exceeded for this narration chunk. Trying Edge TTS neural fallback.",
+            "severity": "info"
+          },
+          {
+            "log": "generate.log",
+            "line": "ElevenLabs quota exceeded for this narration chunk. Trying Edge TTS neural fallback.",
+            "severity": "info"
+          }
+        ]
+      }
+    }
+  ]
+}

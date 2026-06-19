@@ -1,0 +1,294 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-17-1628-utc-01",
+      "approved": false,
+      "event_title": "Extraordinary Messi makes more history in masterclass for the ages",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.6,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/ce8k2zzejklo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Extraordinary Messi makes more history in masterclass for the ages",
+        "script": "Extraordinary Messi makes more history in masterclass for the ages is one of the soccer stories to watch today. Here is what happened: Kylian Mbappe and Erling Haaland both enjoyed a fine start to the World Cup - but on a day packed with superstars, Lionel Messi still took top billing. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Extraordinary Messi makes more history in masterclass for the ages What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-1628-utc-02",
+      "approved": false,
+      "event_title": "World Cup VAR review: Should Messi have been sent ...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49027532/world-cup-2026-var-review-red-card-penalty-handball-goal-line-technology"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "World Cup VAR review: Should Messi have been sent ...",
+        "script": "World Cup VAR review: Should Messi have been sent ... is one of the soccer stories to watch today. Here is what happened: It was a magical night for Lionel Messi and Argentina, but it was nearly cut short by a questionable challenge that could have resulted in a red card. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "World Cup VAR review: Should Messi have been sent ... What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#VAR",
+          "#Messi",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-1628-utc-03",
+      "approved": false,
+      "event_title": "Haaland: I'm not 'statistically' No.1 goalscorer",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49092315/erling-haaland-world-cup-best-goalscorer"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Haaland: I'm not 'statistically' No.1 goalscorer",
+        "script": "Haaland: I'm not 'statistically' No.1 goalscorer is one of the soccer stories to watch today. Here is what happened: Despite Erling Haaland successfully launching Norway's 2026 World Cup campaign with a brace against Iraq, the striker still believes Harry Kane and Kylian Mbapp\u00e9 are ahead of him in the race to be regarded as football's best goalscorer. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Haaland: I'm not 'statistically' No.1 goalscorer What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-1628-utc-04",
+      "approved": false,
+      "event_title": "Can Bellingham become England's superstar once more at the World Cup?",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/c23y4zkv4z0o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Can Bellingham become England's superstar once more at the World Cup?",
+        "script": "Can Bellingham become England's superstar once more at the World Cup? is one of the soccer stories to watch today. Here is what happened: After tough love from England head coach Thomas Tuchel, Jude Bellingham's World Cup build-up points to a special talent who can be a key figure in their quest to win the World Cup. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Can Bellingham become England's superstar once more at the World Cup? What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-1628-utc-05",
+      "approved": false,
+      "event_title": "How sweltering Scotland can handle World Cup heat",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/cx26geg0elgo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "How sweltering Scotland can handle World Cup heat",
+        "script": "How sweltering Scotland can handle World Cup heat is one of the soccer stories to watch today. Here is what happened: With Scotland's World Cup games expected to take place in temperatures of around 30C, Steve Clarke and his team will have to battle the conditions as well as Morocco and Brazil. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "How sweltering Scotland can handle World Cup heat What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-1628-utc-06",
+      "approved": false,
+      "event_title": "Messi rolls back the clock for Argentina to start ...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.9,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49090891/we-enjoy-messi-rolls-back-clock-argentina-start-last-dance-style"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Messi rolls back the clock for Argentina to start ...",
+        "script": "Messi rolls back the clock for Argentina to start ... is one of the soccer stories to watch today. Here is what happened: It wasn't entirely clear if Lionel Messi would play this summer. But his hat trick showed how ready he is. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Messi rolls back the clock for Argentina to start ... What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Messi",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-1628-utc-07",
+      "approved": false,
+      "event_title": "World Cup daily attendance record broken",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.8,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49093654/world-cup-attendance-record-broken-four-matches-same-day"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "World Cup daily attendance record broken",
+        "script": "World Cup daily attendance record broken is one of the soccer stories to watch today. Here is what happened: The four World Cup matches on Tuesday set a new record for the most attended day in the history of the tournament. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "World Cup daily attendance record broken What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-17-1628-utc-08",
+      "approved": false,
+      "event_title": "Hull could face points deduction in Premier League",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.4,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.com/sport/football/articles/czde31803e9o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Today"
+      },
+      "public_content": {
+        "hook": "This soccer story is moving fast.",
+        "title": "Hull could face points deduction in Premier League",
+        "script": "Hull could face points deduction in Premier League is one of the soccer stories to watch today. Here is what happened: Winning the play-off final means Hull must sell players before the end of the month to avoid a potential points deduction in the Premier League. The reason it matters is simple: it gives fans a clear debate, a human angle, or a stakes-driven update that can be explained without relying on copyrighted clips. Use the headline, a player photo, a simple timeline, and your own take. That is how this becomes original content, not just a repost.",
+        "caption": "Hull could face points deduction in Premier League What is your take?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#PremierLeague",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}

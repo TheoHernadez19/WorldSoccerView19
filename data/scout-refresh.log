@@ -1,0 +1,22 @@
+World Soccer View scouting run: 2026-06-18-1836-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 1 non-soccer (e.g. cricket) stories.
+Saved 23 raw ranked stories to data/raw/2026-06-18-1836-utc-ranked-source-stories.json
+Generated content opportunities:
+1. Brazil's Neymar (calf injury) also out vs. Haiti (9.5/10) - Post Immediately [REACHES YOU]
+2. Clarke backs Scotland to embrace underdog tag (9.4/10) - Post Immediately [REACHES YOU]
+3. Ivory Coast's Wahi denied Canada WCup visa (9.4/10) - Post Immediately [REACHES YOU]
+4. Rice expected to be fit to face Ghana despite back pain (9.3/10) - Post Immediately [REACHES YOU]
+5. New Zealand make World Cup history with first mother-son duo (9.2/10) - Post Immediately [REACHES YOU]
+6. Late penalty gifts South Africa first point against wasteful Czech Republic (9.1/10) - Post Immediately [REACHES YOU]
+7. Messi's family confirm father has health issue (8.9/10) - Post Immediately [REACHES YOU]
+8. Kane is England's greatest striker, says Lineker (8.8/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-18-1836-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-18-1836-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-18-1836-utc-buffer-approval-template.json
+
+Report: reports/2026-06-18-1836-utc-soccer-content-opportunities.md
