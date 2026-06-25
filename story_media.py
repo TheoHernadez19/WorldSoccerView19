@@ -26,6 +26,64 @@ def photo_fingerprint(path: Path | str) -> str:
     return str(Path(path).resolve())
 
 
+MIN_UNIQUE_PHOTOS = 3
+TARGET_UNIQUE_PHOTOS = 4
+TARGET_UNIQUE_VIDEOS = 2
+VIDEO_EXTS = {".mp4", ".mov", ".webm", ".mkv", ".m4v", ".ogv"}
+
+
+def video_fingerprint(path: Path | str) -> str:
+    """Same clip often appears under multiple query-based filenames."""
+
+    name = Path(path).name.lower()
+    match = re.search(r"file-[^.-]+-([a-f0-9]{6})", name)
+    if match:
+        return f"vid-{match.group(1)}"
+    match = re.search(r"-([a-f0-9]{6})\.(mp4|webm|mov|mkv)$", name)
+    if match:
+        return f"vid-{match.group(1)}"
+    return str(Path(path).resolve())
+
+
+def dedupe_unique_videos(videos: list[Path]) -> list[Path]:
+    unique: list[Path] = []
+    seen: set[str] = set()
+    for path in videos:
+        key = video_fingerprint(path)
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(path)
+    return unique
+
+
+def prepare_subject_visuals(
+    paths: list[Path],
+    entities: "StoryEntities",
+    *,
+    script: str = "",
+    min_photos: int = MIN_UNIQUE_PHOTOS,
+    max_videos: int = TARGET_UNIQUE_VIDEOS,
+) -> tuple[list[Path], list[Path]]:
+    """Return deduped subject videos/photos ranked best-first."""
+
+    ranked = rank_media_paths(paths, entities, script=script)
+    videos = dedupe_unique_videos([p for p in ranked if p.suffix.lower() in VIDEO_EXTS])
+    photos = dedupe_unique_photos([p for p in ranked if p.suffix.lower() not in VIDEO_EXTS])
+    photo_cap = max(min_photos, TARGET_UNIQUE_PHOTOS)
+    return videos[:max_videos], photos[:photo_cap]
+
+
+def count_unique_visuals(
+    paths: list[Path],
+    entities: "StoryEntities",
+    *,
+    script: str = "",
+) -> tuple[int, int]:
+    videos, photos = prepare_subject_visuals(paths, entities, script=script, min_photos=999, max_videos=99)
+    return len(videos), len(photos)
+
+
 def dedupe_unique_photos(photos: list[Path]) -> list[Path]:
     """Drop duplicate stills (same underlying file, different local names)."""
 
@@ -91,6 +149,7 @@ PLAYER_COUNTRIES: dict[str, str] = {
     "Ousmane Dembele": "France",
     "Thomas Tuchel": "Germany",
     "Folarin Balogun": "USA",
+    "Son Heung-Min": "South Korea",
 }
 
 PLAYER_NAMES: dict[str, str] = {
@@ -124,6 +183,10 @@ PLAYER_NAMES: dict[str, str] = {
     "vozinha": "Vozinha",
     "balogun": "Folarin Balogun",
     "folarin balogun": "Folarin Balogun",
+    "son heung-min": "Son Heung-Min",
+    "son heung min": "Son Heung-Min",
+    "heung-min": "Son Heung-Min",
+    "son": "Son Heung-Min",
 }
 
 _SORTED_PLAYER_KEYS = sorted(PLAYER_NAMES.keys(), key=len, reverse=True)
@@ -185,8 +248,21 @@ def _infer_teams_from_text(lowered: str) -> list[str]:
 
 def _extract_script_players(blob: str) -> list[str]:
     found: list[str] = []
+    blob_l = blob.lower()
+    for key in _SORTED_PLAYER_KEYS:
+        if key in blob_l:
+            name = PLAYER_NAMES[key]
+            if name not in found:
+                found.append(name)
+    for match in re.finditer(r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*-[A-Z][a-z]+)\b", blob):
+        raw = match.group(1)
+        canonical = PLAYER_NAMES.get(raw.lower().replace("-", " "), "")
+        if canonical and canonical not in found:
+            found.append(canonical)
     for first, last in re.findall(r"\b([A-Z][a-z]{2,})\s+([A-Z][a-z]{2,})\b", blob):
         if first.lower() in _SKIP_PERSON_WORDS or last.lower() in _SKIP_PERSON_WORDS:
+            continue
+        if re.search(rf"\b{re.escape(first)}\s+{re.escape(last)}-", blob):
             continue
         name = f"{first} {last}"
         name_l = name.lower()
@@ -670,7 +746,12 @@ def score_media_relevance(
         parts = [p.lower() for p in entities.primary_player.split()]
         last = parts[-1]
         first = parts[0]
-        if last not in lowered and first not in lowered:
+        player_in_title = last in lowered or first in lowered
+        country = PLAYER_COUNTRIES.get(entities.primary_player, "")
+        team_media_ok = bool(country) and text_matches_team(
+            lowered, StoryEntities(teams=[country]),
+        )
+        if not player_in_title and not team_media_ok:
             return 0.0
 
     if entities.team_focused() and not text_matches_team(lowered, entities):
@@ -1235,6 +1316,10 @@ def score_media_path(path: Path | str, entities: StoryEntities) -> float:
 
     import media_recency
 
+    p = Path(path)
+    if _is_story_flag_path(p, entities):
+        return 1.5
+
     text = _path_subject_tokens(path)
     if not text:
         return 0.0
@@ -1263,6 +1348,13 @@ def score_media_path(path: Path | str, entities: StoryEntities) -> float:
             )
             if any(marker in text for marker in broll_markers):
                 score += 2.0
+            score += media_recency.recency_bonus(text)
+            if str(path).lower().endswith((".mp4", ".webm")):
+                score += 0.3
+            return score
+        country = PLAYER_COUNTRIES.get(entities.primary_player, "")
+        if country and text_matches_team(text, StoryEntities(teams=[country])):
+            score = 2.5
             score += media_recency.recency_bonus(text)
             if str(path).lower().endswith((".mp4", ".webm")):
                 score += 0.3

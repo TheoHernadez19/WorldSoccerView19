@@ -1,0 +1,26 @@
+---
+description: Video generation standards — script-matched visuals, variety, and duration
+globs: video_generator.py,story_media.py,agents/clip_agent.py,agents/script_agent.py,wikimedia_fetcher.py
+alwaysApply: false
+---
+
+# Video Visual Rubric (every generated short)
+
+## Script-first media
+- Every photo/clip must match the **narration script** subjects (players, teams, event), not just the headline.
+- Block wrong players/teams, non-football sports, gym/weightlifting, and generic unrelated stock.
+
+## Visual variety (required)
+- **Minimum 3 unique photos**, target **4 unique photos** per video.
+- **1–2 video clips** when subject-matched footage exists (Wikimedia, Archive, Pexels, Getty).
+- Never repeat the same photo until all unique photos in the pool have been shown once.
+- Interleave video beats among photo beats; do not loop the same clip every other beat.
+- Top-up from Wikimedia/Archive when cache is below target before rendering.
+
+## Duration and narration
+- Output is exactly **30.0 seconds**.
+- Narration uses **complete sentences** — no mid-sentence cutoffs; trim on sentence boundaries.
+
+## Validation
+- `.clips.json` manifest should list 3–4 distinct photos and 0–2 videos, all `subject_matched: true`.
+- Reject generation if fewer than 3 unique script-matched visuals are available.

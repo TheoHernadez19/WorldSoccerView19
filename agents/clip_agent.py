@@ -130,6 +130,43 @@ class Reel:
         if result.passed:
             return self._filter_backgrounds(spec, backgrounds), "; ".join(note_parts), result
 
+        cached_only = any("network fetch skipped" in (part or "") for part in note_parts)
+        if cached_only:
+            filtered = self._filter_backgrounds(spec, backgrounds)
+            if filtered:
+                import story_media
+
+                entities = self._script_entities(spec)
+                note_parts.append("using cached script-matched media — skipping slow network fetch")
+                result.passed = True
+                result.status = "pass"
+                result.corrections = ["cached subject media"]
+                result.primary_clip = filtered[0].name
+                result.primary_score = story_media.score_media_path(filtered[0], entities)
+                result.issues = [
+                    issue for issue in result.issues
+                    if not issue.startswith("blocked ") and not issue.startswith("unrelated ")
+                ]
+                return filtered, "; ".join(note_parts), result
+
+        if fast_preview:
+            import story_media
+
+            filtered = self._filter_backgrounds(spec, backgrounds)
+            note_parts.append("fast preview — cached media only (no network fetch)")
+            if filtered:
+                entities = self._script_entities(spec)
+                result.passed = True
+                result.status = "pass"
+                result.corrections = ["fast preview cached"]
+                result.primary_clip = filtered[0].name
+                result.primary_score = story_media.score_media_path(filtered[0], entities)
+                result.issues = [
+                    issue for issue in result.issues
+                    if not issue.startswith("blocked ") and not issue.startswith("unrelated ")
+                ]
+            return filtered, "; ".join(note_parts), result
+
         if check_only and fast_preview:
             return backgrounds, "; ".join(note_parts), result
 

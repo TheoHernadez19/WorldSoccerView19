@@ -1026,3 +1026,181 @@ Report: reports/2026-06-25-1539-utc-soccer-content-opportunities.md
 [2026-06-25 15:39:19 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
 [2026-06-25 15:40:19 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
 [2026-06-25 15:40:20 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 15:41:21 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 15:41:22 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 15:42:22 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 15:42:23 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 15:43:24 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 15:43:25 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 15:44:25 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 15:44:25 utc]   generating videos...
+No safe Myung video found; using photos + b-roll.
+Music: category 'world_cup' -> archive-beytwx005.mp3 (pool=8, seed=3038507833)
+Generated videos/2026-06-25-1539-utc-01.mp4  (metadata check: passed)
+
+Generated 1 video(s). Updated reports/2026-06-25-1539-utc-buffer-approval-template.json.
+Note: Buffer needs a PUBLIC video URL. Run: python3 main.py upload, then: python3 main.py publish --dry-run
+[2026-06-25 16:17:25 utc]   uploading to public URLs...
+Upload mode: UPLOAD  (reports/2026-06-25-1539-utc-buffer-approval-template.json)
+UPLOADED 2026-06-25-1539-utc-01: https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-25-1539-utc-01.mp4
+
+video_url values written to the approval file.
+Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-25 16:17:31 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:17:31 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:17:34 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:18:34 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:18:35 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:18:35 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:18:36 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:19:36 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:19:37 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:19:37 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:19:38 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:20:38 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:20:39 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:20:39 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:20:40 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:21:40 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:21:41 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:21:41 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:21:42 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:22:42 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:22:44 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:22:44 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:22:45 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:23:45 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:23:46 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:23:46 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:23:47 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:24:47 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:24:48 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:24:48 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:24:49 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:25:49 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:25:50 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:25:50 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:25:50 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:26:51 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:26:51 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:26:51 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:26:52 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:27:52 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:27:53 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:27:53 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:27:54 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:28:54 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:28:55 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:28:55 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:28:56 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:29:56 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:29:57 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:29:57 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:29:58 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:30:58 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:30:59 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:30:59 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:31:00 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:32:00 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:32:01 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:32:01 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:32:02 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:33:03 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:33:03 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:33:03 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:33:04 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:40:09 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:40:11 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:40:11 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:40:13 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:41:13 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:41:14 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:41:14 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:41:15 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:44:20 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:44:20 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: HTTPSConnectionPool(host='api.buffer.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host='api.buffer.com', port=443): Failed to resolve 'api.buffer.com' ([Errno 8] nodename nor servname provided, or not known)"))
+[2026-06-25 16:44:20 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:44:20 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: HTTPSConnectionPool(host='api.buffer.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host='api.buffer.com', port=443): Failed to resolve 'api.buffer.com' ([Errno 8] nodename nor servname provided, or not known)"))
+[2026-06-25 16:45:21 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:45:22 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:45:22 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:45:23 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:46:23 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:46:24 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:46:24 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:46:25 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:47:25 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:47:26 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:47:26 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:47:27 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:48:27 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:48:28 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:48:28 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:48:29 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:49:55 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:49:56 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:49:56 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:49:57 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:50:57 utc] 2026-06-25-1539-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:51:00 utc]   failed 2026-06-25-1539-utc-01@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:51:00 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 16:51:02 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 16:51:30 utc] Worker started. poll=60s scout=180min publish every 60min (auto-approve ON).
+[2026-06-25 16:51:30 utc] Buffer rate limit active — skipping publish for ~334 min (24h API window).
+[2026-06-25 16:51:30 utc] Worker started. poll=60s scout=180min publish every 60min (auto-approve ON).
+[2026-06-25 16:51:30 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-25-1651-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 1 non-soccer (e.g. cricket) stories.
+Saved 23 raw ranked stories to data/raw/2026-06-25-1651-utc-ranked-source-stories.json
+Content scout: local templates (no OpenAI tokens — Marco writes scripts at generate time)
+Generated content opportunities:
+1. S. Korea could exit WC after 'wrong' Son gamble (9.4/10) - Post Immediately [REACHES YOU]
+2. Neville: Rogers should replace Gordon against Panama (9.3/10) - Post Immediately [REACHES YOU]
+3. Ochoa cameo seals perfect Mexico group stage (9.3/10) - Post Immediately [REACHES YOU]
+4. What Scotland need to reach World Cup knockouts (9.2/10) - Post Immediately [REACHES YOU]
+5. The games that show the flaws in a 48-team World Cup (9.1/10) - Post Immediately [REACHES YOU]
+6. Pochettino won't 'risk' USMNT players on yellows (8.9/10) - Post Immediately [REACHES YOU]
+7. Stay or go home? Tartan Army in limbo as Scotland await fate (8.8/10) - Post Immediately [REACHES YOU]
+8. What Türkiye match will reveal about USMNT's knock... (8.8/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-25-1651-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-25-1651-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-25-1651-utc-buffer-approval-template.json
+
+Report: reports/2026-06-25-1651-utc-soccer-content-opportunities.md
+[2026-06-25 16:51:39 utc] Scout finished (exit 0).
+[2026-06-25 16:51:39 utc] Cycle error: _latest_approval_file() takes 0 positional arguments but 1 was given
+[2026-06-25 16:51:54 utc] Worker started. poll=60s scout=180min publish every 60min (auto-approve ON).
+[2026-06-25 16:51:54 utc] Scouting new stories...
+[2026-06-25 16:51:55 utc] Worker started. poll=60s scout=180min publish every 60min (auto-approve ON).
+World Soccer View scouting run: 2026-06-25-1651-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 1 non-soccer (e.g. cricket) stories.
+Saved 23 raw ranked stories to data/raw/2026-06-25-1651-utc-ranked-source-stories.json
+Content scout: local templates (no OpenAI tokens — Marco writes scripts at generate time)
+Generated content opportunities:
+1. S. Korea could exit WC after 'wrong' Son gamble (9.4/10) - Post Immediately [REACHES YOU]
+2. Neville: Rogers should replace Gordon against Panama (9.3/10) - Post Immediately [REACHES YOU]
+3. Ochoa cameo seals perfect Mexico group stage (9.3/10) - Post Immediately [REACHES YOU]
+4. What Scotland need to reach World Cup knockouts (9.2/10) - Post Immediately [REACHES YOU]
+5. The games that show the flaws in a 48-team World Cup (9.1/10) - Post Immediately [REACHES YOU]
+6. Pochettino won't 'risk' USMNT players on yellows (8.9/10) - Post Immediately [REACHES YOU]
+7. Stay or go home? Tartan Army in limbo as Scotland await fate (8.8/10) - Post Immediately [REACHES YOU]
+8. What Türkiye match will reveal about USMNT's knock... (8.8/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-25-1651-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-25-1651-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-25-1651-utc-buffer-approval-template.json
+
+Report: reports/2026-06-25-1651-utc-soccer-content-opportunities.md
+[2026-06-25 16:52:17 utc] Scout finished (exit 0).
+[2026-06-25 16:52:17 utc]   auto-approved 2026-06-25-1651-utc-01 (score 9.4, risk low)
+[2026-06-25 16:52:17 utc] Auto-approved 1 post(s) in 2026-06-25-1651-utc-buffer-approval-template.json.
+[2026-06-25 16:52:48 utc] Worker started. poll=60s scout=180min publish every 60min (auto-approve ON).

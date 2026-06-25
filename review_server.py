@@ -34,6 +34,7 @@ MEDIA_EXTS = {".mp4", ".mov", ".webm", ".m4v"}
 SESSION_COOKIE = "wsv_dash"
 VIDEO_DIR = Path(os.getenv("VIDEO_DIR", "videos"))
 _GENERATE_SEM = threading.Semaphore(1)
+_UPLOAD_SEM = threading.Semaphore(1)
 _JOBS: dict[str, dict[str, Any]] = {}
 _JOBS_LOCK = threading.Lock()
 
@@ -72,6 +73,31 @@ def _job_get(job_id: str) -> dict[str, Any] | None:
     with _JOBS_LOCK:
         job = _JOBS.get(job_id)
         return dict(job) if job else None
+
+
+def _start_upload_job(action: str, file_name: str, post_id: str = "") -> dict:
+    job_id = _job_create(action)
+    thread = threading.Thread(
+        target=_upload_job_worker,
+        args=(job_id, action, file_name, post_id),
+        daemon=True,
+    )
+    thread.start()
+    return {"ok": True, "job_id": job_id, "output": "Upload started..."}
+
+
+def _upload_job_worker(job_id: str, action: str, file_name: str, post_id: str) -> None:
+    with _UPLOAD_SEM:
+        try:
+            if action == "upload_one":
+                result = _upload_post(file_name, post_id=post_id, dry_run=False)
+            elif action == "upload":
+                result = _upload_post(file_name, post_id=None, dry_run=False)
+            else:
+                result = {"ok": False, "output": f"Unknown upload action: {action}"}
+        except Exception as exc:  # noqa: BLE001
+            result = {"ok": False, "output": f"Upload job failed: {exc}"}
+    _job_update(job_id, status="done", **result)
 
 
 def _start_video_job(action: str, file_name: str, post_id: str = "") -> dict:
@@ -307,7 +333,7 @@ def _generate_post(file_name: str, post_id: str, *, force: bool = False, fast_pr
     spec = ap.post_to_video_spec(post)
     output = VIDEO_DIR / f"{post_id}.mp4"
     try:
-        result = generate_video(spec, output, fast_preview=fast_preview)
+        result = generate_video(spec, output, fast_preview=fast_preview, post=post)
         ap.set_video_path(post, str(result.output))
         target.write_text(json.dumps(payload, indent=2, ensure_ascii=True), encoding="utf-8")
         mode = "fast preview" if fast_preview else "full render"
@@ -325,6 +351,17 @@ def _generate_post(file_name: str, post_id: str, *, force: bool = False, fast_pr
     except VideoDependencyError as exc:
         return {"ok": False, "output": f"Video generation unavailable: {exc}"}
     except Exception as exc:  # noqa: BLE001
+        name = type(exc).__name__
+        if name == "ClipRelevanceError":
+            return {
+                "ok": False,
+                "output": (
+                    f"No script-matched soccer visuals for {post_id}. "
+                    f"Try Regenerate after scouting, or approve a story with cached team/player media.\n\n{exc}"
+                ),
+            }
+        if name == "ScriptError":
+            return {"ok": False, "output": f"Script blocked {post_id}: {exc}"}
         return {"ok": False, "output": f"Failed to generate video for {post_id}: {exc}"}
 
 
@@ -375,7 +412,7 @@ def _generate_batch(
         spec = ap.post_to_video_spec(post)
         output = VIDEO_DIR / f"{post_id}.mp4"
         try:
-            result = generate_video(spec, output, fast_preview=True)
+            result = generate_video(spec, output, fast_preview=True, post=post)
             ap.set_video_path(post, str(result.output))
             generated += 1
             lines.append(f"Generated {result.output}")
@@ -395,6 +432,27 @@ def _upload_post(file_name: str, post_id: str | None = None, *, dry_run: bool = 
     target = _resolve_file(file_name)
     if target is None:
         return {"ok": False, "output": "No approval file found."}
+
+    payload = json.loads(target.read_text(encoding="utf-8"))
+    posts = payload.get("posts", [])
+    if post_id:
+        posts = [p for p in posts if str(p.get("id", "")) == post_id]
+    missing = [
+        str(p.get("id", ""))
+        for p in posts
+        if not ap.get_video_url(p)
+        and (not ap.get_video_path(p) or not (WORKSPACE / ap.get_video_path(p)).exists())
+    ]
+    if missing:
+        return {
+            "ok": False,
+            "output": (
+                "No local video to upload for: "
+                + ", ".join(missing)
+                + "\nGenerate a preview first, then upload."
+            ),
+        }
+
     try:
         results = upload_videos(str(target), dry_run=dry_run, post_id=post_id)
     except UploadError as exc:
@@ -475,9 +533,9 @@ def _run_pipeline_step(action: str, file_name: str, post_id: str = "") -> dict:
     if action == "regenerate":
         return _start_video_job("regenerate", file_name, post_id)
     if action == "upload":
-        return _upload_post(file_name, post_id=None, dry_run=False)
+        return _start_upload_job("upload", file_name)
     if action == "upload_one":
-        return _upload_post(file_name, post_id=post_id, dry_run=False)
+        return _start_upload_job("upload_one", file_name, post_id)
     if action == "publish_dry":
         return _publish_posts(file_name, dry_run=True)
     if action == "publish_live":
@@ -791,10 +849,13 @@ async function pollJob(jobId, statusEl) {
   for (let i = 0; i < 900; i++) {
     await new Promise(r => setTimeout(r, 2000));
     const data = await api('/api/job?job_id=' + encodeURIComponent(jobId), null, 'GET');
-    if (statusEl) statusEl.textContent = 'Generating preview... (' + ((i + 1) * 2) + 's)';
+    if (statusEl) {
+      const label = data.action && String(data.action).startsWith('upload') ? 'Uploading' : 'Generating preview';
+      statusEl.textContent = label + '... (' + ((i + 1) * 2) + 's)';
+    }
     if (data.status === 'done') return data;
   }
-  throw new Error('Preview generation timed out after 30 minutes.');
+  throw new Error('Job timed out after 30 minutes.');
 }
 
 async function load(file) {
@@ -952,14 +1013,15 @@ async function runPost(action, postId, btn) {
   const status = card ? card.querySelector('.status') : null;
   const label = btn.textContent;
   btn.disabled = true; btn.textContent = 'Working...';
-  if (status) { status.textContent = 'Starting preview...'; status.className = 'status'; }
+  const isUpload = action.startsWith('upload');
+  if (status) { status.textContent = isUpload ? 'Uploading...' : 'Starting preview...'; status.className = 'status'; }
   appendLog(`Running ${action} for ${postId}...`);
   try {
     const start = await api('/api/run', { action, file: currentFile, id: postId });
     const data = start.job_id ? await pollJob(start.job_id, status) : start;
     appendLog((data.ok ? '[done] ' : '[issue] ') + action + ' / ' + postId + '\n' + (data.output || ''));
     if (status) {
-      status.textContent = data.ok ? 'Preview ready.' : 'Finished with issues — see log.';
+      status.textContent = data.ok ? (isUpload ? 'Uploaded.' : 'Preview ready.') : 'Finished with issues — see log.';
       status.className = 'status' + (data.ok ? ' ok' : ' err');
     }
     await load(currentFile);

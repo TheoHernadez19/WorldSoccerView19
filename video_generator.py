@@ -639,6 +639,123 @@ def _synthesize_voice_edge_tts(script: str, out_path: Path, ffmpeg: str) -> Path
     return _postprocess_voice_audio(ffmpeg, mp3_path)
 
 
+def _top_up_story_visuals(
+    spec: VideoSpec,
+    entities,
+    script: str,
+    assets_dir: Path,
+    media: list[Path],
+    event_queries: list[str],
+    *,
+    fast_preview: bool = False,
+) -> tuple[list[Path], str]:
+    """Fetch extra Wikimedia assets when unique photos/videos are below target."""
+
+    import story_media
+
+    merged = list(dict.fromkeys(media))
+    vcount, pcount = story_media.count_unique_visuals(merged, entities, script=script)
+    need_photos = max(0, story_media.TARGET_UNIQUE_PHOTOS - pcount)
+    need_videos = max(0, story_media.TARGET_UNIQUE_VIDEOS - vcount)
+    if need_photos <= 0 and need_videos <= 0:
+        return merged, ""
+
+    if not event_queries:
+        event_queries = story_media.build_script_media_queries(entities, script)
+
+    notes: list[str] = []
+    try:
+        import wikimedia_fetcher
+
+        clips_dir = Path(assets_dir) / "clips"
+        images_dir = Path(assets_dir) / "images"
+        clips_dir.mkdir(parents=True, exist_ok=True)
+        images_dir.mkdir(parents=True, exist_ok=True)
+        queries = wikimedia_fetcher._prioritize_queries(event_queries, entities)
+        query_limit = 4 if fast_preview else 8
+        fetched: list[Path] = []
+
+        if need_videos > 0:
+            for query in queries[:query_limit]:
+                if story_media.count_unique_visuals(merged, entities, script=script)[0] >= story_media.TARGET_UNIQUE_VIDEOS:
+                    break
+                for path in wikimedia_fetcher._search_videos(query, clips_dir, entities, limit=1):
+                    if path not in merged and path not in fetched:
+                        fetched.append(path)
+                        merged.append(path)
+
+        if need_photos > 0:
+            for query in queries[:query_limit]:
+                if story_media.count_unique_visuals(merged, entities, script=script)[1] >= story_media.TARGET_UNIQUE_PHOTOS:
+                    break
+                for path in wikimedia_fetcher._search_images(query, images_dir, entities, limit=3):
+                    if path not in merged and path not in fetched:
+                        fetched.append(path)
+                        merged.append(path)
+
+        if fetched:
+            notes.append(f"Wikimedia top-up: {len(fetched)} file(s)")
+    except Exception as exc:  # noqa: BLE001
+        notes.append(f"Wikimedia top-up: {exc}")
+
+    if need_videos > 0:
+        try:
+            import archive_fetcher
+
+            archive_paths = archive_fetcher.fetch_story_media(
+                entities,
+                event_queries[:4 if fast_preview else 6],
+                assets_dir,
+                max_videos=min(2 if not fast_preview else 1, need_videos + 1),
+                title=spec.title,
+                hook=spec.hook,
+            )
+            added = 0
+            for path in archive_paths:
+                if path.suffix.lower() in VIDEO_EXTS and path not in merged:
+                    merged.insert(0, path)
+                    added += 1
+            if added:
+                notes.append(f"Archive top-up: {added} video(s)")
+        except Exception as exc:  # noqa: BLE001
+            notes.append(f"Archive top-up: {exc}")
+
+    return merged, "; ".join(notes)
+
+
+def _visuals_meet_targets(
+    media: list[Path],
+    entities,
+    *,
+    script: str = "",
+    assets_dir: Path | None = None,
+    after_top_up: bool = False,
+) -> bool:
+    import story_media
+
+    vcount, pcount = story_media.count_unique_visuals(media, entities, script=script)
+    if pcount < story_media.MIN_UNIQUE_PHOTOS:
+        return False
+    if after_top_up:
+        return True
+    if pcount < story_media.TARGET_UNIQUE_PHOTOS:
+        return False
+    return vcount >= 1
+
+
+def _assets_have_subject_videos(assets_dir: Path, entities, script: str) -> bool:
+    import story_media
+
+    try:
+        local_clips = list((assets_dir / "clips").glob("*")) if (assets_dir / "clips").exists() else []
+        archive = list((assets_dir / "archive").rglob("*")) if (assets_dir / "archive").exists() else []
+        candidates = [p for p in [*local_clips, *archive] if p.is_file()]
+        ranked = story_media.rank_media_paths(candidates, entities, script=script)
+        return any(p.suffix.lower() in VIDEO_EXTS for p in ranked)
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _gather_media(spec: VideoSpec, assets_dir: Path, *, fast_preview: bool = False) -> tuple[list[Path], str]:
     """Collect story-specific background media (player/team matched)."""
 
@@ -713,12 +830,25 @@ def _gather_media(spec: VideoSpec, assets_dir: Path, *, fast_preview: bool = Fal
             seed = story_media.story_seed(spec.post_id, spec.title, spec.event_title)
             media = story_media.rotate_paths(list(subject_cached), seed)
             media = _dedupe_headline_media(media, entities, script=script)
-            cached_videos = [p for p in media if p.suffix.lower() in VIDEO_EXTS]
+            if not _visuals_meet_targets(media, entities, script=script, assets_dir=assets_dir):
+                media, top_note = _top_up_story_visuals(
+                    spec, entities, script, assets_dir, media, event_queries, fast_preview=fast_preview,
+                )
+                if top_note:
+                    note_parts.append(top_note)
+                media = story_media.rank_media_paths(media, entities, script=script)
+                media = _dedupe_headline_media(media, entities, script=script)
+            cached_videos = story_media.dedupe_unique_videos(
+                [p for p in media if p.suffix.lower() in VIDEO_EXTS]
+            )
             cached_photos = story_media.dedupe_unique_photos(
                 [p for p in media if p.suffix.lower() not in VIDEO_EXTS]
             )
             note_parts.append(
-                f"{len(cached_videos)} cached video(s), {len(cached_photos)} script-matched photo(s) — network fetch skipped"
+                f"{len(cached_videos)} video(s), {len(cached_photos)} unique photo(s)"
+                + (" — network fetch skipped" if _visuals_meet_targets(
+                    media, entities, script=script, assets_dir=assets_dir, after_top_up=True,
+                ) and len(cached_videos) >= 1 and len(cached_photos) >= story_media.TARGET_UNIQUE_PHOTOS else "")
             )
             return media, "; ".join(note_parts)
 
@@ -727,9 +857,19 @@ def _gather_media(spec: VideoSpec, assets_dir: Path, *, fast_preview: bool = Fal
         seed = story_media.story_seed(spec.post_id, spec.title, spec.event_title)
         media = story_media.rotate_paths(media, seed)
         media = _dedupe_headline_media(media, entities, script=script)
+        if not _visuals_meet_targets(media, entities, script=script, assets_dir=assets_dir):
+            media, top_note = _top_up_story_visuals(
+                spec, entities, script, assets_dir, media, event_queries, fast_preview=True,
+            )
+            if top_note:
+                note_parts.append(top_note)
+            media = story_media.rank_media_paths(media, entities, script=script)
+            media = _dedupe_headline_media(media, entities, script=script)
         subject_media, broll_media = story_media.partition_story_media(media, entities, script=script)
         media = list(subject_media) if subject_media else []
-        note_parts.append("fast preview (cached media only, no network fetch)")
+        u_v = story_media.dedupe_unique_videos([p for p in media if p.suffix.lower() in VIDEO_EXTS])
+        u_p = story_media.dedupe_unique_photos([p for p in media if p.suffix.lower() not in VIDEO_EXTS])
+        note_parts.append(f"fast preview — {len(u_v)} video(s), {len(u_p)} unique photo(s)")
         return media, "; ".join(note_parts)
 
     getty_fetched: list[Path] = []
@@ -1208,10 +1348,10 @@ def _prepare_scene_renders(
     script = str(spec.script or "")
     media = [b for b in backgrounds if b.exists()]
     media = story_media.filter_story_visuals(media, entities, script=script)
-    subject_paths, _broll_paths = story_media.partition_story_media(media, entities, script=script)
-    videos = [m for m in subject_paths if m.suffix.lower() in VIDEO_EXTS]
-    photos = story_media.dedupe_unique_photos(
-        [m for m in subject_paths if m.suffix.lower() not in VIDEO_EXTS]
+    videos, photos = story_media.prepare_subject_visuals(
+        media, entities, script=script,
+        min_photos=story_media.MIN_UNIQUE_PHOTOS,
+        max_videos=story_media.TARGET_UNIQUE_VIDEOS,
     )
     seed = story_media.story_seed(spec.post_id, spec.title, spec.hook)
     videos = story_media.rotate_paths(videos, seed)
@@ -1223,7 +1363,7 @@ def _prepare_scene_renders(
         kind = beat["kind"]
         duration = beat["duration"]
 
-        if not media or not assignments:
+        if not assignments or index >= len(assignments):
             bg = tmp / f"scene_{index:04d}.png"
             _render_scene(spec, beat, index).save(bg)
             renders.append({"bg": bg, "is_video": False, "overlay": None, "duration": duration, "seek": 0.0})
@@ -1283,42 +1423,37 @@ def _assign_beat_backgrounds(
     *,
     seed: int = 0,
 ) -> list[tuple[Path, float, bool]]:
-    """Assign backgrounds: each photo once; videos fill remaining beats (may loop with new seek)."""
+    """Assign backgrounds: 3–4 unique photos, 1–2 videos when available, then round-robin."""
 
     import story_media
 
-    video_pool = story_media.rotate_paths(list(dict.fromkeys(videos)), seed)
-    photo_pool = story_media.dedupe_unique_photos(list(dict.fromkeys(photos)))
-    photo_pool = story_media.rotate_paths(photo_pool, seed // 5 or seed)
+    video_pool = story_media.rotate_paths(
+        story_media.dedupe_unique_videos(list(dict.fromkeys(videos))),
+        seed,
+    )[: story_media.TARGET_UNIQUE_VIDEOS]
+    photo_pool = story_media.rotate_paths(
+        story_media.dedupe_unique_photos(list(dict.fromkeys(photos))),
+        seed // 5 or seed,
+    )[: story_media.TARGET_UNIQUE_PHOTOS]
     if not video_pool and not photo_pool:
         return []
 
+    unique_pass: list[tuple[Path, float, bool]] = [
+        (path, 0.0, False) for path in photo_pool
+    ]
+    for video_index, path in enumerate(video_pool):
+        insert_at = min(len(unique_pass), (video_index + 1) * 3)
+        unique_pass.insert(insert_at, (path, 2.0 + video_index * 5.0, True))
+
     assignments: list[tuple[Path, float, bool]] = []
-    photo_index = 0
-    video_use = 0
-
     for index in range(num_beats):
-        has_photo = bool(photo_pool)
-        has_video = bool(video_pool)
-
-        if has_photo and has_video and index % 2 == 0:
-            source = video_pool[video_use % len(video_pool)]
-            seek = 2.0 + video_use * 3.5
-            video_use += 1
-            assignments.append((source, min(seek, 45.0), True))
-        elif has_photo:
-            assignments.append((photo_pool[photo_index % len(photo_pool)], 0.0, False))
-            photo_index += 1
-        elif has_video:
-            source = video_pool[video_use % len(video_pool)]
-            seek = 2.0 + video_use * 3.5
-            video_use += 1
-            assignments.append((source, min(seek, 45.0), True))
-        else:
+        if index < len(unique_pass):
+            assignments.append(unique_pass[index])
+            continue
+        if not photo_pool:
             break
-
-    if video_pool and assignments and not any(item[2] for item in assignments):
-        assignments[0] = (video_pool[0], 2.0, True)
+        photo_index = (index - len(unique_pass)) % len(photo_pool)
+        assignments.append((photo_pool[photo_index], 0.0, False))
 
     return assignments
 

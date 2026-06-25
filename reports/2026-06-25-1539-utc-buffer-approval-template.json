@@ -4,7 +4,7 @@
   "posts": [
     {
       "id": "2026-06-25-1539-utc-01",
-      "approved": false,
+      "approved": true,
       "event_title": "S. Korea could exit WC after 'wrong' Son gamble",
       "profile_ids": [],
       "review_metadata": {
@@ -32,8 +32,8 @@
           "#SportsContent",
           "#Shorts"
         ],
-        "video_url": "",
-        "video_path": "",
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-25-1539-utc-01.mp4",
+        "video_path": "videos/2026-06-25-1539-utc-01.mp4",
         "thumbnail_url": "",
         "scheduled_at": ""
       }

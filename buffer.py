@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -24,10 +25,58 @@ import requests
 import approval as ap
 
 DEFAULT_API_BASE_URL = "https://api.buffer.com"
+RATE_LIMIT_STATE_PATH = Path("data") / "buffer-rate-limit.json"
+_CHANNEL_CACHE_TTL_SEC = 3600
 
 
 class BufferError(RuntimeError):
     """Raised when Buffer publishing fails."""
+
+
+class BufferRateLimitError(BufferError):
+    """Raised when Buffer returns 429; includes seconds until retry is allowed."""
+
+    def __init__(self, message: str, *, retry_after_sec: float = 0) -> None:
+        super().__init__(message)
+        self.retry_after_sec = max(0.0, float(retry_after_sec or 0))
+
+
+def buffer_rate_limited_until() -> float:
+    """Unix timestamp when Buffer publish attempts may resume (0 = not limited)."""
+
+    if not RATE_LIMIT_STATE_PATH.exists():
+        return 0.0
+    try:
+        payload = json.loads(RATE_LIMIT_STATE_PATH.read_text(encoding="utf-8"))
+        return float(payload.get("until", 0) or 0)
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
+def record_buffer_rate_limit(retry_after_sec: float, *, reason: str = "") -> float:
+    """Persist a Buffer cooldown and return the ``until`` timestamp."""
+
+    retry_after_sec = max(float(retry_after_sec or 0), 300.0)
+    until = time.time() + retry_after_sec
+    RATE_LIMIT_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RATE_LIMIT_STATE_PATH.write_text(
+        json.dumps(
+            {
+                "until": until,
+                "retry_after_sec": retry_after_sec,
+                "reason": reason,
+                "recorded_at": time.time(),
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    return until
+
+
+def clear_buffer_rate_limit() -> None:
+    if RATE_LIMIT_STATE_PATH.exists():
+        RATE_LIMIT_STATE_PATH.unlink(missing_ok=True)
 
 
 @dataclass
@@ -60,11 +109,20 @@ class BufferClient:
         self.base_url = (base_url or os.getenv("BUFFER_API_BASE_URL") or DEFAULT_API_BASE_URL).rstrip("/")
         self._organization_id = organization_id or os.getenv("BUFFER_ORGANIZATION_ID") or ""
         self.timeout_seconds = timeout_seconds
+        self._channels_cache: tuple[float, dict[str, str]] | None = None
         if not self.access_token:
             raise BufferError("BUFFER_ACCESS_TOKEN is required to publish through Buffer")
 
     def _graphql(self, query: str, variables: dict[str, Any] | None = None) -> dict[str, Any]:
         """Execute a GraphQL request and return the ``data`` object."""
+
+        until = buffer_rate_limited_until()
+        if until > time.time():
+            remaining = until - time.time()
+            raise BufferRateLimitError(
+                f"Buffer rate limit active; retry in {int(remaining // 60)} min",
+                retry_after_sec=remaining,
+            )
 
         response = requests.post(
             self.base_url,
@@ -79,6 +137,16 @@ class BufferClient:
             raise BufferError(
                 "Buffer authentication failed. Regenerate your API key at "
                 "publish.buffer.com/settings/api and update .env."
+            )
+        if response.status_code == 429:
+            retry_after = _parse_retry_after(response)
+            record_buffer_rate_limit(
+                retry_after,
+                reason="429 Too Many Requests from Buffer GraphQL API",
+            )
+            raise BufferRateLimitError(
+                "Buffer rate limit exceeded (429). Too many requests in the 24h window.",
+                retry_after_sec=retry_after,
             )
         response.raise_for_status()
         payload = response.json()
@@ -297,11 +365,22 @@ def publish_post(
         ]
 
     client = BufferClient()
-    service_by_channel = _channel_service_map(client)
-    results = _publish_one_post(client, post, default_profile_ids, service_by_channel)
+    try:
+        service_by_channel = _channel_service_map(client)
+        results = _publish_one_post(client, post, default_profile_ids, service_by_channel)
+    except BufferRateLimitError as exc:
+        return [
+            BufferPostResult(
+                str(post.get("id", "")),
+                str(post.get("event_title", "")),
+                "rate_limited",
+                error=str(exc),
+            )
+        ]
     if any(r.status == "posted" for r in results):
         _mark_published(post)
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=True), encoding="utf-8")
+        clear_buffer_rate_limit()
     return results
 
 
@@ -381,10 +460,17 @@ def _publish_one_post(
 
 
 def _channel_service_map(client: "BufferClient") -> dict[str, str]:
-    """Map channel id -> service (e.g. youtube). Best-effort; empty on failure."""
+    """Map channel id -> service (e.g. youtube). Cached to reduce API calls."""
+
+    now = time.time()
+    cached = client._channels_cache
+    if cached and (now - cached[0]) < _CHANNEL_CACHE_TTL_SEC:
+        return cached[1]
 
     try:
         channels = client.channels()
+    except BufferRateLimitError:
+        raise
     except Exception:  # noqa: BLE001 - metadata enrichment is best-effort.
         return {}
     mapping: dict[str, str] = {}
@@ -392,7 +478,27 @@ def _channel_service_map(client: "BufferClient") -> dict[str, str]:
         channel_id = str(channel.get("id", ""))
         if channel_id:
             mapping[channel_id] = str(channel.get("service", "")).lower()
+    client._channels_cache = (now, mapping)
     return mapping
+
+
+def _parse_retry_after(response: requests.Response) -> float:
+    header = response.headers.get("Retry-After", "")
+    try:
+        if header:
+            return float(header)
+    except ValueError:
+        pass
+    try:
+        payload = response.json()
+        for error in payload.get("errors") or []:
+            extensions = error.get("extensions") or {}
+            if extensions.get("code") == "RATE_LIMIT_EXCEEDED":
+                # Buffer's 24h window — default to 6h if header missing.
+                return 6 * 3600
+    except Exception:  # noqa: BLE001
+        pass
+    return 3600.0
 
 
 def _profile_ids_from_env() -> list[str]:
