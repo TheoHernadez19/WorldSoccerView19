@@ -1204,3 +1204,6 @@ Report: reports/2026-06-25-1651-utc-soccer-content-opportunities.md
 [2026-06-25 16:52:17 utc]   auto-approved 2026-06-25-1651-utc-01 (score 9.4, risk low)
 [2026-06-25 16:52:17 utc] Auto-approved 1 post(s) in 2026-06-25-1651-utc-buffer-approval-template.json.
 [2026-06-25 16:52:48 utc] Worker started. poll=60s scout=180min publish every 60min (auto-approve ON).
+[2026-06-25 22:42:54 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-25-2242-utc
+[2026-06-25 22:42:54 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Max retries exceeded with url: /api/v2/doc/doc?query=%28soccer+OR+football%29+%2824+OR+celebration+OR+controversy+OR+cup+OR+emotional+OR+fifa+OR+mistake+OR+soccer+OR+underdog+OR+world%29&mode=artlist&format=json&timespan=1d&maxrecords=8&sort=hybridrel (Caused by NameResolutionError("HTTPSConnection(host='api.gdeltproject.org', port=443): Failed to resolve 'api.gdeltproject.org' ([Errno 8] nodename nor servname provided, or not known)"))
