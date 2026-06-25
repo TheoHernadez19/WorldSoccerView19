@@ -28,6 +28,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -46,7 +47,9 @@ DEFAULT_ELEVENLABS_MODEL = "eleven_multilingual_v2"
 DEFAULT_EDGE_TTS_VOICE = "en-US-AndrewMultilingualNeural"
 DEFAULT_EDGE_TTS_RATE = "+10%"
 VOICEOVER_OUTRO = "Like and subscribe for more short stories with WorldSoccerView."
-MAX_NARRATION_WORDS = 58
+MAX_NARRATION_WORDS = 78
+TARGET_NARRATION_WORDS = 72
+WORDS_PER_SECOND = 2.35
 
 # Template phrases that must never appear in narration or captions.
 _BANNED_NARRATION_RES = (
@@ -313,13 +316,14 @@ def generate_video(
         captions = [sanitize_video_text(c) for c in _caption_pages(narration)]
         captions = [c for c in captions if c] or [sanitize_video_text(spec.title) or "World Soccer View"]
         beats = _build_beats(
-            hook, narration, captions, scoreline, voice_seconds, bool(backgrounds), beat_target, beat_max
+            hook, narration, captions, scoreline, TARGET_DURATION, bool(backgrounds), beat_target, beat_max
         )
-        if voice_seconds and voice_seconds > 1:
-            total = voice_seconds
-            beats = _rescale_beats(beats, total)
-        else:
-            total = sum(b["duration"] for b in beats)
+        total = TARGET_DURATION
+        beats = _rescale_beats(beats, total)
+        if voice_seconds and voice_seconds > MAX_DURATION + 0.25:
+            note = f"voice {voice_seconds:.1f}s exceeds {MAX_DURATION:.0f}s cap — output trimmed to {total:.0f}s"
+            assets_note = f"{media_note}; {note}" if media_note else note
+            media_note = assets_note
         _write_srt(output.with_suffix(".srt"), beats)
 
         scene_renders = _prepare_scene_renders(spec, beats, backgrounds, tmp)
@@ -379,9 +383,10 @@ def _make_voice(script: str, tmp: Path, ffmpeg: str) -> tuple[Path | None, str]:
     if not script:
         return None, "none"
     narration = _normalize_for_tts(script)
-    eleven = _synthesize_voice_elevenlabs(narration, tmp / "voice_el", ffmpeg)
-    if eleven:
-        return eleven, "ElevenLabs"
+    if not _prefer_edge_tts() and not _elevenlabs_quota_paused():
+        eleven = _synthesize_voice_elevenlabs(narration, tmp / "voice_el", ffmpeg)
+        if eleven:
+            return eleven, "ElevenLabs"
     edge = _synthesize_voice_edge_tts(narration, tmp / "voice_edge", ffmpeg)
     if edge:
         return edge, f"Edge TTS ({os.getenv('EDGE_TTS_VOICE', DEFAULT_EDGE_TTS_VOICE)})"
@@ -413,6 +418,103 @@ def _trim_words(text: str, limit: int) -> str:
     if trimmed and trimmed[-1] not in ".!?":
         trimmed += "."
     return trimmed
+
+
+def _trim_sentences(text: str, max_words: int) -> str:
+    """Trim to a word budget without cutting mid-sentence."""
+
+    cleaned = (text or "").strip()
+    if not cleaned:
+        return cleaned
+    words = cleaned.split()
+    if len(words) <= max_words:
+        return cleaned
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", cleaned) if s.strip()]
+    if not sentences:
+        return _trim_words(cleaned, max_words)
+    kept: list[str] = []
+    count = 0
+    for sentence in sentences:
+        sentence_words = len(sentence.split())
+        if count + sentence_words > max_words:
+            break
+        kept.append(sentence)
+        count += sentence_words
+    if kept:
+        return " ".join(kept).strip()
+    return _trim_words(sentences[0], max_words)
+
+
+def _estimate_speech_seconds(text: str, *, words_per_second: float = WORDS_PER_SECOND) -> float:
+    words = len((text or "").split())
+    if words <= 0:
+        return 0.0
+    rate = os.getenv("EDGE_TTS_RATE", DEFAULT_EDGE_TTS_RATE).strip() or DEFAULT_EDGE_TTS_RATE
+    wps = words_per_second
+    match = re.search(r"([+-]\d+)%", rate)
+    if match:
+        wps *= 1.0 + int(match.group(1)) / 100.0
+    return words / max(wps, 1.0)
+
+
+def _fit_parts_to_word_budget(parts: list[str], max_words: int) -> str:
+    """Join narration parts, dropping trailing sentences before dropping the outro."""
+
+    chunks: list[str] = []
+    for part in parts:
+        part = (part or "").strip().rstrip(".")
+        if part:
+            chunks.append(part)
+    if not chunks:
+        return ""
+
+    sentences: list[str] = []
+    for chunk in chunks:
+        for sentence in re.split(r"(?<=[.!?])\s+", chunk):
+            sentence = sentence.strip()
+            if sentence:
+                sentences.append(sentence)
+
+    kept: list[str] = []
+    count = 0
+    for sentence in sentences:
+        sentence_words = len(sentence.split())
+        if count + sentence_words > max_words:
+            break
+        kept.append(sentence.rstrip("."))
+        count += sentence_words
+    if not kept and sentences:
+        kept = [_trim_sentences(sentences[0], max_words).rstrip(".")]
+    result = ". ".join(s.rstrip(".") for s in kept if s).strip()
+    if result and result[-1] not in ".!?":
+        result += "."
+    return result
+
+
+def _incomplete_sentence_issues(text: str) -> list[str]:
+    issues: list[str] = []
+    dangling = (
+        r"\btrying to\.$",
+        r"\bgoing to\.$",
+        r"\babout to\.$",
+        r"\bmeant to\.$",
+        r"\bused to\.$",
+        r"\bhas to\.$",
+        r"\bhave to\.$",
+        r"\bneed to\.$",
+        r"\bban under\.$",
+        r"\.\.\.$",
+    )
+    for sentence in re.split(r"(?<=[.!?])\s+", (text or "").strip()):
+        sentence = sentence.strip()
+        if not sentence:
+            continue
+        if sentence[-1] not in ".!?":
+            issues.append(f"unfinished sentence: {sentence[:72]}")
+            continue
+        if any(re.search(pattern, sentence, re.IGNORECASE) for pattern in dangling):
+            issues.append(f"incomplete sentence: {sentence[:72]}")
+    return issues
 
 
 def _normalize_for_tts(text: str) -> str:
@@ -542,31 +644,25 @@ def _gather_media(spec: VideoSpec, assets_dir: Path, *, fast_preview: bool = Fal
 
     import story_media
 
-    entities = story_media.extract_story_entities(
-        title=spec.title,
-        event_title=spec.event_title,
-        hook=spec.hook,
-        script=spec.script,
-        hashtags=spec.hashtags,
-        home_team=spec.home_team,
-        away_team=spec.away_team,
-    )
+    entities = story_media.entities_from_spec(spec)
+    script = str(spec.script or "")
+    script_queries = story_media.build_script_media_queries(entities, script)
     event_queries = story_media.build_event_search_queries(
         entities,
         title=spec.title,
         event_title=spec.event_title,
-        script=spec.script,
+        script=script,
     )
     headline_queries = [
         spec.title,
         spec.event_title,
+        f"{entities.primary_player} {script[:80]}".strip() if entities.primary_player and script else "",
         f"{entities.primary_player} {spec.title}".strip() if entities.primary_player else "",
-        f"{entities.primary_player} World Cup" if entities.primary_player else "",
         spec.hook,
     ]
     merged_queries: list[str] = []
     seen_q: set[str] = set()
-    for q in [*headline_queries, *event_queries]:
+    for q in [*script_queries, *headline_queries, *event_queries]:
         key = (q or "").strip().lower()
         if key and key not in seen_q:
             seen_q.add(key)
@@ -579,7 +675,7 @@ def _gather_media(spec: VideoSpec, assets_dir: Path, *, fast_preview: bool = Fal
         import archive_fetcher
 
         archive_cached = archive_fetcher.list_cached_clips(assets_dir)
-        archive_cached = story_media.filter_media_paths(archive_cached, entities)
+        archive_cached = story_media.filter_media_paths(archive_cached, entities, script=script)
         local_clips = [*local_clips, *archive_cached]
     except Exception:  # noqa: BLE001
         pass
@@ -590,9 +686,9 @@ def _gather_media(spec: VideoSpec, assets_dir: Path, *, fast_preview: bool = Fal
             local_candidates.append(path)
         elif "pexels-" not in str(path).lower():
             local_candidates.append(path)
-        elif not story_media._is_generic_stock(path, entities):
+        elif not story_media._is_generic_stock(path, entities, script=script):
             local_candidates.append(path)
-    matched_local = story_media.filter_media_paths(local_candidates, entities)
+    matched_local = story_media.filter_media_paths(local_candidates, entities, script=script)
     media: list[Path] = []
     note_parts: list[str] = []
 
@@ -610,13 +706,29 @@ def _gather_media(spec: VideoSpec, assets_dir: Path, *, fast_preview: bool = Fal
             subject_bits.append("visuals: " + ", ".join(entities.visual_keywords[:4]))
         note_parts.append("subjects — " + "; ".join(subject_bits))
 
+    if not fast_preview and matched_local:
+        ranked_cached = story_media.rank_media_paths(matched_local, entities, script=script)
+        subject_cached, _ = story_media.partition_story_media(ranked_cached, entities, script=script)
+        if subject_cached:
+            seed = story_media.story_seed(spec.post_id, spec.title, spec.event_title)
+            media = story_media.rotate_paths(list(subject_cached), seed)
+            media = _dedupe_headline_media(media, entities, script=script)
+            cached_videos = [p for p in media if p.suffix.lower() in VIDEO_EXTS]
+            cached_photos = story_media.dedupe_unique_photos(
+                [p for p in media if p.suffix.lower() not in VIDEO_EXTS]
+            )
+            note_parts.append(
+                f"{len(cached_videos)} cached video(s), {len(cached_photos)} script-matched photo(s) — network fetch skipped"
+            )
+            return media, "; ".join(note_parts)
+
     if fast_preview:
-        media = story_media.rank_media_paths(list(matched_local), entities)
+        media = story_media.rank_media_paths(list(matched_local), entities, script=script)
         seed = story_media.story_seed(spec.post_id, spec.title, spec.event_title)
         media = story_media.rotate_paths(media, seed)
-        media = _dedupe_headline_media(media, entities, min_video_score=1.5, player_focused=entities.player_focused())
-        subject_media, broll_media = story_media.partition_story_media(media, entities)
-        media = [*subject_media, *broll_media[:2]] if subject_media else broll_media[:3]
+        media = _dedupe_headline_media(media, entities, script=script)
+        subject_media, broll_media = story_media.partition_story_media(media, entities, script=script)
+        media = list(subject_media) if subject_media else []
         note_parts.append("fast preview (cached media only, no network fetch)")
         return media, "; ".join(note_parts)
 
@@ -771,18 +883,22 @@ def _gather_media(spec: VideoSpec, assets_dir: Path, *, fast_preview: bool = Fal
             ranked_clips = story_media.rank_media_paths(
                 [p for p in local_clips if p.suffix.lower() in VIDEO_EXTS and p.exists()],
                 entities,
+                script=script,
             )
             for path in ranked_clips[:3]:
                 if path not in media:
                     media.insert(0, path)
 
-    media = story_media.rank_media_paths(media, entities)
+    media = story_media.rank_media_paths(media, entities, script=script)
     seed = story_media.story_seed(spec.post_id, spec.title, spec.event_title)
     media = story_media.rotate_paths(media, seed)
-    media = _dedupe_headline_media(media, entities, min_video_score=1.5, player_focused=entities.player_focused())
-    subject_media, broll_media = story_media.partition_story_media(media, entities)
+    media = _dedupe_headline_media(media, entities, script=script)
+    subject_media, broll_media = story_media.partition_story_media(media, entities, script=script)
     if subject_media:
-        media = [*subject_media, *broll_media[:2]]
+        media = list(subject_media)
+    elif entities.has_subjects():
+        note_parts.append("no subject-matched soccer visuals — blocked unrelated filler")
+        media = []
     elif broll_media:
         media = broll_media[:3]
         note_parts.append("subject photos/video scarce — limited stadium b-roll only")
@@ -801,18 +917,8 @@ def _gather_media(spec: VideoSpec, assets_dir: Path, *, fast_preview: bool = Fal
 def _media_queries(spec: VideoSpec) -> list[str]:
     import story_media
 
-    entities = story_media.extract_story_entities(
-        title=spec.title,
-        event_title=spec.event_title,
-        hook=spec.hook,
-        script=spec.script,
-        hashtags=spec.hashtags,
-        home_team=spec.home_team,
-        away_team=spec.away_team,
-    )
-    return story_media.build_media_queries(
-        entities, home_team=spec.home_team, away_team=spec.away_team
-    )
+    entities = story_media.entities_from_spec(spec)
+    return story_media.build_script_media_queries(entities, str(spec.script or ""))
 
 
 # ---------------------------------------------------------------------------
@@ -1098,24 +1204,15 @@ def _prepare_scene_renders(
 
     import story_media
 
-    entities = story_media.extract_story_entities(
-        title=spec.title,
-        event_title=spec.event_title,
-        hook=spec.hook,
-        script=spec.script,
-        hashtags=spec.hashtags,
-        home_team=spec.home_team,
-        away_team=spec.away_team,
-    )
+    entities = story_media.entities_from_spec(spec)
+    script = str(spec.script or "")
     media = [b for b in backgrounds if b.exists()]
-    subject_paths, broll_paths = story_media.partition_story_media(media, entities)
+    media = story_media.filter_story_visuals(media, entities, script=script)
+    subject_paths, _broll_paths = story_media.partition_story_media(media, entities, script=script)
     videos = [m for m in subject_paths if m.suffix.lower() in VIDEO_EXTS]
-    photos = story_media.dedupe_unique_photos([m for m in subject_paths if m.suffix.lower() not in VIDEO_EXTS])
-    if not photos and not videos:
-        photos = story_media.dedupe_unique_photos([m for m in media if m.suffix.lower() not in VIDEO_EXTS])
-    filler_videos = [m for m in broll_paths if m.suffix.lower() in VIDEO_EXTS]
-    if filler_videos and len(videos) < max(2, len(beats) // 4):
-        videos.extend(filler_videos[:2])
+    photos = story_media.dedupe_unique_photos(
+        [m for m in subject_paths if m.suffix.lower() not in VIDEO_EXTS]
+    )
     seed = story_media.story_seed(spec.post_id, spec.title, spec.hook)
     videos = story_media.rotate_paths(videos, seed)
     photos = story_media.rotate_paths(photos, seed // 7 or seed)
@@ -1155,45 +1252,27 @@ def _prepare_scene_renders(
 
 
 def _dedupe_headline_media(
-    media: list[Path], entities, *, min_video_score: float = 1.0, player_focused: bool = False
+    media: list[Path], entities, *, script: str = ""
 ) -> list[Path]:
-    """Keep headline-relevant files only; never return duplicate paths."""
+    """Keep script-relevant files only; never return duplicate paths."""
 
     import story_media
 
-    videos: list[Path] = []
-    photos: list[Path] = []
+    kept: list[Path] = []
     seen: set[str] = set()
     for path in media:
         key = str(path.resolve())
         if key in seen:
             continue
-        name = path.name.lower()
-        if path.suffix.lower() in VIDEO_EXTS:
-            if story_media._is_rejected_path(path):
-                continue
-            if story_media._is_stadium_broll(path):
-                if not player_focused:
-                    continue
-            elif not story_media.path_matches_story(path, entities, min_score=min_video_score):
-                continue
-        elif not story_media._is_trusted_fetched_media(path):
-            if player_focused:
-                primary = (entities.primary_player or "").lower()
-                last = primary.split()[-1] if primary else ""
-                name = path.name.lower()
-                if "pexels-" in name:
-                    continue
-                if last and last not in name and not name.startswith("flag-"):
-                    continue
-            if not story_media.is_relevant_media(path.name, entities, min_score=0.75):
-                continue
+        if not story_media.is_story_visual(path, entities, script=script):
+            continue
         seen.add(key)
-        if path.suffix.lower() in VIDEO_EXTS:
-            videos.append(path)
-        else:
-            photos.append(path)
-    photos = story_media.dedupe_unique_photos(photos)
+        kept.append(path)
+
+    videos = [p for p in kept if p.suffix.lower() in VIDEO_EXTS]
+    photos = story_media.dedupe_unique_photos(
+        [p for p in kept if p.suffix.lower() not in VIDEO_EXTS]
+    )
     return [*videos, *photos]
 
 
@@ -1219,7 +1298,7 @@ def _assign_beat_backgrounds(
     video_use = 0
 
     for index in range(num_beats):
-        has_photo = photo_index < len(photo_pool)
+        has_photo = bool(photo_pool)
         has_video = bool(video_pool)
 
         if has_photo and has_video and index % 2 == 0:
@@ -1228,7 +1307,7 @@ def _assign_beat_backgrounds(
             video_use += 1
             assignments.append((source, min(seek, 45.0), True))
         elif has_photo:
-            assignments.append((photo_pool[photo_index], 0.0, False))
+            assignments.append((photo_pool[photo_index % len(photo_pool)], 0.0, False))
             photo_index += 1
         elif has_video:
             source = video_pool[video_use % len(video_pool)]
@@ -1350,6 +1429,28 @@ def _render_caption_overlay(spec: VideoSpec, text: str, index: int):
 # Audio
 # ---------------------------------------------------------------------------
 
+_ELEVENLABS_QUOTA_FLAG = Path("data") / "elevenlabs-quota-until.txt"
+_ELEVENLABS_QUOTA_COOLDOWN_HOURS = int(os.getenv("ELEVENLABS_QUOTA_COOLDOWN_HOURS", "24"))
+
+
+def _prefer_edge_tts() -> bool:
+    return os.getenv("PREFER_EDGE_TTS", "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _elevenlabs_quota_paused() -> bool:
+    if not _ELEVENLABS_QUOTA_FLAG.exists():
+        return False
+    try:
+        return time.time() < float(_ELEVENLABS_QUOTA_FLAG.read_text(encoding="utf-8").strip())
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _mark_elevenlabs_quota_paused() -> None:
+    until = time.time() + _ELEVENLABS_QUOTA_COOLDOWN_HOURS * 3600
+    _ELEVENLABS_QUOTA_FLAG.parent.mkdir(parents=True, exist_ok=True)
+    _ELEVENLABS_QUOTA_FLAG.write_text(str(until), encoding="utf-8")
+
 
 def _synthesize_voice_elevenlabs(script: str, out_path: Path, ffmpeg: str) -> Path | None:
     """Synthesize narration via ElevenLabs (Adam by default). Chunks long scripts."""
@@ -1429,6 +1530,7 @@ def _elevenlabs_request(
         except Exception:  # noqa: BLE001
             detail = resp.text[:160]
         if "quota_exceeded" in detail.lower() or resp.status_code == 401:
+            _mark_elevenlabs_quota_paused()
             print(
                 "ElevenLabs quota exceeded for this narration chunk. "
                 "Trying Edge TTS neural fallback."
@@ -1569,9 +1671,6 @@ def _build_audio(
         idx += 1
 
     if voice and voice.exists():
-        voice_dur = _media_duration(ffmpeg, voice)
-        if voice_dur and voice_dur > 0:
-            total = max(total, voice_dur)
         inputs += ["-i", str(voice)]
         delay = int(max(0.0, hook_seconds) * 1000)
         delay_filter = f"adelay={delay}|{delay}," if delay > 0 else ""

@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-06-19 01:51:04 utc",
+  "checked_at": "2026-06-19 14:15:49 utc",
   "overall": "warn",
   "checks": [
     {
@@ -60,24 +60,16 @@
     {
       "name": "logs.recent_errors",
       "status": "warn",
-      "detail": "worker.log: [2026-06-18 22:37:28 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read; worker.log: [2026-06-19 00:40:24 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read; worker.out.log: [2026-06-18 22:37:28 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read; worker.out.log: [2026-06-19 00:40:24 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read",
+      "detail": "worker.log: [2026-06-19 14:14:54 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read; worker.out.log: [2026-06-19 14:14:54 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read",
       "data": {
         "errors": [
           {
             "log": "worker.log",
-            "line": "[2026-06-18 22:37:28 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)"
-          },
-          {
-            "log": "worker.log",
-            "line": "[2026-06-19 00:40:24 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)"
+            "line": "[2026-06-19 14:14:54 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)"
           },
           {
             "log": "worker.out.log",
-            "line": "[2026-06-18 22:37:28 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)"
-          },
-          {
-            "log": "worker.out.log",
-            "line": "[2026-06-19 00:40:24 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)"
+            "line": "[2026-06-19 14:14:54 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)"
           }
         ]
       }

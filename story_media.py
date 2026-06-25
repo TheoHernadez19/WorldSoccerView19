@@ -521,8 +521,30 @@ _SKIP_KEYWORDS = frozenset({"world", "cup", "fifa", "football", "soccer", "the",
 
 _SOCCER_TEXT_MARKERS = (
     "soccer", "football", "futbol", "fifa", "world cup", "goalkeeper", "striker",
-    "midfielder", "penalty", "national team", "selección", "selecao", "pitch",
-    "stadium", "supporters", "fans", "match", "goal", "keeper", "winger",
+    "midfielder", "penalty", "national team", "national football", "football team",
+    "soccer team", "selección", "selecao", "pitch", "stadium", "supporters",
+    "fans", "match", "goal", "keeper", "winger", "uefa", "mls", "premier league",
+)
+
+_STRONG_FOOTBALL_MARKERS = (
+    "soccer", "football", "futbol", "fifa", "world cup", "national team",
+    "national football", "football team", "soccer team", "uefa", "premier league",
+)
+
+# Non-football sports and gym content that must never appear in shorts.
+_NON_FOOTBALL_VISUAL_MARKERS = (
+    "weightlift", "powerlift", "bodybuild", "crossfit", "dumbbell", "barbell",
+    "bench press", "deadlift", "snatch", "clean and jerk", "strongman",
+    "gym ", " gym", "workout", "fitness center", "muscle", "bodybuilder",
+    "basketball", "nba", "wnba", "slam dunk", "baseball", "mlb", "home run",
+    "cricket", "wicket", "batsman", "bowler", "ipl", "rugby", "scrum",
+    "tennis", "wimbledon", "atp", "golf", "pga", "nhl", "hockey puck",
+    "volleyball", "handball", "swimming", "diving", "gymnast", "track and field",
+    "marathon", "cycling", "tour de france", "formula 1", " nascar", "motogp",
+    "ufc", " mma", "wrestling", "boxing match", "title fight", "darts", "snooker",
+    "american football", "nfl", "touchdown", "quarterback", "gridiron",
+    "skiing", "snowboard", "surfing", "skateboard", "lacrosse", "field hockey",
+    "table tennis", "badminton", "squash", "curling", "biathlon",
 )
 
 _TEAM_ALIASES: dict[str, tuple[str, ...]] = {
@@ -568,6 +590,55 @@ def text_matches_team(text: str, entities: StoryEntities) -> bool:
 def is_soccer_related_text(text: str) -> bool:
     lowered = text.lower()
     return any(marker in lowered for marker in _SOCCER_TEXT_MARKERS)
+
+
+def is_non_football_visual(text: str) -> bool:
+    """True when path/title text clearly describes another sport or gym content."""
+
+    lowered = (text or "").lower()
+    if not lowered:
+        return False
+    try:
+        from scoring import is_excluded_sport
+
+        if is_excluded_sport(lowered):
+            return True
+    except ImportError:
+        pass
+    if any(marker in lowered for marker in _NON_FOOTBALL_VISUAL_MARKERS):
+        return True
+    has_clear_football = any(
+        marker in lowered
+        for marker in ("national football", "football team", "fifa world cup", "world cup match")
+    )
+    if "army" in lowered and not has_clear_football:
+        return True
+    if any(token in lowered for token in (" olympic", "olympics ", " athlete", " fitness", " workout")):
+        if not any(marker in lowered for marker in _STRONG_FOOTBALL_MARKERS):
+            return True
+    return False
+
+
+def has_football_visual_context(text: str, entities: StoryEntities) -> bool:
+    """Photos and clips must clearly be football/soccer — team name alone is not enough."""
+
+    lowered = (text or "").lower()
+    if not lowered or is_non_football_visual(lowered):
+        return False
+    if any(marker in lowered for marker in _STRONG_FOOTBALL_MARKERS):
+        return True
+    if entities.primary_player and text_matches_player(lowered, entities):
+        if is_soccer_related_text(lowered):
+            return True
+        country = PLAYER_COUNTRIES.get(entities.primary_player, "")
+        if country and country.lower() in lowered:
+            return True
+    if entities.teams:
+        for team in entities.teams:
+            for alias in team_aliases(team):
+                if len(alias) >= 3 and alias in lowered:
+                    return any(marker in lowered for marker in _STRONG_FOOTBALL_MARKERS)
+    return False
 
 
 def score_media_relevance(
@@ -846,6 +917,12 @@ _REJECT_PATH_MARKERS = (
     "rise-of-a-legend", "documentary", "podcast", "talk-show", "news-",
     "flip-book", "barracos-de-televis", "disbanding", "parliament", "politics",
     "protest", "election", "military", "war ", "battlefield",
+    "weightlift", "powerlift", "bodybuild", "crossfit", "dumbbell", "barbell",
+    "bench-press", "deadlift", "strongman", "bodybuilder", "gym-", "-gym",
+    "workout", "basketball", "volleyball", "baseball", "cricket", "rugby",
+    "wrestling", "wrestler", "tennis", "golf", "nfl-", "nba-", "nhl-",
+    "marathon", "triathlon", "gymnast", "swimming", "diving", "skiing",
+    "motocross", "nascar", "olympic-weight", "clean-and-jerk",
 )
 
 _STADIUM_BROLL_MARKERS = ("stadium", "crowd", "lights", "atmosphere", "fans", "supporters")
@@ -1064,12 +1141,16 @@ def path_matches_script(path_text: str, entities: StoryEntities, script: str) ->
     return False
 
 
-def min_visual_match_score(entities: StoryEntities) -> float:
+def min_visual_match_score(entities: StoryEntities, *, is_photo: bool = False) -> float:
     if entities.player_focused():
-        return 1.25
-    if entities.team_focused():
-        return 1.5
-    return 0.75
+        base = 1.25
+    elif entities.team_focused():
+        base = 1.5
+    else:
+        base = 0.75
+    if is_photo:
+        base += 0.35
+    return base
 
 
 def is_story_visual(
@@ -1093,6 +1174,9 @@ def is_story_visual(
     if path_conflicts_with_story(path_text, entities):
         return False
 
+    if is_non_football_visual(path_text):
+        return False
+
     if _is_story_flag_path(p, entities):
         return True
 
@@ -1100,6 +1184,10 @@ def is_story_visual(
         return False
 
     is_video = p.suffix.lower() in {".mp4", ".webm", ".mov", ".m4v"}
+    is_photo = p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+
+    if not has_football_visual_context(path_text, entities):
+        return False
 
     if entities.player_focused():
         country = PLAYER_COUNTRIES.get(entities.primary_player, "")
@@ -1110,16 +1198,15 @@ def is_story_visual(
     elif entities.team_focused() and not text_matches_team(path_text, entities):
         return False
 
-    if is_video and not is_soccer_related_text(path_text):
-        return False
-
     if _is_stadium_broll(p):
         if entities.team_focused():
             return False
         if not text_matches_player(path_text, entities) and not text_matches_team(path_text, entities):
             return False
 
-    threshold = min_score if min_score is not None else min_visual_match_score(entities)
+    threshold = min_score if min_score is not None else min_visual_match_score(
+        entities, is_photo=is_photo and not is_video,
+    )
     return score_media_path(p, entities) >= threshold
 
 
@@ -1150,6 +1237,9 @@ def score_media_path(path: Path | str, entities: StoryEntities) -> float:
 
     text = _path_subject_tokens(path)
     if not text:
+        return 0.0
+
+    if is_non_football_visual(text):
         return 0.0
 
     if not media_recency.is_recent_path(path, unknown_ok=True):

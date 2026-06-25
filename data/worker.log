@@ -73,3 +73,413 @@
 [2026-06-19 00:51:51 utc] Scout finished (exit 0). Review/approve in the dashboard.
 [2026-06-19 14:00:03 utc] Scouting new stories...
 [2026-06-19 14:14:54 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)
+[2026-06-19 14:15:54 utc] Scouting new stories...
+[2026-06-19 14:16:05 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-19 17:40:38 utc] Scouting new stories...
+[2026-06-19 17:40:55 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-19 20:41:37 utc] Scouting new stories...
+[2026-06-19 20:41:44 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-19 22:49:08 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 22:49:08 utc]   generating videos...
+[2026-06-19 22:50:09 utc]   uploading to public URLs...
+[2026-06-19 22:50:35 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 22:51:35 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 22:51:37 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 22:52:37 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 22:52:38 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 22:53:38 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 22:53:39 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 22:54:39 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 22:54:40 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 22:55:40 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 22:55:42 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 22:56:42 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 22:56:43 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 22:57:43 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 22:57:44 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 22:58:44 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 22:58:45 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 22:59:46 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 22:59:47 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:00:47 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:00:48 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:01:48 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:01:49 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:02:49 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:02:51 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:03:51 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:03:54 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:04:54 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:04:55 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:05:55 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:05:57 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:06:57 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:06:58 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:07:58 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:07:59 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:08:59 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:09:00 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:10:01 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:10:02 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:11:02 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:11:03 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:12:03 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:12:05 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:13:05 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:13:06 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:14:06 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:14:07 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:15:07 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:15:08 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:16:08 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:16:10 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-19 23:17:10 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-19 23:17:11 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-20 02:21:40 utc] Scouting new stories...
+[2026-06-20 02:21:45 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-20 02:21:45 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-20 02:21:47 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-20 03:38:00 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-20 08:55:24 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Invalid post: YouTube posts require a title., YouTube posts require a category.
+[2026-06-20 12:16:15 utc] Scouting new stories...
+[2026-06-20 14:00:01 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)
+[2026-06-20 16:24:09 utc] Scouting new stories...
+[2026-06-20 18:44:05 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)
+[2026-06-22 16:01:31 utc] Scouting new stories...
+[2026-06-22 16:01:44 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-22 16:01:44 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:01:47 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:02:47 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:02:48 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:03:49 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:03:50 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:04:50 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:04:52 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:05:52 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:05:53 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:06:53 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:06:55 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:07:55 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:07:56 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:08:56 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:08:58 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:09:58 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:09:59 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:10:59 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:11:01 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:12:01 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:12:03 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:13:03 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:13:04 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:14:04 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:14:05 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:15:05 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:15:07 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:16:07 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:16:08 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:17:08 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:17:09 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:18:09 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:18:11 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:19:11 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:19:12 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:20:12 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:20:14 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:21:14 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:21:16 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:22:16 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:22:17 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:23:17 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:23:18 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:24:18 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:24:20 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:25:20 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:25:21 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:26:21 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:26:23 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:27:23 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:27:24 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:28:24 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:28:26 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:29:26 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:29:27 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:30:27 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:30:28 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:31:29 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:31:30 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:32:30 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:32:31 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:33:31 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:33:32 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:34:33 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:34:34 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-22 16:35:34 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:35:35 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:36:35 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:36:35 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:37:36 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:37:36 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:38:36 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:38:37 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:39:37 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:39:37 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:40:37 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:40:38 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:41:38 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:41:39 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:42:39 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:42:39 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:43:39 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:43:40 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:44:40 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:44:40 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:45:40 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:45:41 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:46:41 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:46:42 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:47:42 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:47:42 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:48:42 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:48:43 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:49:43 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:49:43 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:50:44 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:50:44 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:51:44 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:51:45 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:52:45 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:52:45 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:53:46 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:53:46 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:54:46 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:54:47 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:55:47 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:55:48 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:56:48 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:56:48 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:57:48 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:57:49 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:58:49 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:58:49 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 16:59:50 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 16:59:50 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:00:50 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:00:51 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:01:51 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:01:51 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:02:51 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:02:52 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:03:52 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:03:53 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:04:53 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:04:53 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:05:53 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:05:54 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:06:54 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:06:55 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:07:55 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:07:55 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:08:55 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:08:56 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:09:56 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:09:57 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:10:57 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:10:58 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:11:58 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:11:58 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:12:58 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:12:59 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:13:59 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:13:59 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:14:59 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:15:00 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:16:00 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:16:01 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:17:01 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:17:01 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:18:02 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:18:02 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:19:02 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:19:03 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:20:03 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:20:04 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:21:04 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:21:04 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:22:04 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:22:05 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:23:05 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:23:06 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:24:06 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:24:06 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:25:06 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:25:07 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:26:07 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:26:08 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:27:08 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:27:08 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:28:08 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:28:09 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:29:09 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:29:10 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:30:10 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:30:10 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:31:11 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:31:11 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:32:11 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:32:12 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:33:12 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:33:13 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:34:13 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:34:13 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:35:13 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:35:14 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:36:14 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:36:15 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:37:15 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:37:15 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:38:16 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:38:16 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:39:16 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:39:17 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:40:17 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:40:18 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:41:18 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:41:18 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:42:19 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:42:19 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:43:19 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:43:20 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:44:20 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:44:20 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:45:20 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:45:21 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:46:21 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:46:22 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:47:22 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:47:22 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:48:22 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:48:23 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:49:23 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:49:24 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:50:24 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:50:24 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:51:25 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:51:25 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:52:25 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:52:26 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:53:26 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:53:27 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:54:27 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:54:27 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:55:28 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:55:28 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:56:28 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:56:29 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:57:29 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:57:29 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:58:30 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:58:30 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 17:59:30 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 17:59:31 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 18:00:31 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 18:00:31 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 18:01:32 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 18:01:32 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 18:02:32 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 18:02:33 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 18:03:33 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 18:03:33 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 18:04:33 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 18:04:34 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-22 18:07:01 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-22 18:07:01 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: HTTPSConnectionPool(host='api.buffer.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host='api.buffer.com', port=443): Failed to resolve 'api.buffer.com' ([Errno 8] nodename nor servname provided, or not known)"))
+[2026-06-22 20:06:31 utc] Scouting new stories...
+[2026-06-23 00:10:32 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)
+[2026-06-23 10:36:26 utc] Scouting new stories...
+[2026-06-23 17:08:04 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)
+[2026-06-23 22:12:56 utc] Scouting new stories...
+[2026-06-24 01:16:03 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)
+[2026-06-24 14:09:43 utc] Scouting new stories...
+[2026-06-24 19:12:32 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)
+[2026-06-24 22:23:53 utc] Scouting new stories...
+[2026-06-24 22:24:32 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-24 22:24:32 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:24:34 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:25:34 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:25:35 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:26:35 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:26:37 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:27:37 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:27:38 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:28:38 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:28:40 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:29:40 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:29:41 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:30:41 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:30:42 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:31:42 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:31:44 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:32:44 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:32:45 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:33:45 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:33:46 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:34:46 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:34:48 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:35:48 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:35:49 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:36:49 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:36:50 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:37:50 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:37:51 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:38:52 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:38:53 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:39:53 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:39:54 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:40:54 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:40:55 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:41:56 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:41:57 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:42:57 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:42:58 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:43:58 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:43:59 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:44:59 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:45:01 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:46:01 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:46:02 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:47:02 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:47:03 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:48:03 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:48:05 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:49:05 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:49:06 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:50:06 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:50:07 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:51:08 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:51:09 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:52:09 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:52:10 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:53:10 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:53:11 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:54:11 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:54:13 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-24 22:55:13 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-24 22:55:14 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-25 00:56:12 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 00:56:14 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-25 03:59:09 utc] Scouting new stories...
+[2026-06-25 03:59:14 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-25 03:59:14 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 03:59:16 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: Couldn't read video metadata from https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4. Verify the file is publicly accessible and is a valid video.
+[2026-06-25 13:48:47 utc] Scouting new stories...
+[2026-06-25 13:48:47 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Max retries exceeded with url: /api/v2/doc/doc?query=%28soccer+OR+football%29+%2824+OR+celebration+OR+controversy+OR+cup+OR+emotional+OR+fifa+OR+mistake+OR+soccer+OR+underdog+OR+world%29&mode=artlist&format=json&timespan=1d&maxrecords=8&sort=hybridrel (Caused by NameResolutionError("HTTPSConnection(host='api.gdeltproject.org', port=443): Failed to resolve 'api.gdeltproject.org' ([Errno 8] nodename nor servname provided, or not known)"))
+[2026-06-25 15:36:24 utc] Scouting new stories...
+[2026-06-25 15:36:24 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Max retries exceeded with url: /api/v2/doc/doc?query=%28soccer+OR+football%29+%2824+OR+celebration+OR+controversy+OR+cup+OR+emotional+OR+fifa+OR+mistake+OR+soccer+OR+underdog+OR+world%29&mode=artlist&format=json&timespan=1d&maxrecords=8&sort=hybridrel (Caused by NameResolutionError("HTTPSConnection(host='api.gdeltproject.org', port=443): Failed to resolve 'api.gdeltproject.org' ([Errno 8] nodename nor servname provided, or not known)"))
+[2026-06-25 15:37:24 utc] Scouting new stories...
+[2026-06-25 15:38:09 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=45)
+[2026-06-25 15:39:09 utc] Scouting new stories...
+[2026-06-25 15:39:18 utc] Scout finished (exit 0). Review/approve in the dashboard.
+[2026-06-25 15:39:18 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 15:39:19 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/
+[2026-06-25 15:40:19 utc] 2026-06-19-1740-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 15:40:20 utc]   failed 2026-06-19-1740-utc-08@6a3081d838b55793459c4bd7: 429 Client Error: Too Many Requests for url: https://api.buffer.com/

@@ -15,7 +15,8 @@ AGENT_ID = "script_writer"
 AGENT_VERSION = "2"
 LOG_PATH = Path("data") / "script-agent.log"
 VOICEOVER_OUTRO = "Like and subscribe for more short stories with WorldSoccerView."
-MIN_FINAL_WORDS = 30
+MIN_FINAL_WORDS = 52
+TARGET_FINAL_WORDS = 72
 MAX_CORRECTION_ATTEMPTS = 4
 
 
@@ -45,24 +46,33 @@ class Marco:
     def compose_spoken_script(self, spec, *, story_fact: str = "", variant: int = 0) -> str:
         from video_generator import (
             MAX_NARRATION_WORDS,
+            TARGET_NARRATION_WORDS,
+            _fit_parts_to_word_budget,
+            _incomplete_sentence_issues,
             _normalize_for_tts,
             _sanitize_narration,
             _spoken_hook,
-            _trim_words,
             _varied_player_intro,
         )
         import story_media
 
-        raw_body = (story_fact or spec.script or spec.title or "").strip()
+        raw_body = (spec.script or story_fact or spec.title or "").strip()
+        if not raw_body and story_fact:
+            raw_body = story_fact.strip()
+        if story_fact and spec.script:
+            script_body = (spec.script or "").strip()
+            if len(script_body.split()) >= len(story_fact.split()):
+                if _incomplete_sentence_issues(story_fact) and not _incomplete_sentence_issues(script_body):
+                    raw_body = script_body
         base = _sanitize_narration(raw_body.rstrip("."))
         base = re.sub(r"\s*Follow World Soccer View[^.]*\.?\s*$", "", base, flags=re.IGNORECASE)
         base = re.sub(r"\s*Like and subscribe[^.]*\.?\s*$", "", base, flags=re.IGNORECASE).strip()
 
-        entities = story_media.extract_story_entities(
+        entities = story_media.extract_media_entities(
+            script=base,
             title=spec.title,
             event_title=spec.event_title,
             hook=spec.hook,
-            script=base,
             hashtags=spec.hashtags,
             home_team=spec.home_team,
             away_team=spec.away_team,
@@ -117,28 +127,94 @@ class Marco:
             bridges.insert(0, "Fitness updates like this can reshape an entire tournament run")
 
         bridge = bridges[seed % len(bridges)]
-        outro_words = len(VOICEOVER_OUTRO.split()) + 1
-        core_limit = max(24, MAX_NARRATION_WORDS - outro_words)
-        core = ". ".join(p.rstrip(".") for p in [opener, body, bridge] if p).strip()
-        core = _trim_words(_normalize_for_tts(core), core_limit).rstrip(".")
+        outro_words = len(VOICEOVER_OUTRO.split())
+        core_limit = max(36, MAX_NARRATION_WORDS - outro_words)
+        core = _fit_parts_to_word_budget([opener, body, bridge], core_limit)
+        core = _normalize_for_tts(core).rstrip(".")
         narration = f"{core}. {VOICEOVER_OUTRO}" if core else VOICEOVER_OUTRO
+        narration = self._expand_to_target_length(narration, spec, seed=seed)
         if not narration.endswith("."):
             narration += "."
+        return self._fit_narration_duration(narration)
+
+    def _fit_narration_duration(self, script: str, max_seconds: float = 30.0) -> str:
+        from video_generator import (
+            MAX_DURATION,
+            VOICEOVER_OUTRO,
+            _estimate_speech_seconds,
+            _fit_parts_to_word_budget,
+            _trim_sentences,
+        )
+
+        narration = (script or "").strip()
+        if not narration:
+            return narration
+        cap = min(max_seconds, MAX_DURATION)
+        while _estimate_speech_seconds(narration) > cap + 0.35 and len(narration.split()) > MIN_FINAL_WORDS:
+            core = re.sub(
+                r"\s*Like and subscribe for more short stories with WorldSoccerView\.?\s*$",
+                "",
+                narration,
+                flags=re.IGNORECASE,
+            ).strip().rstrip(".")
+            core = _trim_sentences(core, max(MIN_FINAL_WORDS - len(VOICEOVER_OUTRO.split()), len(core.split()) - 6))
+            narration = f"{core.rstrip('.')}. {VOICEOVER_OUTRO}"
         return narration
 
+    def _expand_to_target_length(self, script: str, spec, *, seed: int = 0) -> str:
+        from video_generator import (
+            TARGET_NARRATION_WORDS,
+            VOICEOVER_OUTRO,
+            _fit_parts_to_word_budget,
+            _normalize_for_tts,
+        )
+
+        text = (script or "").strip()
+        text = re.sub(
+            r"\s*Like and subscribe for more short stories with WorldSoccerView\.?\s*",
+            " ",
+            text,
+            flags=re.IGNORECASE,
+        )
+        text = re.sub(r"\s+", " ", text).strip().rstrip(".")
+
+        fillers = [
+            "The talking points around this one are only getting louder across football timelines",
+            "This is the kind of World Cup headline that keeps spreading long after the final whistle",
+            "Every detail in this story is adding fuel to the debate online",
+            "Soccer fans are breaking down what this means for the rest of the tournament",
+            "The reaction keeps building because the stakes at this World Cup are massive",
+        ]
+        outro_words = len(VOICEOVER_OUTRO.split())
+        target_core_words = max(MIN_FINAL_WORDS - outro_words, TARGET_NARRATION_WORDS - outro_words)
+
+        idx = 0
+        while len(text.split()) < target_core_words and idx < len(fillers):
+            filler = fillers[(seed + idx) % len(fillers)]
+            if filler.lower() not in text.lower():
+                text = f"{text}. {filler}".strip()
+            idx += 1
+
+        core = _fit_parts_to_word_budget([text], target_core_words)
+        core = _normalize_for_tts(core).rstrip(".")
+        return f"{core}. {VOICEOVER_OUTRO}"
+
     def validate_script(self, script: str) -> list[str]:
+        from video_generator import _incomplete_sentence_issues
+
         issues: list[str] = []
         word_count = len((script or "").split())
         if word_count < MIN_FINAL_WORDS:
             issues.append(f"script only {word_count} words")
         if VOICEOVER_OUTRO.lower() not in (script or "").lower():
             issues.append("missing subscribe outro")
+        issues.extend(_incomplete_sentence_issues(script))
         return issues
 
     def is_final_script(self, script: str) -> bool:
         return not self.validate_script(script)
 
-    def _apply_script_fixes(self, script: str, issues: list[str]) -> tuple[str, list[str]]:
+    def _apply_script_fixes(self, script: str, issues: list[str], *, spec=None) -> tuple[str, list[str]]:
         fixes: list[str] = []
         text = (script or "").strip()
 
@@ -147,8 +223,14 @@ class Marco:
             fixes.append("appended subscribe outro")
 
         if any("script only" in issue for issue in issues) and len(text.split()) < MIN_FINAL_WORDS:
-            text = f"{text.rstrip('.')}. This is the story football fans are sharing everywhere right now"
+            text = self._expand_to_target_length(text, spec, seed=len(text.split()))
             fixes.append("expanded short body")
+
+        if any("incomplete sentence" in issue for issue in issues):
+            text = re.sub(r"\.\s*Like and subscribe.*$", "", text, flags=re.IGNORECASE).strip()
+            if spec is not None:
+                text = self.compose_spoken_script(spec, story_fact=text, variant=len(text.split()) % 3)
+            fixes.append("rewrote incomplete sentence")
 
         return text, fixes
 
@@ -161,7 +243,8 @@ class Marco:
         title = str(post.get("event_title") or spec.title or post_id)
 
         existing = str(ap.public_field(post, "script", "") or "").strip()
-        if ap.public_field(post, "spoken_script_ready", False) and self.is_final_script(existing):
+        spoken_ready = ap.public_field(post, "spoken_script_ready", False)
+        if spoken_ready and self.is_final_script(existing):
             return ScriptResult(
                 post_id=post_id,
                 title=title,
@@ -169,6 +252,8 @@ class Marco:
                 word_count=len(existing.split()),
                 passed=True,
             )
+
+        ap.set_public_field(post, "spoken_script_ready", False)
 
         corrections: list[str] = []
         script = ""
@@ -182,7 +267,7 @@ class Marco:
             issues = self.validate_script(script)
             if not issues:
                 break
-            script, fixes = self._apply_script_fixes(script, issues)
+            script, fixes = self._apply_script_fixes(script, issues, spec=spec)
             corrections.extend(fixes)
             issues = self.validate_script(script)
             if not issues:
@@ -228,7 +313,7 @@ class Marco:
         issues = self.validate_script(script)
         corrections: list[str] = []
         if issues:
-            script, fixes = self._apply_script_fixes(script, issues)
+            script, fixes = self._apply_script_fixes(script, issues, spec=spec)
             corrections.extend(fixes)
         spec.script = script
         _log_result(ScriptResult(
@@ -272,7 +357,8 @@ def _story_fact(post: dict[str, Any], spec, *, attempt: int = 0, ignore_script: 
     if caption.endswith("..."):
         caption = caption[:-3].strip()
     if caption and len(caption.split()) >= 8 and caption not in parts:
-        parts.append(caption)
+        if not (script and len(script.split()) > len(caption.split())):
+            parts.append(caption)
 
     if attempt >= 2 and spec.title:
         parts.append(str(spec.title).strip())

@@ -1,0 +1,294 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-24-2223-utc-01",
+      "approved": false,
+      "event_title": "Belgium going out? Sutton's World Cup 2026 score predictions - final group games",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cg74z733xmko?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Belgium going out? Sutton's World Cup 2026 score predictions - final group games",
+        "script": "BBC Sport's football expert Chris Sutton gives his predictions for the scores of the final set of group games at the 2026 World Cup",
+        "caption": "BBC Sport's football expert Chris Sutton gives his predictions for the scores of the final set of group games at the...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-24-2223-utc-02",
+      "approved": false,
+      "event_title": "England's James and Rice to have fitness assessed",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cg4w2wk5vryo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "England's James and Rice to have fitness assessed",
+        "script": "England will assess the fitness of Reece James and Declan Rice before their final World Cup group game against Panama",
+        "caption": "England will assess the fitness of Reece James and Declan Rice before their final World Cup group game against Panama",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-24-2223-utc-03",
+      "approved": false,
+      "event_title": "England to face Scotland? World Cup knockout stage as it stands",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cgmdz4ww81vo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "England to face Scotland? World Cup knockout stage as it stands",
+        "script": "Use BBC Sport's projections tool with in-game updates to plot your country's route through the World Cup knockouts",
+        "caption": "Use BBC Sport's projections tool with in-game updates to plot your country's route through the World Cup knockouts",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-24-2223-utc-04",
+      "approved": false,
+      "event_title": "Canada in WC knockouts, miss chance to top group",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49168179/canada-qualify-world-cup-knockouts-miss-chance-top-group-switzerland"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Canada in WC knockouts, miss chance to top group",
+        "script": "Canada lost home advantage as World Cup co-hosts after a 2-1 defeat against Switzerland denied Jesse Marsch's team top spot in Group B",
+        "caption": "Canada lost home advantage as World Cup co-hosts after a 2-1 defeat against Switzerland denied Jesse Marsch's team...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-24-2223-utc-05",
+      "approved": false,
+      "event_title": "Sources: Bellingham not confrontational with Ayew",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49166075/england-jude-bellingham-not-confrontational-ghana-jordan-ayew-fifa-world-cup"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "NOBODY SAW THIS COMING",
+        "title": "Sources: Bellingham not confrontational with Ayew",
+        "script": "Jude Bellingham avoided a red card for covering his mouth in a verbal confrontation with Jordan Ayew during England's goalless draw with Ghana because it was \"not in a confrontational manner,\" sources have told ESPN",
+        "caption": "Jude Bellingham avoided a red card for covering his mouth in a verbal confrontation with Jordan Ayew during...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Shorts",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-24-2223-utc-06",
+      "approved": false,
+      "event_title": "What are Scotland's chances of progressing as third-place finishers?",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/c4gyqvxxqveo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "What are Scotland's chances of progressing as third-place finishers?",
+        "script": "With 32 of 48 teams advancing to the knockout rounds of the World Cup it is more difficult to be eliminated than to qualify",
+        "caption": "With 32 of 48 teams advancing to the knockout rounds of the World Cup it is more difficult to be eliminated than to...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-24-2223-utc-07",
+      "approved": false,
+      "event_title": "Bosnia keep hopes of maiden knockouts appearance alive with win over Qatar",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.skysports.com/football/bosnia-and-herzegovina-vs-qatar/report/549816"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Bosnia keep hopes of maiden knockouts appearance alive with win over Qatar",
+        "script": "Bosnia-Herzegovina kept their hopes of progressing into the World Cup knockouts for the first time in their history as one of the best third-place finishers alive after beating Qatar 3-1 in Washington",
+        "caption": "Bosnia-Herzegovina kept their hopes of progressing into the World Cup knockouts for the first time in their history...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-24-2223-utc-08",
+      "approved": false,
+      "event_title": "Tuchel: England cannot rely on Saka for goals - but we need him desperately",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.1,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.skysports.com/football/news/12040/13557459/england-at-the-world-cup-thomas-tuchel-talks-bukayo-saka-and-marc-guehi-ezri-konsa-centre-back-partnership-against-ghana"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "SAKA DID IT AGAIN",
+        "title": "Tuchel: England cannot rely on Saka for goals - but we need him desperately",
+        "script": "Thomas Tuchel says England cannot rely on the returning Bukayo Saka to solve their World Cup goalscoring issues, but he does admit: &#8220;We need him desperately.&#8221;",
+        "caption": "Thomas Tuchel says England cannot rely on the returning Bukayo Saka to solve their World Cup goalscoring issues, but...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}

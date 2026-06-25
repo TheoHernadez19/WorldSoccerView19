@@ -174,8 +174,8 @@ def _min_relevance_score(entities: StoryEntities, query: str) -> float:
     if story_media.is_cutaway_query(query, entities):
         return 0.5
     if entities.player_focused():
-        return 1.0
-    return 0.75
+        return 1.25
+    return 1.0
 
 
 def _file_year(page: dict, info: dict) -> int | None:
@@ -232,6 +232,10 @@ def _search_images(query: str, out_dir: Path, entities: StoryEntities, limit: in
         if width < 400 or height < 400:
             continue
         title = str(page.get("title", ""))
+        if story_media.is_non_football_visual(title):
+            continue
+        if not story_media.has_football_visual_context(title, entities):
+            continue
         cutaway = story_media.is_cutaway_query(query, entities)
         score = story_media.score_media_relevance(title, entities, query, cutaway=cutaway)
         if score < _min_relevance_score(entities, query):
@@ -277,6 +281,10 @@ def _search_videos(query: str, out_dir: Path, entities: StoryEntities, limit: in
         if not mime.startswith("video/"):
             continue
         title = str(page.get("title", ""))
+        if story_media.is_non_football_visual(title):
+            continue
+        if not story_media.has_football_visual_context(title, entities):
+            continue
         cutaway = story_media.is_cutaway_query(query, entities)
         score = story_media.score_media_relevance(title, entities, query, cutaway=cutaway)
         if score < _min_relevance_score(entities, query):

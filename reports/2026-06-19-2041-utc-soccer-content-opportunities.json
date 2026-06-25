@@ -1,0 +1,343 @@
+{
+  "run_id": "2026-06-19-2041-utc",
+  "generated_at": "2026-06-19T20:41:44.842584+00:00",
+  "metadata": {
+    "source_story_count": 22,
+    "search_provider": "gdelt",
+    "max_opportunities": 8,
+    "review_min_score": 8.0,
+    "reached_review_threshold": 8
+  },
+  "opportunities": [
+    {
+      "opportunity_score": 9.6,
+      "event_title": "Korea GK gaffe helps Mexico clinch 1st in Group A",
+      "source_links": [
+        "https://www.espn.com/soccer/story/_/id/49113839/mexico-beats-south-korea-clinch-first-place-group-a"
+      ],
+      "what_happened": "Mexico took advantage of a defensive blunder by South Korea to win 1-0 on Thursday and become the first team to advance to the knockout stage of the FIFA World Cup.",
+      "why_people_care": "Fans are arguing about the call, the fallout, and what it means for the rest of the tournament.",
+      "viral_potential": "Strong short-form angle: headline + stills + voiceover, no match footage needed.",
+      "copyright_risk": "Medium",
+      "copyright_risk_notes": "Avoid match footage unless licensed. Use original graphics, stills, and commentary.",
+      "best_content_angle": "Controversy",
+      "hooks": [
+        "WORLD CUP DRAMA",
+        "KOREA GK GAFFE HELPS MEXICO CLINCH 1ST",
+        "THIS IS WHY WE WATCH"
+      ],
+      "voiceover_script": "Mexico took advantage of a defensive blunder by South Korea to win 1-0 on Thursday and become the first team to advance to the knockout stage of the FIFA World Cup",
+      "title": "Korea GK gaffe helps Mexico clinch 1st in Group A",
+      "caption": "Mexico took advantage of a defensive blunder by South Korea to win 1-0 on Thursday and become the first team to...",
+      "hashtags": [
+        "#Soccer",
+        "#Football",
+        "#SoccerNews",
+        "#WorldSoccerView",
+        "#WorldCup",
+        "#FootballStories",
+        "#SoccerTikTok",
+        "#FIFA",
+        "#SportsContent",
+        "#Shorts"
+      ],
+      "posting_recommendation": "Post Immediately",
+      "best_opportunity_reason": ""
+    },
+    {
+      "opportunity_score": 9.6,
+      "event_title": "Aguirre relishes Azteca return after Group A win",
+      "source_links": [
+        "https://www.espn.com/soccer/story/_/id/49114368/aguirre-relishes-azteca-knockout-matches-mexico-win-group-a"
+      ],
+      "what_happened": "Mexico beat South Korea 1-0 to become the first team to advance to the World Cup knockout stage, securing the top spot in Group A and a dream Round of 32 match at the Estadio Azteca.",
+      "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night.",
+      "viral_potential": "Strong short-form angle: headline + stills + voiceover, no match footage needed.",
+      "copyright_risk": "Medium",
+      "copyright_risk_notes": "Avoid match footage unless licensed. Use original graphics, stills, and commentary.",
+      "best_content_angle": "Storytelling",
+      "hooks": [
+        "WORLD CUP DRAMA",
+        "AGUIRRE RELISHES AZTECA RETURN AFTER GROUP WIN",
+        "THIS IS WHY WE WATCH"
+      ],
+      "voiceover_script": "Mexico beat South Korea 1-0 to become the first team to advance to the World Cup knockout stage, securing the top spot in Group A and a dream Round of 32 match at the Estadio Azteca",
+      "title": "Aguirre relishes Azteca return after Group A win",
+      "caption": "Mexico beat South Korea 1-0 to become the first team to advance to the World Cup knockout stage, securing the top...",
+      "hashtags": [
+        "#Soccer",
+        "#Football",
+        "#SoccerNews",
+        "#WorldSoccerView",
+        "#WorldCup",
+        "#FootballStories",
+        "#SoccerTikTok",
+        "#FIFA",
+        "#SportsContent",
+        "#Shorts"
+      ],
+      "posting_recommendation": "Post Immediately",
+      "best_opportunity_reason": ""
+    },
+    {
+      "opportunity_score": 9.3,
+      "event_title": "Pulisic (calf) out of USMNT's clash with Australia...",
+      "source_links": [
+        "https://www.espn.com/soccer/story/_/id/49118064/christian-pulisic-calf-usmnt-world-cup-clash-australia"
+      ],
+      "what_happened": "United States star Christian Pulisic is out of the team's World Cup clash with Australia with a calf injury, with Ricardo Pepi starting in his place.",
+      "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night.",
+      "viral_potential": "Strong short-form angle: headline + stills + voiceover, no match footage needed.",
+      "copyright_risk": "Low",
+      "copyright_risk_notes": "Avoid match footage unless licensed. Use original graphics, stills, and commentary.",
+      "best_content_angle": "Player Spotlight",
+      "hooks": [
+        "WORLD CUP DRAMA",
+        "PULISIC CALF OUT USMNT'S CLASH WITH AUSTRALIA",
+        "THIS IS WHY WE WATCH"
+      ],
+      "voiceover_script": "United States star Christian Pulisic is out of the team's World Cup clash with Australia with a calf injury, with Ricardo Pepi starting in his place",
+      "title": "Pulisic (calf) out of USMNT's clash with Australia...",
+      "caption": "United States star Christian Pulisic is out of the team's World Cup clash with Australia with a calf injury, with...",
+      "hashtags": [
+        "#Soccer",
+        "#Football",
+        "#SoccerNews",
+        "#WorldSoccerView",
+        "#WorldCup",
+        "#FootballStories",
+        "#SoccerTikTok",
+        "#FIFA",
+        "#SportsContent",
+        "#Shorts"
+      ],
+      "posting_recommendation": "Post Immediately",
+      "best_opportunity_reason": ""
+    },
+    {
+      "opportunity_score": 9.2,
+      "event_title": "World Cup live updates: USA keeps pressure on, ext...",
+      "source_links": [
+        "https://www.espn.com/soccer/story/_/id/49096090/2026-fifa-world-cup-live-updates-united-states-vs-australia"
+      ],
+      "what_happened": "null",
+      "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night.",
+      "viral_potential": "Strong short-form angle: headline + stills + voiceover, no match footage needed.",
+      "copyright_risk": "Medium",
+      "copyright_risk_notes": "Avoid match footage unless licensed. Use original graphics, stills, and commentary.",
+      "best_content_angle": "Storytelling",
+      "hooks": [
+        "WORLD CUP DRAMA",
+        "WORLD CUP LIVE UPDATES USA KEEPS PRESSURE",
+        "THIS IS WHY WE WATCH"
+      ],
+      "voiceover_script": "World Cup live updates: USA keeps pressure on, ext.... World Cup live updates: USA keeps pressure on, ext...",
+      "title": "World Cup live updates: USA keeps pressure on, ext...",
+      "caption": "World Cup live updates: USA keeps pressure on, ext...",
+      "hashtags": [
+        "#Soccer",
+        "#Football",
+        "#SoccerNews",
+        "#WorldSoccerView",
+        "#WorldCup",
+        "#FootballStories",
+        "#SoccerTikTok",
+        "#FIFA",
+        "#SportsContent",
+        "#Shorts"
+      ],
+      "posting_recommendation": "Post Immediately",
+      "best_opportunity_reason": ""
+    },
+    {
+      "opportunity_score": 9.0,
+      "event_title": "Canada's Kon\u00e9 stretchered off after hard tackle",
+      "source_links": [
+        "https://www.espn.com/soccer/story/_/id/49112391/canada-ismael-kone-stretchered-hard-tackle"
+      ],
+      "what_happened": "Canada midfielder Isma\u00ebl Kon\u00e9 was stretchered off the field in the second half of the host nation's match against Qatar on Thursday at BC Place in Vancouver.",
+      "why_people_care": "It is a clear, emotional soccer moment that fans can react to without needing full match footage.",
+      "viral_potential": "Strong short-form angle: headline + stills + voiceover, no match footage needed.",
+      "copyright_risk": "Medium",
+      "copyright_risk_notes": "Avoid match footage unless licensed. Use original graphics, stills, and commentary.",
+      "best_content_angle": "Storytelling",
+      "hooks": [
+        "CANADA'S KON\u00c9 STRETCHERED OFF AFTER HARD TACKLE",
+        "FOOTBALL JUST GOT CRAZY",
+        "YOU NEED TO SEE THIS"
+      ],
+      "voiceover_script": "Canada midfielder Isma\u00ebl Kon\u00e9 was stretchered off the field in the second half of the host nation's match against Qatar on Thursday at BC Place in Vancouver",
+      "title": "Canada's Kon\u00e9 stretchered off after hard tackle",
+      "caption": "Canada midfielder Isma\u00ebl Kon\u00e9 was stretchered off the field in the second half of the host nation's match against...",
+      "hashtags": [
+        "#Soccer",
+        "#Football",
+        "#SoccerNews",
+        "#WorldSoccerView",
+        "#Shorts",
+        "#FootballStories",
+        "#SoccerTikTok",
+        "#FIFA",
+        "#SportsContent",
+        "#Shorts"
+      ],
+      "posting_recommendation": "Post Immediately",
+      "best_opportunity_reason": ""
+    },
+    {
+      "opportunity_score": 8.9,
+      "event_title": "Portugal's Dias: Ronaldo criticism 'nothing new'",
+      "source_links": [
+        "https://www.espn.com/soccer/story/_/id/49117341/cristiano-ronaldo-portugal-ruben-dias-world-cup-2026"
+      ],
+      "what_happened": "Portugal defender R\u00faben Dias on Friday branded criticism of teammate Cristiano Ronaldo \"insignificant\" and claimed it has not affected the team's focus.",
+      "why_people_care": "It is a clear, emotional soccer moment that fans can react to without needing full match footage.",
+      "viral_potential": "Strong short-form angle: headline + stills + voiceover, no match footage needed.",
+      "copyright_risk": "Low",
+      "copyright_risk_notes": "Avoid match footage unless licensed. Use original graphics, stills, and commentary.",
+      "best_content_angle": "Breaking News",
+      "hooks": [
+        "RONALDO WORLD CUP MOMENT",
+        "RONALDO SHOWED UP",
+        "THIS RONALDO CLIP"
+      ],
+      "voiceover_script": "Portugal defender R\u00faben Dias on Friday branded criticism of teammate Cristiano Ronaldo \"insignificant\" and claimed it has not affected the team's focus",
+      "title": "Portugal's Dias: Ronaldo criticism 'nothing new'",
+      "caption": "Portugal defender R\u00faben Dias on Friday branded criticism of teammate Cristiano Ronaldo \"insignificant\" and claimed...",
+      "hashtags": [
+        "#Soccer",
+        "#Football",
+        "#SoccerNews",
+        "#WorldSoccerView",
+        "#Ronaldo",
+        "#FootballStories",
+        "#SoccerTikTok",
+        "#FIFA",
+        "#SportsContent",
+        "#Shorts"
+      ],
+      "posting_recommendation": "Post Immediately",
+      "best_opportunity_reason": ""
+    },
+    {
+      "opportunity_score": 8.8,
+      "event_title": "Fifa alters how World Cup tables work - it changes everything",
+      "source_links": [
+        "https://www.bbc.com/sport/football/articles/cn94jrj8d5go?at_medium=RSS&at_campaign=rss"
+      ],
+      "what_happened": "Fifa is using head-to-head records instead of group goal difference as the first tiebreaker for teams who are level on points at the World Cup.",
+      "why_people_care": "Fans are arguing about the call, the fallout, and what it means for the rest of the tournament.",
+      "viral_potential": "Strong short-form angle: headline + stills + voiceover, no match footage needed.",
+      "copyright_risk": "Medium",
+      "copyright_risk_notes": "Avoid match footage unless licensed. Use original graphics, stills, and commentary.",
+      "best_content_angle": "Controversy",
+      "hooks": [
+        "WORLD CUP DRAMA",
+        "FIFA ALTERS HOW WORLD CUP TABLES WORK",
+        "THIS IS WHY WE WATCH"
+      ],
+      "voiceover_script": "Fifa is using head-to-head records instead of group goal difference as the first tiebreaker for teams who are level on points at the World Cup",
+      "title": "Fifa alters how World Cup tables work - it changes everything",
+      "caption": "Fifa is using head-to-head records instead of group goal difference as the first tiebreaker for teams who are level...",
+      "hashtags": [
+        "#Soccer",
+        "#Football",
+        "#SoccerNews",
+        "#WorldSoccerView",
+        "#WorldCup",
+        "#FootballStories",
+        "#SoccerTikTok",
+        "#FIFA",
+        "#SportsContent",
+        "#Shorts"
+      ],
+      "posting_recommendation": "Post Immediately",
+      "best_opportunity_reason": ""
+    },
+    {
+      "opportunity_score": 8.5,
+      "event_title": "England winger Saka unlikely to start against Ghana",
+      "source_links": [
+        "https://www.bbc.com/sport/football/articles/crm0kg22m9jo?at_medium=RSS&at_campaign=rss"
+      ],
+      "what_happened": "England head coach Thomas Tuchel hints that Bukayo Saka is unlikely to be in contention to start against Ghana on Tuesday.",
+      "why_people_care": "It is a clear, emotional soccer moment that fans can react to without needing full match footage.",
+      "viral_potential": "Strong short-form angle: headline + stills + voiceover, no match footage needed.",
+      "copyright_risk": "Medium",
+      "copyright_risk_notes": "Avoid match footage unless licensed. Use original graphics, stills, and commentary.",
+      "best_content_angle": "Storytelling",
+      "hooks": [
+        "SAKA WORLD CUP MOMENT",
+        "SAKA SHOWED UP",
+        "THIS SAKA CLIP"
+      ],
+      "voiceover_script": "England head coach Thomas Tuchel hints that Bukayo Saka is unlikely to be in contention to start against Ghana on Tuesday",
+      "title": "England winger Saka unlikely to start against Ghana",
+      "caption": "England head coach Thomas Tuchel hints that Bukayo Saka is unlikely to be in contention to start against Ghana on...",
+      "hashtags": [
+        "#Soccer",
+        "#Football",
+        "#SoccerNews",
+        "#WorldSoccerView",
+        "#Shorts",
+        "#FootballStories",
+        "#SoccerTikTok",
+        "#FIFA",
+        "#SportsContent",
+        "#Shorts"
+      ],
+      "posting_recommendation": "Post Immediately",
+      "best_opportunity_reason": ""
+    }
+  ],
+  "final_ranking": [
+    {
+      "rank": 1,
+      "event_title": "Korea GK gaffe helps Mexico clinch 1st in Group A",
+      "opportunity_score": 9.6,
+      "posting_recommendation": "Post Immediately"
+    },
+    {
+      "rank": 2,
+      "event_title": "Aguirre relishes Azteca return after Group A win",
+      "opportunity_score": 9.6,
+      "posting_recommendation": "Post Immediately"
+    },
+    {
+      "rank": 3,
+      "event_title": "Pulisic (calf) out of USMNT's clash with Australia...",
+      "opportunity_score": 9.3,
+      "posting_recommendation": "Post Immediately"
+    },
+    {
+      "rank": 4,
+      "event_title": "World Cup live updates: USA keeps pressure on, ext...",
+      "opportunity_score": 9.2,
+      "posting_recommendation": "Post Immediately"
+    },
+    {
+      "rank": 5,
+      "event_title": "Canada's Kon\u00e9 stretchered off after hard tackle",
+      "opportunity_score": 9.0,
+      "posting_recommendation": "Post Immediately"
+    },
+    {
+      "rank": 6,
+      "event_title": "Portugal's Dias: Ronaldo criticism 'nothing new'",
+      "opportunity_score": 8.9,
+      "posting_recommendation": "Post Immediately"
+    },
+    {
+      "rank": 7,
+      "event_title": "Fifa alters how World Cup tables work - it changes everything",
+      "opportunity_score": 8.8,
+      "posting_recommendation": "Post Immediately"
+    },
+    {
+      "rank": 8,
+      "event_title": "England winger Saka unlikely to start against Ghana",
+      "opportunity_score": 8.5,
+      "posting_recommendation": "Post Immediately"
+    }
+  ]
+}

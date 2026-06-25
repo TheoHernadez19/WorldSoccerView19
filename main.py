@@ -217,6 +217,10 @@ def run_scout(args: argparse.Namespace) -> int:
     print(f"Saved {len(stories)} raw ranked stories to {raw_path}")
 
     generator = ContentGenerator()
+    if generator._openai_scout_enabled():
+        print(f"Content scout: OpenAI ({generator.model}, max {generator.max_output_tokens} output tokens)")
+    else:
+        print("Content scout: local templates (no OpenAI tokens — Marco writes scripts at generate time)")
     opportunities = generator.generate(stories, max_opportunities=args.max_opportunities)
     if not opportunities:
         print("No content opportunities generated.")

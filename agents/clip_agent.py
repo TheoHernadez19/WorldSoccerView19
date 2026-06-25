@@ -257,10 +257,12 @@ class Reel:
                     subject.append((score, name))
                 else:
                     issues.append(f"clip score {score:.1f} too low: {name}")
-            elif score >= story_media.min_visual_match_score(entities):
+            elif score >= story_media.min_visual_match_score(
+                entities, is_photo=path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"},
+            ):
                 subject.append((score, name))
             else:
-                issues.append(f"photo score {score:.1f} too low: {name}")
+                issues.append(f"photo score {score:.1f} too low or non-football: {name}")
 
         if rejected and entities.has_subjects():
             subject_label = entities.primary_player or ", ".join(entities.teams[:3])

@@ -68,6 +68,20 @@ class ContentOpportunity:
     best_opportunity_reason: str = ""
 
 
+def _slim_story(story: StorySource, summary_chars: int) -> dict[str, Any]:
+    """Minimal story payload for OpenAI — drops tags/query noise and truncates summaries."""
+
+    summary = (story.summary or "").strip()
+    if len(summary) > summary_chars:
+        summary = summary[: summary_chars - 3].rstrip() + "..."
+    return {
+        "title": story.title,
+        "url": story.url,
+        "summary": summary,
+        "score_hint": round(float(story.score_hint or 0), 1),
+    }
+
+
 class ContentGenerator:
     """Generate Shorts-ready opportunities using OpenAI when configured.
 
@@ -83,6 +97,13 @@ class ContentGenerator:
         self.openai_api_key = openai_api_key or os.getenv("OPENAI_API_KEY")
         self.model = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
         self.timeout_seconds = timeout_seconds
+        self.max_output_tokens = int(os.getenv("OPENAI_MAX_TOKENS", "2400"))
+        self.story_summary_chars = int(os.getenv("OPENAI_STORY_SUMMARY_CHARS", "280"))
+
+    def _openai_scout_enabled(self) -> bool:
+        if not self.openai_api_key:
+            return False
+        return os.getenv("OPENAI_SCOUT", "1").strip().lower() not in {"0", "false", "no", "off"}
 
     def generate(
         self,
@@ -94,8 +115,8 @@ class ContentGenerator:
         if not stories:
             return []
 
-        selected = stories[: max(1, max_opportunities * 2)]
-        if self.openai_api_key:
+        selected = stories[: max(1, max_opportunities)]
+        if self._openai_scout_enabled():
             try:
                 return self._generate_with_openai(selected, max_opportunities)
             except Exception as exc:  # noqa: BLE001 - fallback is intentional.
@@ -114,16 +135,14 @@ class ContentGenerator:
         payload = {
             "model": self.model,
             "temperature": 0.4,
+            "max_tokens": self.max_output_tokens,
             "response_format": {"type": "json_object"},
             "messages": [
                 {
                     "role": "system",
                     "content": (
-                        "You are an elite soccer content scout for World Soccer View. "
-                        "Find viral short-form opportunities that can be transformed "
-                        "through commentary, storytelling, education, analysis, or opinion. "
-                        "Avoid recommending direct reposts of copyrighted match footage. "
-                        "Write like a real soccer creator, not a report bot."
+                        "Soccer Shorts scout for World Soccer View. Return JSON only. "
+                        "Keep every field short. Prefer low-copyright angles."
                     ),
                 },
                 {
@@ -157,34 +176,21 @@ class ContentGenerator:
         return opportunities
 
     def _build_prompt(self, stories: list[StorySource], max_opportunities: int) -> str:
-        story_payload = [asdict(story) for story in stories]
+        story_payload = [_slim_story(story, self.story_summary_chars) for story in stories]
+        angles = ", ".join(sorted(CONTENT_ANGLES))
+        posting = ", ".join(sorted(POSTING_RECOMMENDATIONS))
         return (
-            "Create complete viral soccer short-form content opportunities from these "
-            f"last-24-hours source stories. Return exactly JSON with key 'opportunities' "
-            f"containing up to {max_opportunities} items. Each item must have keys: "
-            "opportunity_score number 1-10, event_title, source_links array, "
-            "what_happened, why_people_care, viral_potential, copyright_risk Low/Medium/High, "
-            "copyright_risk_notes, best_content_angle one of "
-            f"{sorted(CONTENT_ANGLES)}, hooks array of 3 hooks under 10 seconds, "
-            "voiceover_script complete 30 second script optimized for retention, title, "
-            "caption, hashtags array of 10, posting_recommendation one of "
-            f"{sorted(POSTING_RECOMMENDATIONS)}. "
-            "HOOK RULES: each of the 3 hooks must be unique, story-specific, and written "
-            "like a viral YouTube Short (often ALL CAPS, 3-8 words, dramatic). Never use "
-            "generic hooks like 'This soccer story is moving fast' or 'Do not miss this'. "
-            "CAPTION RULES: write like a human posting on YouTube/TikTok — conversational, "
-            "1-2 short sentences, reaction or context. Never end with 'What is your take?' "
-            "or ask generic engagement bait. Never paste the headline alone as the caption. "
-            "SCRIPT RULES: sound like spoken narration, not a report template. "
-            "Never open with 'X is the name on everyone's lips' or any repeated template. "
-            "Each voiceover_script must open differently. "
-            "End every voiceover_script with: Like and subscribe for more short stories with WorldSoccerView. "
-            "Prioritize World Cup emotional stories, "
-            "fights, mistakes, celebrations, underdogs, unusual moments, transfer controversies, "
-            "international soccer, Premier League, Champions League, La Liga, Bundesliga, "
-            "Serie A, and MLS. Prefer low copyright approaches: photos, stats, maps, old clips, "
-            "graphics, and voiceover. Sources:\n"
-            f"{json.dumps(story_payload, ensure_ascii=True, indent=2)}"
+            f"Build up to {max_opportunities} viral soccer Short opportunities. "
+            'Return JSON {"opportunities":[...]}. Each item keys: '
+            "opportunity_score (1-10), event_title, source_links, "
+            "what_happened (max 2 sentences), why_people_care (1 sentence), "
+            f"copyright_risk (Low/Medium/High), best_content_angle ({angles}), "
+            "hooks (3 unique ALL CAPS hooks, 3-8 words), title, "
+            "caption (1-2 sentences, no engagement bait), hashtags (10), "
+            f"posting_recommendation ({posting}). "
+            "Do not include voiceover_script, viral_potential, or copyright_risk_notes. "
+            "Hooks must be story-specific, never generic. Sources:\n"
+            f"{json.dumps(story_payload, ensure_ascii=True, separators=(',', ':'))}"
         )
 
     def _coerce_opportunity(self, item: dict[str, Any]) -> ContentOpportunity:
@@ -205,9 +211,10 @@ class ContentGenerator:
             source_links=_clean_links(item.get("source_links", [])),
             what_happened=str(item.get("what_happened", "")).strip(),
             why_people_care=str(item.get("why_people_care", "")).strip(),
-            viral_potential=str(item.get("viral_potential", "")).strip(),
+            viral_potential=str(item.get("viral_potential", "")).strip() or "Short-form commentary + stills.",
             copyright_risk=copyright_risk,
-            copyright_risk_notes=str(item.get("copyright_risk_notes", "")).strip(),
+            copyright_risk_notes=str(item.get("copyright_risk_notes", "")).strip()
+            or "Use stills and voiceover; avoid broadcast match footage.",
             best_content_angle=angle,
             hooks=hooks[:3],
             voiceover_script=_sanitize_script(

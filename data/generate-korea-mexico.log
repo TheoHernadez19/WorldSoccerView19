@@ -1,0 +1,3 @@
+usage: main.py [-h]
+               {scout,review,generate,write-scripts,upload,publish,profiles,music,assets,dashboard,worker,monitor,check-clips} ...
+main.py: error: unrecognized arguments: --post-id 2026-06-19-1415-utc-01

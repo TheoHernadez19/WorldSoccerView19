@@ -1,0 +1,294 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-25-1539-utc-01",
+      "approved": false,
+      "event_title": "S. Korea could exit WC after 'wrong' Son gamble",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49172230/south-korea-brink-wc-exit-wrong-son-gamble"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "S. Korea could exit WC after 'wrong' Son gamble",
+        "script": "South Korea coach Hong Myung-Bo had jaws dropping when he chose to leave out captain Son Heung-Min from his first XI for Wednesday's Group A decider against South Africa -- the first time since 2010 that Son had not started a World Cup game",
+        "caption": "South Korea coach Hong Myung-Bo had jaws dropping when he chose to leave out captain Son Heung-Min from his first XI...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-25-1539-utc-02",
+      "approved": false,
+      "event_title": "Ochoa cameo seals perfect Mexico group stage",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49171513/guillermo-ochoa-cameo-seals-perfect-mexico-group-stage"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Ochoa cameo seals perfect Mexico group stage",
+        "script": "Goalkeeper Guillermo Ochoa took the field during the 78th minute of Mexico's 3-0 win over Czechia, giving the 40-year-old the chance to appear in his sixth World Cup",
+        "caption": "Goalkeeper Guillermo Ochoa took the field during the 78th minute of Mexico's 3-0 win over Czechia, giving the...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-25-1539-utc-03",
+      "approved": false,
+      "event_title": "What Scotland need to reach World Cup knockouts",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cx23rx038w1o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "What Scotland need to reach World Cup knockouts",
+        "script": "After their 3-0 defeat by Brazil, BBC Sport looks at what Scotland require to reach the knockout phase",
+        "caption": "After their 3-0 defeat by Brazil, BBC Sport looks at what Scotland require to reach the knockout phase",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-25-1539-utc-04",
+      "approved": false,
+      "event_title": "The games that show the flaws in a 48-team World Cup",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.1,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cgev2vdzjvvo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "NOBODY SAW THIS COMING",
+        "title": "The games that show the flaws in a 48-team World Cup",
+        "script": "Two matches in the final round of group games present the chance for two teams to simply play out a draw to qualify",
+        "caption": "Two matches in the final round of group games present the chance for two teams to simply play out a draw to qualify",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-25-1539-utc-05",
+      "approved": false,
+      "event_title": "Pochettino has US believing they can be World Cup winners",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.1,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cvgm9jvemlno?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Pochettino has US believing they can be World Cup winners",
+        "script": "Mauricio Pochettino has united the USA fans and players in a belief that they are capable of winning the World Cup",
+        "caption": "Mauricio Pochettino has united the USA fans and players in a belief that they are capable of winning the World Cup",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-25-1539-utc-06",
+      "approved": false,
+      "event_title": "Pochettino won't 'risk' USMNT players on yellows",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.9,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49169923/pochettino-risk-united-states-players-yellows"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "POCHETTINO WON'T 'RISK' USMNT PLAYERS ON YELLOWS",
+        "title": "Pochettino won't 'risk' USMNT players on yellows",
+        "script": "United States manager Mauricio Pochettino said his four players on yellow cards won't start Thursday's match against T\u00fcrkiye to avoid the possibility of being suspended for the round of 32 match on July 1",
+        "caption": "United States manager Mauricio Pochettino said his four players on yellow cards won't start Thursday's match against...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Shorts",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-25-1539-utc-07",
+      "approved": false,
+      "event_title": "Stay or go home? Tartan Army in limbo as Scotland await fate",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.8,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cjdg05l2jngo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Stay or go home? Tartan Army in limbo as Scotland await fate",
+        "script": "BBC Scotland examines options for the Tartan Army in Miami as Scotland wait to discover if their World Cup adventure will continue or not",
+        "caption": "BBC Scotland examines options for the Tartan Army in Miami as Scotland wait to discover if their World Cup adventure...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-25-1539-utc-08",
+      "approved": false,
+      "event_title": "How brands banned from the World Cup became the story",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.8,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cdejrjpe8w3o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately"
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "How brands banned from the World Cup became the story",
+        "script": "When we try to suppress something, we often make it more visible - and Fifa is living that in real time with its sponsors",
+        "caption": "When we try to suppress something, we often make it more visible - and Fifa is living that in real time with its...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}
