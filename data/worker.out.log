@@ -1208,3 +1208,30 @@ Report: reports/2026-06-25-1651-utc-soccer-content-opportunities.md
 World Soccer View scouting run: 2026-06-25-2242-utc
 [2026-06-25 22:42:54 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Max retries exceeded with url: /api/v2/doc/doc?query=%28soccer+OR+football%29+%2824+OR+celebration+OR+controversy+OR+cup+OR+emotional+OR+fifa+OR+mistake+OR+soccer+OR+underdog+OR+world%29&mode=artlist&format=json&timespan=1d&maxrecords=8&sort=hybridrel (Caused by NameResolutionError("HTTPSConnection(host='api.gdeltproject.org', port=443): Failed to resolve 'api.gdeltproject.org' ([Errno 8] nodename nor servname provided, or not known)"))
 [2026-06-25 23:19:16 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-25-2319-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 1 non-soccer (e.g. cricket) stories.
+Saved 23 raw ranked stories to data/raw/2026-06-25-2319-utc-ranked-source-stories.json
+Content scout: local templates (no OpenAI tokens — Marco writes scripts at generate time)
+Generated content opportunities:
+1. Ecuador stun Germany to reach knockouts (9.6/10) - Post Immediately [REACHES YOU]
+2. Ecuador stun Germany to qualify for knockout stages (9.5/10) - Post Immediately [REACHES YOU]
+3. Ecuador shock Germany, seal spot in WC knockouts (9.5/10) - Post Immediately [REACHES YOU]
+4. FIFA: Rainbow flags allowed at Egypt-Iran match (9.3/10) - Post Immediately [REACHES YOU]
+5. What Scotland need to reach World Cup knockouts (9.2/10) - Post Immediately [REACHES YOU]
+6. What each team need to reach World Cup knockouts (9.1/10) - Post Immediately [REACHES YOU]
+7. Spain's Williams: I'm ready to start vs. Uruguay (9.1/10) - Post Immediately [REACHES YOU]
+8. Netherlands double lead over Tunisia early on with Japan-Sweden level LIVE! (8.6/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-25-2319-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-25-2319-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-25-2319-utc-buffer-approval-template.json
+
+Report: reports/2026-06-25-2319-utc-soccer-content-opportunities.md
+[2026-06-25 23:20:04 utc] Scout finished (exit 0).
+[2026-06-25 23:20:04 utc] Auto-approved 0 post(s) in 2026-06-25-2319-utc-buffer-approval-template.json.
+[2026-06-25 23:20:04 utc] 2026-06-25-1651-utc-buffer-approval-template.json: 1 approved + unpublished post(s).
+[2026-06-25 23:20:04 utc]   generating videos...
