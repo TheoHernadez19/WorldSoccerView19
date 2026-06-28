@@ -2066,3 +2066,45 @@ Report: reports/2026-06-27-1107-utc-soccer-content-opportunities.md
 [2026-06-27 11:07:47 utc] 2026-06-27-1107-utc-buffer-approval-template.json: preparing 2026-06-27-1107-utc-01 for publish (score 9.6).
 [2026-06-27 11:07:47 utc]   generating video for 2026-06-27-1107-utc-01 (timeout 900s)...
 [2026-06-28 19:33:42 utc]   generate timed out for 2026-06-27-1107-utc-01 after 900s
+[2026-06-28 19:34:42 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-28-1934-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 5 non-soccer (e.g. cricket) stories.
+Saved 19 raw ranked stories to data/raw/2026-06-28-1934-utc-ranked-source-stories.json
+Content scout: local templates (no OpenAI tokens — Marco writes scripts at generate time)
+Generated content opportunities:
+1. England labour past Panama to qualify for last 32 as group winners (9.5/10) - Post Immediately [REACHES YOU]
+2. Sportsbooks sweat U.S. run entering knockouts (9.5/10) - Post Immediately [REACHES YOU]
+3. Uruguay, Utd's Ugarte suffers knee ligament injury... (9.5/10) - Post Immediately [REACHES YOU]
+4. Messi nets again, Argentina earn third WC win (9.5/10) - Post Immediately [REACHES YOU]
+5. Algeria and Austria's dramatic draw sends Iran out... (9.5/10) - Post Immediately [REACHES YOU]
+6. France the team to beat? Chris Sutton predicts World Cup's last-32 matches (9.4/10) - Post Immediately [REACHES YOU]
+7. World Cup Daily LIVE: Canada, South Africa kick of... (9.4/10) - Post Immediately [REACHES YOU]
+8. Are Iran the unluckiest side in World Cup history? (9.3/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-28-1934-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-28-1934-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-28-1934-utc-buffer-approval-template.json
+
+Report: reports/2026-06-28-1934-utc-soccer-content-opportunities.md
+[2026-06-28 19:34:52 utc] Scout finished (exit 0).
+[2026-06-28 19:34:52 utc]   auto-approved 2026-06-28-1934-utc-01 (score 9.5, risk low)
+[2026-06-28 19:34:52 utc]   auto-approved 2026-06-28-1934-utc-02 (score 9.5, risk medium)
+[2026-06-28 19:34:52 utc]   auto-approved 2026-06-28-1934-utc-03 (score 9.5, risk low)
+[2026-06-28 19:34:52 utc]   auto-approved 2026-06-28-1934-utc-04 (score 9.5, risk low)
+[2026-06-28 19:34:52 utc]   auto-approved 2026-06-28-1934-utc-05 (score 9.5, risk medium)
+[2026-06-28 19:34:52 utc]   auto-approved 2026-06-28-1934-utc-06 (score 9.4, risk medium)
+[2026-06-28 19:34:52 utc]   auto-approved 2026-06-28-1934-utc-07 (score 9.4, risk medium)
+[2026-06-28 19:34:52 utc]   auto-approved 2026-06-28-1934-utc-08 (score 9.3, risk medium)
+[2026-06-28 19:34:52 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 19:34:52 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 19:34:52 utc] Auto-approved 8 post(s) across latest approval file(s).
+[2026-06-28 19:34:52 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 19:34:52 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 19:34:52 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 19:34:52 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 19:34:52 utc] 2026-06-26-0158-utc-buffer-approval-template.json: preparing 2026-06-26-0158-utc-01 for publish (score 9.6).
+[2026-06-28 19:34:52 utc]   generating video for 2026-06-26-0158-utc-01 (timeout 900s)...
