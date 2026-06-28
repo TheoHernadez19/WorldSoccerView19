@@ -7,9 +7,15 @@
     <key>ProgramArguments</key>
     <array>
         <string>/bin/zsh</string>
-        <string>-lc</string>
-        <string>cd /Users/chasescherer/Documents/GitHub/WorldSoccerView19 &amp;&amp; exec python3 main.py worker</string>
+        <string>/Users/chasescherer/Documents/GitHub/WorldSoccerView19/scripts/start-worker.sh</string>
     </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
     <key>WorkingDirectory</key>
     <string>/Users/chasescherer/Documents/GitHub/WorldSoccerView19</string>
     <key>RunAtLoad</key>

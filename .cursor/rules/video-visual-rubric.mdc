@@ -1,26 +1,36 @@
 ---
-description: Video generation standards — script-matched visuals, variety, and duration
-globs: video_generator.py,story_media.py,agents/clip_agent.py,agents/script_agent.py,wikimedia_fetcher.py
-alwaysApply: false
+description: Every short requires 1 video + 4 script-matched visuals tied to story subjects
+alwaysApply: true
 ---
 
 # Video Visual Rubric (every generated short)
 
-## Script-first media
-- Every photo/clip must match the **narration script** subjects (players, teams, event), not just the headline.
+## Hard requirements
+- **At least 1 video clip** — subject-matched footage (player, team, or event in the narration).
+- **Exactly 4 unique photos/stills** — all script-matched; no duplicate underlying files.
+- **Every visual must pertain to the short** — match the narration script (players, teams, event), not just the headline.
 - Block wrong players/teams, non-football sports, gym/weightlifting, and generic unrelated stock.
 
-## Visual variety (required)
-- **Minimum 3 unique photos**, target **4 unique photos** per video.
-- **1–2 video clips** when subject-matched footage exists (Wikimedia, Archive, Pexels, Getty).
-- Never repeat the same photo until all unique photos in the pool have been shown once.
-- Interleave video beats among photo beats; do not loop the same clip every other beat.
-- Top-up from Wikimedia/Archive when cache is below target before rendering.
+## Subject-matched media (country / player / team)
+- **USA story** → USA players, coach, national team footage, or **USA flag** (`flag-us.png`).
+- **Argentina / Messi story** → Messi, Argentina team, or **Argentina flag** (`flag-ar.png`).
+- **Two-team matchups** (e.g. Turkey vs USA) → visuals must cover **each team** (flag, players, or national team media).
+- **Anonymous Pexels** (`soccer-player-close-up`, generic training clips) are **never valid alone** — reject unless filename/path names the story player or team.
+- Auto-fetch **country flags** via Wikimedia top-up when photos/videos are below target.
+
+## No duplicate publishes
+- Same story (title + source URL) must **not publish twice** across scout batches — worker dedupes by story fingerprint.
+
+## Beat assignment
+- Show all 4 unique photos before any repeat.
+- Include 1–2 video beats when clips exist; do not loop the same clip every other beat.
+- Top-up from Wikimedia/Archive when below 4 photos or 1 video before rendering.
 
 ## Duration and narration
 - Output is exactly **30.0 seconds**.
-- Narration uses **complete sentences** — no mid-sentence cutoffs; trim on sentence boundaries.
+- Narration uses **complete sentences** — no mid-sentence cutoffs.
 
 ## Validation
-- `.clips.json` manifest should list 3–4 distinct photos and 0–2 videos, all `subject_matched: true`.
-- Reject generation if fewer than 3 unique script-matched visuals are available.
+- `.clips.json` must list **4 photos + ≥1 video**, all `subject_matched: true`.
+- `subject_coverage_issues()` must pass — each script team/player represented by flag, player, coach, or team media.
+- Reel / worker reject generation if the rubric is not met.

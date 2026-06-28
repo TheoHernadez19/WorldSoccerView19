@@ -26,7 +26,8 @@ def photo_fingerprint(path: Path | str) -> str:
     return str(Path(path).resolve())
 
 
-MIN_UNIQUE_PHOTOS = 3
+MIN_UNIQUE_PHOTOS = 4
+MIN_UNIQUE_VIDEOS = 1
 TARGET_UNIQUE_PHOTOS = 4
 TARGET_UNIQUE_VIDEOS = 2
 VIDEO_EXTS = {".mp4", ".mov", ".webm", ".mkv", ".m4v", ".ogv"}
@@ -82,6 +83,180 @@ def count_unique_visuals(
 ) -> tuple[int, int]:
     videos, photos = prepare_subject_visuals(paths, entities, script=script, min_photos=999, max_videos=99)
     return len(videos), len(photos)
+
+
+def visual_rubric_issues(
+    paths: list[Path],
+    entities: "StoryEntities",
+    *,
+    script: str = "",
+) -> list[str]:
+    """Return rubric violations: need 4 unique photos + 1 video, all script-matched."""
+
+    script = str(script or "")
+    matched = filter_story_visuals(paths, entities, script=script)
+    vcount, pcount = count_unique_visuals(matched, entities, script=script)
+    issues: list[str] = []
+    if pcount < MIN_UNIQUE_PHOTOS:
+        issues.append(
+            f"need {MIN_UNIQUE_PHOTOS} unique script-matched photos, have {pcount}"
+        )
+    if vcount < MIN_UNIQUE_VIDEOS:
+        issues.append(
+            f"need {MIN_UNIQUE_VIDEOS} script-matched video clip(s), have {vcount}"
+        )
+    return issues
+
+
+def visuals_meet_rubric(
+    paths: list[Path],
+    entities: "StoryEntities",
+    *,
+    script: str = "",
+) -> bool:
+    return not visual_rubric_issues(paths, entities, script=script)
+
+
+def validate_post_clips(
+    clips_path: Path | str,
+    post: dict,
+    *,
+    spec: dict | None = None,
+) -> list[str]:
+    """Validate a generated clips manifest for rubric + football relevance."""
+
+    import json
+
+    import approval as ap
+
+    path = Path(clips_path)
+    if not path.exists():
+        return [f"missing clips manifest: {path.name}"]
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        return [f"invalid clips manifest: {exc}"]
+
+    if spec is None:
+        spec = ap.post_to_video_spec(post)
+    entities = entities_from_spec(spec)
+    script = str(ap.public_field(post, "script", "") or "")
+
+    visual_paths = [
+        Path(item["path"])
+        for item in manifest.get("visuals", [])
+        if item.get("path")
+    ]
+    if not visual_paths:
+        return ["no visuals in clips manifest"]
+
+    issues = list(visual_rubric_issues(visual_paths, entities, script=script))
+    issues.extend(subject_coverage_issues(visual_paths, entities, script=script))
+    for visual in visual_paths:
+        text = _path_subject_tokens(visual)
+        if is_non_football_visual(text):
+            issues.append(f"non-football visual: {visual.name}")
+        elif not is_story_visual(visual, entities, script=script):
+            issues.append(f"off-script visual: {visual.name}")
+    return issues
+
+
+def subject_coverage_issues(
+    paths: list[Path],
+    entities: "StoryEntities",
+    *,
+    script: str = "",
+) -> list[str]:
+    """Ensure each story subject (player/team) appears via flag, player, coach, or team media."""
+
+    script = str(script or "")
+    matched = filter_story_visuals(paths, entities, script=script)
+    if not matched:
+        return []
+
+    issues: list[str] = []
+    script_l = script.lower()
+
+    script_teams = [
+        t for t in entities.teams
+        if any(alias in script_l for alias in team_aliases(t))
+    ] or list(entities.teams)
+
+    script_players = [
+        p for p in entities.players
+        if p.split()[-1].lower() in script_l or p.lower() in script_l
+    ]
+    if entities.primary_player and entities.primary_player not in script_players:
+        if (
+            entities.primary_player.split()[-1].lower() in script_l
+            or entities.primary_player.lower() in script_l
+        ):
+            script_players.insert(0, entities.primary_player)
+
+    for team in script_teams[:3]:
+        team_entities = StoryEntities(teams=[team], event_context=entities.event_context)
+        covered = any(
+            _is_story_flag_path(path, team_entities)
+            or text_matches_team(_path_subject_tokens(path), team_entities)
+            for path in matched
+        )
+        if not covered:
+            issues.append(
+                f"need visual for {team} (flag, players, coach, or national team)"
+            )
+
+    for player in script_players[:2]:
+        country = PLAYER_COUNTRIES.get(player, "")
+        player_entities = StoryEntities(
+            players=[player],
+            teams=[country] if country else [],
+            primary_player=player,
+        )
+        covered = any(
+            text_matches_player(_path_subject_tokens(path), player_entities)
+            or (
+                country
+                and (
+                    _is_story_flag_path(path, StoryEntities(teams=[country]))
+                    or text_matches_team(
+                        _path_subject_tokens(path), StoryEntities(teams=[country])
+                    )
+                )
+            )
+            for path in matched
+        )
+        if not covered:
+            label = f"{player}" + (f" / {country} flag" if country else "")
+            issues.append(f"need visual for {label}")
+
+    return issues
+
+
+def ensure_story_flags(entities: "StoryEntities", images_dir: Path) -> list[Path]:
+    """Download national flags for story teams and player countries."""
+
+    try:
+        import wikimedia_fetcher
+    except ImportError:
+        return []
+
+    images_dir.mkdir(parents=True, exist_ok=True)
+    teams: list[str] = list(entities.teams)
+    if entities.primary_player:
+        country = PLAYER_COUNTRIES.get(entities.primary_player, "")
+        if country and country not in teams:
+            teams.append(country)
+    for player in entities.players:
+        country = PLAYER_COUNTRIES.get(player, "")
+        if country and country not in teams:
+            teams.append(country)
+
+    flags: list[Path] = []
+    for team in teams[:4]:
+        flag = wikimedia_fetcher._fetch_flag(team, images_dir)  # noqa: SLF001
+        if flag and flag not in flags:
+            flags.append(flag)
+    return flags
 
 
 def dedupe_unique_photos(photos: list[Path]) -> list[Path]:
@@ -222,7 +397,17 @@ _SKIP_PERSON_WORDS = frozenset({
     "world", "cup", "fifa", "president", "trump", "american", "united", "states",
     "world cup", "group", "match", "final", "league", "coach", "manager", "team",
     "power", "rankings", "brand", "nike", "adidas", "post", "today", "breaking",
+    "los", "angeles", "london", "paris", "miami", "dallas", "stadium", "sofi",
 })
+
+_CITY_NAME_PREFIXES = (
+    "los ",
+    "san ",
+    "new ",
+    "las ",
+    "saint ",
+    "st ",
+)
 
 _USA_PATTERNS = (
     r"\bunited states\b",
@@ -266,6 +451,8 @@ def _extract_script_players(blob: str) -> list[str]:
             continue
         name = f"{first} {last}"
         name_l = name.lower()
+        if any(name_l.startswith(prefix) for prefix in _CITY_NAME_PREFIXES):
+            continue
         if any(re.search(rf"\b{re.escape(token)}\b", name_l) for token in _SORTED_TEAMS):
             continue
         if name not in found:
@@ -414,6 +601,20 @@ def _attach_player_countries(entities: StoryEntities) -> None:
             _add_team(entities.teams, country)
 
 
+def _sanitize_primary_player(entities: StoryEntities) -> None:
+    """Drop city/venue false positives when the story is team-focused."""
+
+    player = (entities.primary_player or "").strip()
+    if not player:
+        return
+    known = set(PLAYER_NAMES.values()) | set(PLAYER_COUNTRIES.keys())
+    if player in known:
+        return
+    if entities.teams:
+        entities.primary_player = ""
+        entities.players = [name for name in entities.players if name != player]
+
+
 def extract_media_entities(
     *,
     script: str = "",
@@ -461,6 +662,7 @@ def extract_media_entities(
         if not core.primary_player and core.players:
             core.primary_player = core.players[0]
 
+    _sanitize_primary_player(core)
     return core
 
 
@@ -615,6 +817,7 @@ _NON_FOOTBALL_VISUAL_MARKERS = (
     "basketball", "nba", "wnba", "slam dunk", "baseball", "mlb", "home run",
     "cricket", "wicket", "batsman", "bowler", "ipl", "rugby", "scrum",
     "tennis", "wimbledon", "atp", "golf", "pga", "nhl", "hockey puck",
+    " ice hockey", "ice hockey", " hockey ", "hockey game", "stanley cup",
     "volleyball", "handball", "swimming", "diving", "gymnast", "track and field",
     "marathon", "cycling", "tour de france", "formula 1", " nascar", "motogp",
     "ufc", " mma", "wrestling", "boxing match", "title fight", "darts", "snooker",
@@ -989,6 +1192,18 @@ _GENERIC_STOCK_MARKERS = (
     "goalkeeper-save",
     "football-trophy",
     "soccer-player-close-up",  # generic stock, not a named player
+    "football-player-close",
+    "soccer-player-training",
+    "football-training",
+)
+
+# Anonymous Pexels — never valid alone for a named player/team story.
+_ANONYMOUS_PEXELS_MARKERS = _GENERIC_STOCK_MARKERS + (
+    "soccer-player",
+    "football-player",
+    "player-close-up",
+    "warm-up-football",
+    "football-match-generic",
 )
 
 # Cached downloads that must never appear in a short (unrelated / non-football / news dumps).
@@ -1002,6 +1217,7 @@ _REJECT_PATH_MARKERS = (
     "bench-press", "deadlift", "strongman", "bodybuilder", "gym-", "-gym",
     "workout", "basketball", "volleyball", "baseball", "cricket", "rugby",
     "wrestling", "wrestler", "tennis", "golf", "nfl-", "nba-", "nhl-",
+    "hockey", "ice-hockey", "ice_hockey",
     "marathon", "triathlon", "gymnast", "swimming", "diving", "skiing",
     "motocross", "nascar", "olympic-weight", "clean-and-jerk",
 )
@@ -1261,6 +1477,9 @@ def is_story_visual(
     if _is_story_flag_path(p, entities):
         return True
 
+    if _is_anonymous_pexels(p) and not _visual_matches_subject(p, entities):
+        return False
+
     if script and not path_matches_script(path_text, entities, script):
         return False
 
@@ -1387,6 +1606,37 @@ def _is_rejected_path(path: Path | str) -> bool:
     return any(marker in name for marker in _REJECT_PATH_MARKERS)
 
 
+def _is_anonymous_pexels(path: Path | str) -> bool:
+    name = Path(path).name.lower()
+    if "pexels-" not in name:
+        return False
+    return any(marker in name for marker in _ANONYMOUS_PEXELS_MARKERS)
+
+
+def _visual_matches_subject(path: Path | str, entities: StoryEntities) -> bool:
+    """True when path shows a story player, team, coach mention, or national flag."""
+
+    p = Path(path)
+    if _is_story_flag_path(p, entities):
+        return True
+    text = _path_subject_tokens(p)
+    if entities.primary_player and text_matches_player(text, entities):
+        return True
+    if entities.teams and text_matches_team(text, entities):
+        return True
+    for player in entities.players:
+        if text_matches_player(text, StoryEntities(players=[player], primary_player=player)):
+            return True
+        country = PLAYER_COUNTRIES.get(player, "")
+        if country and text_matches_team(text, StoryEntities(teams=[country])):
+            return True
+    if entities.primary_player:
+        country = PLAYER_COUNTRIES.get(entities.primary_player, "")
+        if country and text_matches_team(text, StoryEntities(teams=[country])):
+            return True
+    return False
+
+
 def _is_stadium_broll(path: Path | str) -> bool:
     name = Path(path).name.lower()
     return "pexels-" in name and any(marker in name for marker in _STADIUM_BROLL_MARKERS)
@@ -1415,7 +1665,9 @@ def _is_generic_stock(path: Path | str, entities: StoryEntities, *, script: str 
     if _is_stadium_broll(path):
         return False
     if entities.team_focused() or entities.player_focused():
-        return not path_matches_story(path, entities, script=script, min_score=0.5)
+        if _is_anonymous_pexels(path) and not _visual_matches_subject(path, entities):
+            return True
+        return not path_matches_story(path, entities, script=script, min_score=1.25)
     return any(marker in name for marker in _GENERIC_STOCK_MARKERS)
 
 

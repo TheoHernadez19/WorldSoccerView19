@@ -75,6 +75,8 @@ COUNTRY_CODES: dict[str, str] = {
     "switzerland": "ch",
     "tunisia": "tn",
     "turkey": "tr",
+    "türkiye": "tr",
+    "turkiye": "tr",
     "usa": "us",
     "united states": "us",
     "uruguay": "uy",

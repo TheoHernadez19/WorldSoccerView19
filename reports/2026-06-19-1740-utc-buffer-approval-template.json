@@ -4,7 +4,7 @@
   "posts": [
     {
       "id": "2026-06-19-1740-utc-01",
-      "approved": false,
+      "approved": true,
       "event_title": "Korea GK gaffe helps Mexico clinch 1st in Group A",
       "profile_ids": [],
       "review_metadata": {
@@ -36,11 +36,13 @@
         "video_path": "videos/2026-06-19-1740-utc-01.mp4",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-26T14:28:37.035092+00:00"
     },
     {
       "id": "2026-06-19-1740-utc-02",
-      "approved": false,
+      "approved": true,
       "event_title": "Aguirre relishes Azteca return after Group A win",
       "profile_ids": [],
       "review_metadata": {
@@ -72,11 +74,13 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "media_rejected_at": "2026-06-26T14:42:21.555391+00:00",
+      "media_reject_reason": "need 4 unique script-matched photos, have 2; need 1 script-matched video clip(s), have 0"
     },
     {
       "id": "2026-06-19-1740-utc-03",
-      "approved": false,
+      "approved": true,
       "event_title": "Opposition scouting: How the USMNT can counter Aus...",
       "profile_ids": [],
       "review_metadata": {
@@ -104,16 +108,18 @@
           "#SportsContent",
           "#Shorts"
         ],
-        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-03.mp4",
-        "video_path": "videos/2026-06-19-1740-utc-03.mp4",
+        "video_url": "",
+        "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": "",
         "captions": []
-      }
+      },
+      "media_rejected_at": "2026-06-26T16:36:09.737479+00:00",
+      "media_reject_reason": "missing clips manifest: 2026-06-19-1740-utc-03.clips.json"
     },
     {
       "id": "2026-06-19-1740-utc-04",
-      "approved": false,
+      "approved": true,
       "event_title": "Stick or twist? Rashford and Guehi are Tuchel's big dilemmas",
       "profile_ids": [],
       "review_metadata": {
@@ -149,7 +155,7 @@
     },
     {
       "id": "2026-06-19-1740-utc-05",
-      "approved": false,
+      "approved": true,
       "event_title": "World Cup news: Canada's Kone releases statement after broken leg",
       "profile_ids": [],
       "review_metadata": {
@@ -177,16 +183,18 @@
           "#SportsContent",
           "#Shorts"
         ],
-        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-05.mp4",
-        "video_path": "videos/2026-06-19-1740-utc-05.mp4",
+        "video_url": "",
+        "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": "",
         "captions": []
-      }
+      },
+      "media_rejected_at": "2026-06-26T16:36:09.767679+00:00",
+      "media_reject_reason": "missing clips manifest: 2026-06-19-1740-utc-05.clips.json"
     },
     {
       "id": "2026-06-19-1740-utc-06",
-      "approved": false,
+      "approved": true,
       "event_title": "Canada's Kon\u00e9 stretchered off after hard tackle",
       "profile_ids": [],
       "review_metadata": {
@@ -214,15 +222,17 @@
           "#SportsContent",
           "#Shorts"
         ],
-        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-06.mp4",
-        "video_path": "videos/2026-06-19-1740-utc-06.mp4",
+        "video_url": "",
+        "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "media_rejected_at": "2026-06-26T16:36:09.770047+00:00",
+      "media_reject_reason": "missing clips manifest: 2026-06-19-1740-utc-06.clips.json"
     },
     {
       "id": "2026-06-19-1740-utc-07",
-      "approved": false,
+      "approved": true,
       "event_title": "Messi's family confirm father has health issue",
       "profile_ids": [],
       "review_metadata": {
@@ -286,11 +296,13 @@
           "#SportsContent",
           "#Shorts"
         ],
-        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-19-1740-utc-08.mp4",
-        "video_path": "videos/2026-06-19-1740-utc-08.mp4",
+        "video_url": "",
+        "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "media_rejected_at": "2026-06-26T16:36:09.777489+00:00",
+      "media_reject_reason": "need 4 unique script-matched photos, have 1; need 1 script-matched video clip(s), have 0"
     }
   ]
 }

@@ -36,11 +36,13 @@
         "video_path": "videos/2026-06-25-1539-utc-01.mp4",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-25T23:24:59.452076+00:00"
     },
     {
       "id": "2026-06-25-1539-utc-02",
-      "approved": false,
+      "approved": true,
       "event_title": "Ochoa cameo seals perfect Mexico group stage",
       "profile_ids": [],
       "review_metadata": {
@@ -76,7 +78,7 @@
     },
     {
       "id": "2026-06-25-1539-utc-03",
-      "approved": false,
+      "approved": true,
       "event_title": "What Scotland need to reach World Cup knockouts",
       "profile_ids": [],
       "review_metadata": {
@@ -108,11 +110,15 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.659403+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "9ff935f810a1a0a9"
     },
     {
       "id": "2026-06-25-1539-utc-04",
-      "approved": false,
+      "approved": true,
       "event_title": "The games that show the flaws in a 48-team World Cup",
       "profile_ids": [],
       "review_metadata": {
@@ -144,11 +150,15 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.666602+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "5b83678b01a66fcf"
     },
     {
       "id": "2026-06-25-1539-utc-05",
-      "approved": false,
+      "approved": true,
       "event_title": "Pochettino has US believing they can be World Cup winners",
       "profile_ids": [],
       "review_metadata": {
@@ -184,7 +194,7 @@
     },
     {
       "id": "2026-06-25-1539-utc-06",
-      "approved": false,
+      "approved": true,
       "event_title": "Pochettino won't 'risk' USMNT players on yellows",
       "profile_ids": [],
       "review_metadata": {
@@ -216,11 +226,15 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.670473+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "f79114f604ded783"
     },
     {
       "id": "2026-06-25-1539-utc-07",
-      "approved": false,
+      "approved": true,
       "event_title": "Stay or go home? Tartan Army in limbo as Scotland await fate",
       "profile_ids": [],
       "review_metadata": {
@@ -252,11 +266,15 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.672862+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "428d147b02d5819f"
     },
     {
       "id": "2026-06-25-1539-utc-08",
-      "approved": false,
+      "approved": true,
       "event_title": "How brands banned from the World Cup became the story",
       "profile_ids": [],
       "review_metadata": {

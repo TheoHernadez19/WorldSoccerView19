@@ -1,0 +1,338 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-26-1636-utc-01",
+      "approved": true,
+      "event_title": "Start Rashford? Bring O'Reilly back? Pick your England XI to face Panama",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/crm0xrg8j4ro?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Who should start for England against Panama in their final World Cup group game? It's time to put yourself in Thomas Tuchel's shoes.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Start Rashford? Bring O'Reilly back? Pick your England XI to face Panama",
+        "script": "Who should start for England against Panama in their final World Cup group game? It's time to put yourself in Thomas Tuchel's shoes",
+        "caption": "Who should start for England against Panama in their final World Cup group game?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.615870+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "c1eb57e879e9b39b"
+    },
+    {
+      "id": "2026-06-26-1636-utc-02",
+      "approved": true,
+      "event_title": "Where has it gone wrong for Bielsa's struggling Uruguay?",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/ce95d89x5meo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "With Uruguay possibly on the brink of elimination from the 2026 World Cup, BBC Sport looks at what has gone wrong for them under colourful coach Marcelo Bielsa.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Where has it gone wrong for Bielsa's struggling Uruguay?",
+        "script": "With Uruguay possibly on the brink of elimination from the 2026 World Cup, BBC Sport looks at what has gone wrong for them under colourful coach Marcelo Bielsa",
+        "caption": "With Uruguay possibly on the brink of elimination from the 2026 World Cup, BBC Sport looks at what has gone wrong...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.617060+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "e9ada3ca982dce30"
+    },
+    {
+      "id": "2026-06-26-1636-utc-03",
+      "approved": true,
+      "event_title": "USMNT to face Bosnia in World Cup round of 32",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49181937/usa-bosnia-herzegovina-world-cup-round-32-knockout"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "The USMNT's opponent for the first World Cup knockout round has been confirmed, with Bosnia-Herzegovina lying in wait for the co-hosts in Santa Clara, California, on Wednesday.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "USMNT to face Bosnia in World Cup round of 32",
+        "script": "The USMNT's opponent for the first World Cup knockout round has been confirmed, with Bosnia-Herzegovina lying in wait for the co-hosts in Santa Clara, California, on Wednesday",
+        "caption": "The USMNT's opponent for the first World Cup knockout round has been confirmed, with Bosnia-Herzegovina lying in...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.617609+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "f5c4a4f7199a66ee"
+    },
+    {
+      "id": "2026-06-26-1636-utc-04",
+      "approved": true,
+      "event_title": "From 42% to 5.26% - how Scotland's World Cup hopes are fading",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cx23rx038w1o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Defeat against Brazil left Scotland in a precarious position, but little has gone their way since either.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "From 42% to 5.26% - how Scotland's World Cup hopes are fading",
+        "script": "Defeat against Brazil left Scotland in a precarious position, but little has gone their way since either",
+        "caption": "Defeat against Brazil left Scotland in a precarious position, but little has gone their way since either",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-26-1636-utc-05",
+      "approved": true,
+      "event_title": "Pulisic subs on as T\u00fcrkiye beats U.S. on last kick...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49179213/christian-pulisic-subs-us-loses-turkiye-last-kick"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "After starting the World Cup with two performances full of incredible verve and vibrancy, the United States finished its group stage with a showing that was erratic and inconsistent in a match that had little meaning.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Pulisic subs on as T\u00fcrkiye beats U.S. on last kick...",
+        "script": "After starting the World Cup with two performances full of incredible verve and vibrancy, the United States finished its group stage with a showing that was erratic and inconsistent in a match that had little meaning",
+        "caption": "After starting the World Cup with two performances full of incredible verve and vibrancy, the United States finished...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.642543+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "dd7dfc523e4a10eb"
+    },
+    {
+      "id": "2026-06-26-1636-utc-06",
+      "approved": true,
+      "event_title": "Ecuador declares win over Germany public holiday",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49184727/ecuador-declares-public-holiday-celebration-win-germany"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Ecuador president Daniel Noboa declared Friday a public holiday in the country following the national team's come-from-behind win against Germany at the World Cup.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Ecuador declares win over Germany public holiday",
+        "script": "Ecuador president Daniel Noboa declared Friday a public holiday in the country following the national team's come-from-behind win against Germany at the World Cup",
+        "caption": "Ecuador president Daniel Noboa declared Friday a public holiday in the country following the national team's...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.643344+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "12cd9f730312f090"
+    },
+    {
+      "id": "2026-06-26-1636-utc-07",
+      "approved": true,
+      "event_title": "Why has Trump stayed away from the World Cup?",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.1,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/c0myxevn3emo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Why has Donald Trump stayed away from the World Cup? And will he appear before the final?",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Why has Trump stayed away from the World Cup?",
+        "script": "Why has Donald Trump stayed away from the World Cup? And will he appear before the final?",
+        "caption": "Why has Donald Trump stayed away from the World Cup?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.664563+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "22c5e69eca9f7a81"
+    },
+    {
+      "id": "2026-06-26-1636-utc-08",
+      "approved": true,
+      "event_title": "Why there's more to Spain than Lamine Yamal - Azpilicueta",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.9,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cg531yd0ddpo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Former Spain captain Cesar Azpilicueta explains why La Roja head coach Luis de la Fuente has the team and squad he needs for success in the next month.",
+        "why_people_care": "Yamal doing something historic or decisive is exactly the kind of moment short-form soccer thrives on."
+      },
+      "public_content": {
+        "hook": "YAMAL WORLD CUP MOMENT",
+        "title": "Why there's more to Spain than Lamine Yamal - Azpilicueta",
+        "script": "Former Spain captain Cesar Azpilicueta explains why La Roja head coach Luis de la Fuente has the team and squad he needs for success in the next month",
+        "caption": "Former Spain captain Cesar Azpilicueta explains why La Roja head coach Luis de la Fuente has the team and squad he...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Shorts",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.668413+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "9249233121aff9c0"
+    }
+  ]
+}

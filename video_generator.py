@@ -655,8 +655,8 @@ def _top_up_story_visuals(
 
     merged = list(dict.fromkeys(media))
     vcount, pcount = story_media.count_unique_visuals(merged, entities, script=script)
-    need_photos = max(0, story_media.TARGET_UNIQUE_PHOTOS - pcount)
-    need_videos = max(0, story_media.TARGET_UNIQUE_VIDEOS - vcount)
+    need_photos = max(0, story_media.MIN_UNIQUE_PHOTOS - pcount)
+    need_videos = max(0, story_media.MIN_UNIQUE_VIDEOS - vcount)
     if need_photos <= 0 and need_videos <= 0:
         return merged, ""
 
@@ -664,20 +664,20 @@ def _top_up_story_visuals(
         event_queries = story_media.build_script_media_queries(entities, script)
 
     notes: list[str] = []
+    clips_dir = Path(assets_dir) / "clips"
+    images_dir = Path(assets_dir) / "images"
+    clips_dir.mkdir(parents=True, exist_ok=True)
+    images_dir.mkdir(parents=True, exist_ok=True)
     try:
         import wikimedia_fetcher
 
-        clips_dir = Path(assets_dir) / "clips"
-        images_dir = Path(assets_dir) / "images"
-        clips_dir.mkdir(parents=True, exist_ok=True)
-        images_dir.mkdir(parents=True, exist_ok=True)
         queries = wikimedia_fetcher._prioritize_queries(event_queries, entities)
         query_limit = 4 if fast_preview else 8
         fetched: list[Path] = []
 
         if need_videos > 0:
             for query in queries[:query_limit]:
-                if story_media.count_unique_visuals(merged, entities, script=script)[0] >= story_media.TARGET_UNIQUE_VIDEOS:
+                if story_media.count_unique_visuals(merged, entities, script=script)[0] >= story_media.MIN_UNIQUE_VIDEOS:
                     break
                 for path in wikimedia_fetcher._search_videos(query, clips_dir, entities, limit=1):
                     if path not in merged and path not in fetched:
@@ -686,7 +686,7 @@ def _top_up_story_visuals(
 
         if need_photos > 0:
             for query in queries[:query_limit]:
-                if story_media.count_unique_visuals(merged, entities, script=script)[1] >= story_media.TARGET_UNIQUE_PHOTOS:
+                if story_media.count_unique_visuals(merged, entities, script=script)[1] >= story_media.MIN_UNIQUE_PHOTOS:
                     break
                 for path in wikimedia_fetcher._search_images(query, images_dir, entities, limit=3):
                     if path not in merged and path not in fetched:
@@ -697,6 +697,18 @@ def _top_up_story_visuals(
             notes.append(f"Wikimedia top-up: {len(fetched)} file(s)")
     except Exception as exc:  # noqa: BLE001
         notes.append(f"Wikimedia top-up: {exc}")
+
+    try:
+        flags = story_media.ensure_story_flags(entities, images_dir)
+        added_flags = 0
+        for flag in flags:
+            if flag not in merged:
+                merged.append(flag)
+                added_flags += 1
+        if added_flags:
+            notes.append(f"flags: {added_flags} country flag(s)")
+    except Exception as exc:  # noqa: BLE001
+        notes.append(f"flag fetch: {exc}")
 
     if need_videos > 0:
         try:
@@ -734,13 +746,13 @@ def _visuals_meet_targets(
     import story_media
 
     vcount, pcount = story_media.count_unique_visuals(media, entities, script=script)
-    if pcount < story_media.MIN_UNIQUE_PHOTOS:
+    if pcount < story_media.MIN_UNIQUE_PHOTOS or vcount < story_media.MIN_UNIQUE_VIDEOS:
         return False
     if after_top_up:
         return True
-    if pcount < story_media.TARGET_UNIQUE_PHOTOS:
+    if pcount < story_media.TARGET_UNIQUE_PHOTOS or vcount < story_media.MIN_UNIQUE_VIDEOS:
         return False
-    return vcount >= 1
+    return True
 
 
 def _assets_have_subject_videos(assets_dir: Path, entities, script: str) -> bool:

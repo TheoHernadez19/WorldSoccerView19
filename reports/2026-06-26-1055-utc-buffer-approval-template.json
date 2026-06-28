@@ -1,0 +1,322 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-26-1055-utc-01",
+      "approved": true,
+      "event_title": "Turkey end World Cup on high with last-gasp win over USA",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.6,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/videos/c8j2rxn00d4o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Turkey come out on top in the last minute of an end-to-end 3-2 win over a second string USA side, in their final Group D match at SoFi Stadium in Los Angeles.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Turkey end World Cup on high with last-gasp win over USA",
+        "script": "Turkey come out on top in the last minute of an end-to-end 3-2 win over a second string USA side, in their final Group D match at SoFi Stadium in Los Angeles",
+        "caption": "Turkey come out on top in the last minute of an end-to-end 3-2 win over a second string USA side, in their final...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-26-1055-utc-02",
+      "approved": true,
+      "event_title": "Mbappe vs Haaland - new Messi-Ronaldo rivalry graces World Cup",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.skysports.com/football/news/12040/13557028/kylian-mbappe-vs-erling-haaland-new-lionel-messi-cristiano-ronaldo-rivalry-on-show-as-norway-face-france-in-world-cup"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "It is a World Cup where the big stars have shone so far. On Friday night, two of those big hitters are set to do battle in the first 'clash of the titans' meeting.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "RONALDO DID IT AGAIN",
+        "title": "Mbappe vs Haaland - new Messi-Ronaldo rivalry graces World Cup",
+        "script": "It is a World Cup where the big stars have shone so far. On Friday night, two of those big hitters are set to do battle in the first 'clash of the titans' meeting",
+        "caption": "It is a World Cup where the big stars have shone so far.",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#Ronaldo",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-26-1055-utc-03",
+      "approved": true,
+      "event_title": "USMNT to face Bosnia in World Cup round of 32",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49181937/usa-bosnia-herzegovina-world-cup-round-32-knockout"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "The USMNT's opponent for the first World Cup knockout round has been confirmed, with Bosnia-Herzegovina lying in wait for the co-hosts in Santa Clara, California, on Wednesday.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "USMNT to face Bosnia in World Cup round of 32",
+        "script": "The USMNT's opponent for the first World Cup knockout round has been confirmed, with Bosnia-Herzegovina lying in wait for the co-hosts in Santa Clara, California, on Wednesday",
+        "caption": "The USMNT's opponent for the first World Cup knockout round has been confirmed, with Bosnia-Herzegovina lying in...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.631837+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "f5c4a4f7199a66ee"
+    },
+    {
+      "id": "2026-06-26-1055-utc-04",
+      "approved": true,
+      "event_title": "Mbappe v Haaland: Who is more important for their country?",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/c77yz87xdpno?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Two of the greatest forwards in world football will go head-to-head at Boston Stadium on Friday, as France and Kylian Mbappe take on Norway and Erling Haaland.",
+        "why_people_care": "It is a clear, emotional soccer moment that fans can react to without needing full match footage."
+      },
+      "public_content": {
+        "hook": "HAALAND WORLD CUP MOMENT",
+        "title": "Mbappe v Haaland: Who is more important for their country?",
+        "script": "Two of the greatest forwards in world football will go head-to-head at Boston Stadium on Friday, as France and Kylian Mbappe take on Norway and Erling Haaland",
+        "caption": "Two of the greatest forwards in world football will go head-to-head at Boston Stadium on Friday, as France and...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Shorts",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.635975+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "dd5c4a755f501e49"
+    },
+    {
+      "id": "2026-06-26-1055-utc-05",
+      "approved": true,
+      "event_title": "Beccacece goes from brink to World Cup history with Ecuador",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cqx133qlve2o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Sebastian Beccacece was on the verge of losing his job as Ecuador head coach as the clock ticked down against Germany - now he has a last-32 match to look forward to.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Beccacece goes from brink to World Cup history with Ecuador",
+        "script": "Sebastian Beccacece was on the verge of losing his job as Ecuador head coach as the clock ticked down against Germany - now he has a last-32 match to look forward to",
+        "caption": "Sebastian Beccacece was on the verge of losing his job as Ecuador head coach as the clock ticked down against...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-26-1055-utc-06",
+      "approved": true,
+      "event_title": "Japan book Brazil WC clash; Sweden also advance",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49181192/japan-brazil-2026-world-cup-round-32-sweden-knockout"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Daizen Maeda gave Japan the lead and Anthony Elanga took it away six minutes later, giving Sweden a 1-1 draw Thursday night that sent both teams to the knockout round of the World Cup.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "NOBODY SAW THIS COMING",
+        "title": "Japan book Brazil WC clash; Sweden also advance",
+        "script": "Daizen Maeda gave Japan the lead and Anthony Elanga took it away six minutes later, giving Sweden a 1-1 draw Thursday night that sent both teams to the knockout round of the World Cup",
+        "caption": "Daizen Maeda gave Japan the lead and Anthony Elanga took it away six minutes later, giving Sweden a 1-1 draw...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-26-1055-utc-07",
+      "approved": true,
+      "event_title": "From 42% to 5.26% - how Scotland's World Cup hopes are fading",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cx23rx038w1o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Defeat against Brazil left Scotland in a precarious position, but little has gone their way since either.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "From 42% to 5.26% - how Scotland's World Cup hopes are fading",
+        "script": "Defeat against Brazil left Scotland in a precarious position, but little has gone their way since either",
+        "caption": "Defeat against Brazil left Scotland in a precarious position, but little has gone their way since either",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.658227+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "568c7d2354fabb9a"
+    },
+    {
+      "id": "2026-06-26-1055-utc-08",
+      "approved": true,
+      "event_title": "US interested in hosting 2038 World Cup - Giuliani",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cqx13p4q8wvo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "The United States could consider making a bid to host the men's 2038 World Cup, with Fifa considering expanding the tournament to 64 teams.",
+        "why_people_care": "Fans are arguing about the call, the fallout, and what it means for the rest of the tournament."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "US interested in hosting 2038 World Cup - Giuliani",
+        "script": "The United States could consider making a bid to host the men's 2038 World Cup, with Fifa considering expanding the tournament to 64 teams",
+        "caption": "The United States could consider making a bid to host the men's 2038 World Cup, with Fifa considering expanding the...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}

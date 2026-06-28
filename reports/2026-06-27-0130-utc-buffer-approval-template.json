@@ -1,0 +1,338 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-27-0130-utc-01",
+      "approved": false,
+      "event_title": "Golden Boot race: Dembele joins Mbappe in Messi chase after hat-trick",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.6,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.skysports.com/football/news/12040/13556951/world-cup-2026-golden-boot-race-lionel-messi-kylian-mbappe-erling-haaland-vinicius-junior-and-harry-kane-in-epic-battle-to-be-top-goalscorer"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Lionel Messi, Kylian Mbappe, Erling Haaland, Vinicius Junior and now Ousmane Dembele are involved in what is shaping up to be one of the most hotly contested World Cup Golden Boot battles in memory.",
+        "why_people_care": "Dembele doing something historic or decisive is exactly the kind of moment short-form soccer thrives on."
+      },
+      "public_content": {
+        "hook": "DEMBELE HAT TRICK ENERGY",
+        "title": "Golden Boot race: Dembele joins Mbappe in Messi chase after hat-trick",
+        "script": "Lionel Messi, Kylian Mbappe, Erling Haaland, Vinicius Junior and now Ousmane Dembele are involved in what is shaping up to be one of the most hotly contested World Cup Golden Boot battles in memory",
+        "caption": "Lionel Messi, Kylian Mbappe, Erling Haaland, Vinicius Junior and now Ousmane Dembele are involved in what is shaping...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-27-0130-utc-02",
+      "approved": true,
+      "event_title": "Messi to start on bench for Argentina group finale...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49191791/lionel-messi-argentina-bench-jordan-fifa-2026-world-cup"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Lionel Messi will start Argentina's final group stage match against Jordan on Saturday from the substitutes' bench, coach Lionel Scaloni said.",
+        "why_people_care": "It is a clear, emotional soccer moment that fans can react to without needing full match footage."
+      },
+      "public_content": {
+        "hook": "MESSI WORLD CUP MOMENT",
+        "title": "Messi to start on bench for Argentina group finale...",
+        "script": "Lionel Messi will start Argentina's final group stage match against Jordan on Saturday from the substitutes' bench, coach Lionel Scaloni said",
+        "caption": "Lionel Messi will start Argentina's final group stage match against Jordan on Saturday from the substitutes' bench,...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Messi",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:38:06.519930+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "c256f27e892d7f17"
+    },
+    {
+      "id": "2026-06-27-0130-utc-03",
+      "approved": true,
+      "event_title": "Brilliant Dembele hat-trick helps France see off Norway to top group",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/videos/cr47d0g9v4yo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Ousmane Dembele's first-half hat-trick helps France soundly defeat a Norway side without Erling Haaland 4-1 to top Group I at the World Cup.",
+        "why_people_care": "Dembele doing something historic or decisive is exactly the kind of moment short-form soccer thrives on."
+      },
+      "public_content": {
+        "hook": "DEMBELE HAT TRICK ENERGY",
+        "title": "Brilliant Dembele hat-trick helps France see off Norway to top group",
+        "script": "Ousmane Dembele's first-half hat-trick helps France soundly defeat a Norway side without Erling Haaland 4-1 to top Group I at the World Cup",
+        "caption": "Ousmane Dembele's first-half hat-trick helps France soundly defeat a Norway side without Erling Haaland 4-1 to top...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:38:06.520561+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "9519206917a8d3ad"
+    },
+    {
+      "id": "2026-06-27-0130-utc-04",
+      "approved": true,
+      "event_title": "Senegal thrash 10-man Iraq to boost hopes of reaching last 32",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/videos/crel3jzn5j0o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Iliman Ndiaye and Ismaila Sarr produce a goal and an assist each as Senegal dismantle 10-man Iraq 5-0 at Toronto Stadium, boosting hopes of a World Cup last-32 spot.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Senegal thrash 10-man Iraq to boost hopes of reaching last 32",
+        "script": "Iliman Ndiaye and Ismaila Sarr produce a goal and an assist each as Senegal dismantle 10-man Iraq 5-0 at Toronto Stadium, boosting hopes of a World Cup last-32 spot",
+        "caption": "Iliman Ndiaye and Ismaila Sarr produce a goal and an assist each as Senegal dismantle 10-man Iraq 5-0 at Toronto...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:38:06.521018+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "6a3c184545257d31"
+    },
+    {
+      "id": "2026-06-27-0130-utc-05",
+      "approved": true,
+      "event_title": "Tuchel: Saka pain free and ready to start against Panama",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.skysports.com/football/news/12040/13558175/england-vs-panama-bukayo-saka-fit-and-ready-to-start-in-three-lions-final-group-game-plus-reece-james-elliot-anderson-declan-rice-injury-news"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "England boss Thomas Tuchel says Bukayo Saka is \"free of pain\" and \"ready to go\" for the Three Lions' final group game with Panama  - amid an injury blow to defender Reece James.",
+        "why_people_care": "Saka doing something historic or decisive is exactly the kind of moment short-form soccer thrives on."
+      },
+      "public_content": {
+        "hook": "SAKA WORLD CUP MOMENT",
+        "title": "Tuchel: Saka pain free and ready to start against Panama",
+        "script": "England boss Thomas Tuchel says Bukayo Saka is \"free of pain\" and \"ready to go\" for the Three Lions' final group game with Panama - amid an injury blow to defender Reece James",
+        "caption": "England boss Thomas Tuchel says Bukayo Saka is \"free of pain\" and \"ready to go\" for the Three Lions' final group...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Shorts",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:38:06.521409+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "e6fee43a78c3b789"
+    },
+    {
+      "id": "2026-06-27-0130-utc-06",
+      "approved": true,
+      "event_title": "What each team need to reach World Cup knockouts",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.1,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cgmdz4ww81vo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "With the final round of group fixtures nearing a conclusion the path to the World Cup final on 19 July is starting to take shape.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "What each team need to reach World Cup knockouts",
+        "script": "With the final round of group fixtures nearing a conclusion the path to the World Cup final on 19 July is starting to take shape",
+        "caption": "With the final round of group fixtures nearing a conclusion the path to the World Cup final on 19 July is starting...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:38:06.522097+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "b7d7d850d6d9a861"
+    },
+    {
+      "id": "2026-06-27-0130-utc-07",
+      "approved": true,
+      "event_title": "Norway coach: No Haaland vs. France a 'no-brainer'...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.8,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49190980/norway-stale-solbakken-world-cup-erling-haaland-benched-no-brainer"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Norway coach Stale Solbakken said his decision to rest 10 first-team players, including Erling Haaland, against France was a \"no-brainer\" due to medical tests showing fatigue affecting several members of his squad.",
+        "why_people_care": "It is a clear, emotional soccer moment that fans can react to without needing full match footage."
+      },
+      "public_content": {
+        "hook": "HAALAND DID IT AGAIN",
+        "title": "Norway coach: No Haaland vs. France a 'no-brainer'...",
+        "script": "Norway coach Stale Solbakken said his decision to rest 10 first-team players, including Erling Haaland, against France was a \"no-brainer\" due to medical tests showing fatigue affecting several members of his squad",
+        "caption": "Norway coach Stale Solbakken said his decision to rest 10 first-team players, including Erling Haaland, against...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Shorts",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:38:06.522570+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "796fba0413e84f75"
+    },
+    {
+      "id": "2026-06-27-0130-utc-08",
+      "approved": true,
+      "event_title": "Rest your best or go strong? Norway face questions as Haaland left out",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cp3xd37np9po?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Sensible choice or wrong decision? Norway leave Erling Haaland out as they make 10 changes against France - and lose heavily.",
+        "why_people_care": "It is a clear, emotional soccer moment that fans can react to without needing full match footage."
+      },
+      "public_content": {
+        "hook": "HAALAND WORLD CUP MOMENT",
+        "title": "Rest your best or go strong? Norway face questions as Haaland left out",
+        "script": "Sensible choice or wrong decision? Norway leave Erling Haaland out as they make 10 changes against France - and lose heavily",
+        "caption": "Sensible choice or wrong decision?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Shorts",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T01:38:06.523003+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "8669918b53e2084f"
+    }
+  ]
+}

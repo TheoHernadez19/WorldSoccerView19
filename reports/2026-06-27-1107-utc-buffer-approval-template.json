@@ -1,0 +1,314 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-27-1107-utc-01",
+      "approved": true,
+      "event_title": "Uruguay yank keeper at HT after howler vs. Spain",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.6,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49192407/uruguay-yank-keeper-muslera-howler-spain"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Uruguay pulled goalkeeper Fernando Muslera at halftime of their FIFA World Cup group stage final after his blunder in the first half gifted Spain the lead at Estadio Akron on Friday.",
+        "why_people_care": "Fans are arguing about the call, the fallout, and what it means for the rest of the tournament."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Uruguay yank keeper at HT after howler vs. Spain",
+        "script": "Uruguay pulled goalkeeper Fernando Muslera at halftime of their FIFA World Cup group stage final after his blunder in the first half gifted Spain the lead at Estadio Akron on Friday",
+        "caption": "Uruguay pulled goalkeeper Fernando Muslera at halftime of their FIFA World Cup group stage final after his blunder...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-27-1107-utc-02",
+      "approved": true,
+      "event_title": "Messi to start on bench for Argentina group finale...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49191791/lionel-messi-argentina-bench-jordan-fifa-2026-world-cup"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Lionel Messi will start Argentina's final group stage match against Jordan on Saturday from the substitutes' bench, coach Lionel Scaloni said.",
+        "why_people_care": "It is a clear, emotional soccer moment that fans can react to without needing full match footage."
+      },
+      "public_content": {
+        "hook": "MESSI WORLD CUP MOMENT",
+        "title": "Messi to start on bench for Argentina group finale...",
+        "script": "Lionel Messi will start Argentina's final group stage match against Jordan on Saturday from the substitutes' bench, coach Lionel Scaloni said",
+        "caption": "Lionel Messi will start Argentina's final group stage match against Jordan on Saturday from the substitutes' bench,...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#Messi",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-27T11:07:47.870907+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "c256f27e892d7f17"
+    },
+    {
+      "id": "2026-06-27-1107-utc-03",
+      "approved": true,
+      "event_title": "Spain win group but could lose Pino for rest of WC...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49193963/spain-2026-world-cup-injury-yeremy-pino-nico-williams"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Spain coach Luis de la Fuente has confirmed that the team's qualification for the World Cup knockout stage -- topping Group H after a 1-0 win over Uruguay -- came at a cost, with injury concerns over wingers Nico Williams and Y\u00e9remy Pino.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Spain win group but could lose Pino for rest of WC...",
+        "script": "Spain coach Luis de la Fuente has confirmed that the team's qualification for the World Cup knockout stage -- topping Group H after a 1-0 win over Uruguay -- came at a cost, with injury concerns over wingers Nico Williams and Y\u00e9remy Pino",
+        "caption": "Spain coach Luis de la Fuente has confirmed that the team's qualification for the World Cup knockout stage --...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-27-1107-utc-04",
+      "approved": true,
+      "event_title": "Who could England face in last 32 after qualifying for next round?",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/c1wylljn12xo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "England's place in the knockout stages of the World Cup is confirmed by other results before they face Panama in their final group game on Saturday.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Who could England face in last 32 after qualifying for next round?",
+        "script": "England's place in the knockout stages of the World Cup is confirmed by other results before they face Panama in their final group game on Saturday",
+        "caption": "England's place in the knockout stages of the World Cup is confirmed by other results before they face Panama in...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-27-1107-utc-05",
+      "approved": true,
+      "event_title": "'I leave nothing' - the end of 'toxic' Bielsa's Uruguay reign",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/ce95d89x5meo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "With Uruguay eliminated from the 2026 World Cup, BBC Sport looks at what has gone wrong for them under colourful coach Marcelo Bielsa.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "'I leave nothing' - the end of 'toxic' Bielsa's Uruguay reign",
+        "script": "With Uruguay eliminated from the 2026 World Cup, BBC Sport looks at what has gone wrong for them under colourful coach Marcelo Bielsa",
+        "caption": "With Uruguay eliminated from the 2026 World Cup, BBC Sport looks at what has gone wrong for them under colourful...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-27-1107-utc-06",
+      "approved": true,
+      "event_title": "'Nothing is impossible' - Cape Verde make history to set up Argentina tie",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/c0mypzl7v2xo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "How has a group of islands with just 525,000 inhabitants made it to the knockout rounds of the World Cup?",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "'Nothing is impossible' - Cape Verde make history to set up Argentina tie",
+        "script": "How has a group of islands with just 525,000 inhabitants made it to the knockout rounds of the World Cup?",
+        "caption": "How has a group of islands with just 525,000 inhabitants made it to the knockout rounds of the World Cup?",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-27-1107-utc-07",
+      "approved": true,
+      "event_title": "Scotland's World Cup hopes at 0.07% - these are results they need",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cx23rx038w1o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Defeat against Brazil left Scotland in a precarious position, but little has gone their way since either.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Scotland's World Cup hopes at 0.07% - these are results they need",
+        "script": "Defeat against Brazil left Scotland in a precarious position, but little has gone their way since either",
+        "caption": "Defeat against Brazil left Scotland in a precarious position, but little has gone their way since either",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-27-1107-utc-08",
+      "approved": true,
+      "event_title": "Scouting report on Panama - why England should be wary",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cly02gv3yd8o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Panama's results do not paint a true picture of their performances in the World Cup so far - so what can England expect from them?",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Scouting report on Panama - why England should be wary",
+        "script": "Panama's results do not paint a true picture of their performances in the World Cup so far - so what can England expect from them?",
+        "caption": "Panama's results do not paint a true picture of their performances in the World Cup so far - so what can England...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}

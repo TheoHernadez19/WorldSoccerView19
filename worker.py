@@ -11,7 +11,7 @@ Intervals (env):
   WORKER_POLL_SEC              seconds between cycles (default 60)
   WORKER_SCOUT_MIN             minutes between scouts (default 180; 0 disables)
   WORKER_PUBLISH_INTERVAL_MIN  minutes between live publishes (default 60; 0 = no limit)
-  WORKER_AUTO_APPROVE          auto-approve high-scoring posts after scout (default false)
+  WORKER_AUTO_APPROVE          auto-approve high-scoring posts each cycle (default true)
   AUTO_APPROVE_SCORE           minimum score for auto-approve (default 8.5)
 """
 
@@ -33,12 +33,16 @@ except ModuleNotFoundError:
 REPORTS_DIR = Path("reports")
 LOG_PATH = Path("data") / "worker.log"
 STATE_PATH = Path("data") / "worker-state.json"
+PID_PATH = Path("data") / "worker.pid"
+MAX_MEDIA_RETRIES = int(os.getenv("WORKER_MAX_MEDIA_RETRIES", "3"))
 
 
 def run_worker(poll_sec: int, scout_min: int, initial_scout: bool) -> int:
     load_dotenv()
+    if not _acquire_worker_lock():
+        return 0
     publish_min = int(os.getenv("WORKER_PUBLISH_INTERVAL_MIN", "60"))
-    auto_approve = _env_bool("WORKER_AUTO_APPROVE", default=False)
+    auto_approve = _env_bool("WORKER_AUTO_APPROVE", default=True)
     mode = "auto-approve ON" if auto_approve else "manual approval via dashboard"
     rate = f"publish every {publish_min}min" if publish_min > 0 else "publish unlimited"
     _log(f"Worker started. poll={poll_sec}s scout={scout_min}min {rate} ({mode}).")
@@ -59,7 +63,33 @@ def run_worker(poll_sec: int, scout_min: int, initial_scout: bool) -> int:
             time.sleep(max(5, poll_sec))
     except KeyboardInterrupt:
         _log("Worker stopped.")
+    finally:
+        _release_worker_lock()
     return 0
+
+
+def _acquire_worker_lock() -> bool:
+    PID_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if PID_PATH.exists():
+        try:
+            old_pid = int(PID_PATH.read_text(encoding="utf-8").strip())
+            os.kill(old_pid, 0)
+            _log(f"Worker already running (pid {old_pid}). Exiting.")
+            return False
+        except (OSError, ValueError):
+            pass
+    PID_PATH.write_text(str(os.getpid()), encoding="utf-8")
+    return True
+
+
+def _release_worker_lock() -> None:
+    if not PID_PATH.exists():
+        return
+    try:
+        if int(PID_PATH.read_text(encoding="utf-8").strip()) == os.getpid():
+            PID_PATH.unlink()
+    except (OSError, ValueError):
+        pass
 
 
 def _scout(*, auto_approve: bool) -> None:
@@ -79,31 +109,48 @@ def _scout(*, auto_approve: bool) -> None:
     _log(f"Scout finished (exit {code}).")
     if auto_approve and code == 0:
         approval_files = _approval_files()
-        if approval_files:
-            count = _auto_approve_file(approval_files[0])
-            _log(f"Auto-approved {count} post(s) in {approval_files[0].name}.")
+        total = 0
+        for approval_file in approval_files[:3]:
+            count = _auto_approve_file(approval_file)
+            total += count
+        if total:
+            _log(f"Auto-approved {total} post(s) across latest approval file(s).")
 
 
 def _auto_approve_file(approval_file: Path) -> int:
     import approval as ap
 
     threshold = float(os.getenv("AUTO_APPROVE_SCORE", "8.5"))
+    allowed_risks = {
+        item.strip().lower()
+        for item in os.getenv("WORKER_AUTO_APPROVE_RISK", "low,medium").split(",")
+        if item.strip()
+    }
     payload = json.loads(approval_file.read_text(encoding="utf-8"))
     posts = payload.get("posts", [])
+    published_fps = _published_story_fingerprints()
     approved = 0
+    skipped = 0
     for post in posts:
         if post.get("published"):
+            continue
+        fp = ap.story_fingerprint(post)
+        if fp in published_fps:
+            if _mark_duplicate_skipped(approval_file, post, fp):
+                skipped += 1
             continue
         score = ap.score(post)
         risk = ap.copyright_risk(post)
         has_script = bool(str(ap.public_field(post, "script", "")).strip())
-        eligible = score >= threshold and risk == "low" and has_script
+        eligible = score >= threshold and risk in allowed_risks and has_script
         if eligible and not post.get("approved"):
             post["approved"] = True
             approved += 1
             _log(f"  auto-approved {post.get('id')} (score {score}, risk {risk})")
-    if approved:
+    if approved or skipped:
         approval_file.write_text(json.dumps(payload, indent=2, ensure_ascii=True), encoding="utf-8")
+    if skipped:
+        _log(f"  skipped {skipped} duplicate stor(y/ies) already published in {approval_file.name}")
     return approved
 
 
@@ -112,45 +159,54 @@ def _process_all(*, publish_interval_min: int) -> None:
     import buffer
     import main
 
+    if _env_bool("WORKER_AUTO_APPROVE", default=True):
+        _auto_approve_recent()
+
     if _buffer_cooldown_remaining() > 0:
         return
 
-    published_this_cycle = False
-    for approval_file in _approval_files():
-        payload = json.loads(approval_file.read_text(encoding="utf-8"))
-        posts = payload.get("posts", [])
-        targets = [p for p in posts if p.get("approved") and not p.get("published")]
-        if not targets:
-            continue
+    pending = _pending_posts()
+    if not pending:
+        return
 
-        _log(f"{approval_file.name}: {len(targets)} approved + unpublished post(s).")
+    ready = [(path, post) for path, post in pending if ap.get_video_url(post)]
+    backlog = [
+        (path, post)
+        for path, post in pending
+        if not ap.get_video_url(post)
+        and _media_reject_count(str(post.get("id", ""))) < MAX_MEDIA_RETRIES
+    ]
+    if not ready and not backlog and pending:
+        blocked = [
+            str(post.get("id", ""))
+            for _, post in pending
+            if _media_reject_count(str(post.get("id", ""))) >= MAX_MEDIA_RETRIES
+        ]
+        if blocked:
+            _log(
+                f"All {len(pending)} pending post(s) blocked by media validation "
+                f"({len(blocked)} deprioritized): {', '.join(blocked[:3])}..."
+            )
+        return
 
-        # 1) Generate videos for approved posts that don't have one yet.
-        if any(not _has_local_video(ap, p) for p in targets):
-            _log("  generating videos...")
-            main.run_generate(argparse.Namespace(
-                approval_file=str(approval_file), video_dir="videos", all=False, preview=False))
-
-        # 2) Upload to public URLs for approved posts missing one.
-        payload = json.loads(approval_file.read_text(encoding="utf-8"))
-        targets = [p for p in payload.get("posts", []) if p.get("approved") and not p.get("published")]
-        if any(not ap.get_video_url(p) for p in targets):
-            _log("  uploading to public URLs...")
-            main.run_upload(argparse.Namespace(
-                approval_file=str(approval_file), dry_run=False, tag=""))
-
-        # 3) Publish one ready post per cycle when the hourly interval has elapsed.
-        if publish_interval_min > 0 and not _publish_interval_elapsed(publish_interval_min):
-            _log(f"  publish cooldown active ({publish_interval_min}min interval).")
-            return
-
-        payload = json.loads(approval_file.read_text(encoding="utf-8"))
-        targets = [p for p in payload.get("posts", []) if p.get("approved") and not p.get("published")]
-        for post in targets:
+    if ready and (publish_interval_min <= 0 or _publish_interval_elapsed(publish_interval_min)):
+        for approval_file, post in ready:
             post_id = str(post.get("id", ""))
-            if not ap.get_video_url(post):
-                _log(f"  skip {post_id}: no public video_url yet.")
+            if _publish_failed_recently(post_id):
+                _log(f"  skip {post_id}: recent publish failure (bad video_url?)")
                 continue
+            media_issues = _validate_post_media(post_id, post)
+            if media_issues:
+                _log(
+                    f"  skip {post_id} (score {ap.score(post):.1f}): "
+                    f"media rejected — {'; '.join(media_issues[:3])}"
+                )
+                _clear_post_media(approval_file, post_id, media_issues)
+                continue
+            _log(
+                f"{approval_file.name}: publishing ready post {post_id} "
+                f"(score {ap.score(post):.1f})."
+            )
             try:
                 results = buffer.publish_post(str(approval_file), post_id, dry_run=False)
             except buffer.BufferRateLimitError as exc:
@@ -158,22 +214,275 @@ def _process_all(*, publish_interval_min: int) -> None:
                 return
             except Exception as exc:  # noqa: BLE001
                 _log(f"  publish error {post_id}: {exc}")
-                continue
+                _record_publish_failure(post_id)
+                return
             for r in results:
                 if r.status == "posted":
                     _log(f"  PUBLISHED {r.post_id} - {r.event_title}")
                     _mark_published()
-                    published_this_cycle = True
                 elif r.status == "rate_limited":
                     _log_buffer_rate_limit_from_result(r.error)
-                    return
                 elif r.status == "skipped":
                     _log(f"  skipped {r.post_id}: {r.error}")
                 else:
                     _log(f"  failed {r.post_id}: {r.error}")
-            if published_this_cycle:
-                return
+                    _record_publish_failure(post_id.split("@")[0])
+            return
+
+    if not backlog:
         return
+
+    approval_file, post = backlog[0]
+    post_id = str(post.get("id", ""))
+    _log(
+        f"{approval_file.name}: preparing {post_id} for publish "
+        f"(score {ap.score(post):.1f})."
+    )
+
+    if not _has_local_video(ap, post):
+        if not _generate_one_post(approval_file, post):
+            return
+        media_issues = _validate_post_media(post_id, post)
+        if media_issues:
+            _log(
+                f"  reject {post_id} after generate: {'; '.join(media_issues[:3])}"
+            )
+            _clear_post_media(approval_file, post_id, media_issues)
+            return
+
+    payload = json.loads(approval_file.read_text(encoding="utf-8"))
+    post = next((p for p in payload.get("posts", []) if str(p.get("id", "")) == post_id), post)
+    if not ap.get_video_url(post):
+        media_issues = _validate_post_media(post_id, post)
+        if media_issues:
+            _log(
+                f"  reject {post_id} before upload: {'; '.join(media_issues[:3])}"
+            )
+            _clear_post_media(approval_file, post_id, media_issues)
+            return
+        _log(f"  uploading {post_id}...")
+        _run_upload(approval_file)
+
+
+def _auto_approve_recent(*, limit: int = 5) -> None:
+    total = 0
+    for approval_file in _approval_files()[:limit]:
+        total += _auto_approve_file(approval_file)
+    if total:
+        _log(f"Auto-approved {total} post(s) across latest approval file(s).")
+
+
+def _post_sort_key(item: tuple[Path, dict]) -> tuple:
+    import approval as ap
+
+    approval_file, post = item
+    post_id = str(post.get("id", ""))
+    return (
+        min(_media_reject_count(post_id), MAX_MEDIA_RETRIES),
+        -ap.score(post),
+        0 if ap.get_video_url(post) else 1,
+        -approval_file.stat().st_mtime,
+    )
+
+
+def _published_story_fingerprints() -> set[str]:
+    import approval as ap
+
+    fingerprints: set[str] = set()
+    for approval_file in _approval_files():
+        payload = json.loads(approval_file.read_text(encoding="utf-8"))
+        for post in payload.get("posts", []):
+            if post.get("published") and not post.get("skip_reason"):
+                fingerprints.add(ap.story_fingerprint(post))
+    return fingerprints
+
+
+def _mark_duplicate_skipped(approval_file: Path, post: dict, fingerprint: str) -> bool:
+    """Mark a repost of an already-published story so the worker skips it."""
+
+    post_id = str(post.get("id", ""))
+    if post.get("published"):
+        return False
+    payload = json.loads(approval_file.read_text(encoding="utf-8"))
+    target = next(
+        (p for p in payload.get("posts", []) if str(p.get("id", "")) == post_id),
+        None,
+    )
+    if not target or target.get("published"):
+        return False
+    title = str(target.get("event_title", post_id))[:60]
+    target["published"] = True
+    target["published_at"] = datetime.now(timezone.utc).isoformat()
+    target["skip_reason"] = "duplicate_story"
+    target["duplicate_of"] = fingerprint
+    approval_file.write_text(json.dumps(payload, indent=2, ensure_ascii=True), encoding="utf-8")
+    _log(f"  skip duplicate story {post_id}: {title}")
+    return True
+
+
+def _pending_posts() -> list[tuple[Path, dict]]:
+    """Approved + unpublished posts, highest opportunity score first."""
+
+    import approval as ap
+
+    published_fps = _published_story_fingerprints()
+    pending: list[tuple[Path, dict]] = []
+    for approval_file in _approval_files():
+        payload = json.loads(approval_file.read_text(encoding="utf-8"))
+        for post in payload.get("posts", []):
+            if post.get("approved") and not post.get("published"):
+                pending.append((approval_file, post))
+    pending.sort(key=_post_sort_key)
+
+    seen: set[str] = set()
+    unique: list[tuple[Path, dict]] = []
+    for approval_file, post in pending:
+        fp = ap.story_fingerprint(post)
+        if fp in published_fps:
+            _mark_duplicate_skipped(approval_file, post, fp)
+            continue
+        if fp in seen:
+            _mark_duplicate_skipped(approval_file, post, fp)
+            continue
+        seen.add(fp)
+        unique.append((approval_file, post))
+    return unique
+
+
+def _validate_post_media(post_id: str, post: dict) -> list[str]:
+    import story_media
+
+    clips_path = Path("videos") / f"{post_id}.clips.json"
+    return story_media.validate_post_clips(clips_path, post)
+
+
+def _clear_post_media(approval_file: Path, post_id: str, issues: list[str]) -> None:
+    import approval as ap
+
+    for suffix in (".mp4", ".clips.json"):
+        path = Path("videos") / f"{post_id}{suffix}"
+        if path.exists():
+            try:
+                path.unlink()
+            except OSError:
+                pass
+
+    payload = json.loads(approval_file.read_text(encoding="utf-8"))
+    target = next(
+        (p for p in payload.get("posts", []) if str(p.get("id", "")) == post_id),
+        None,
+    )
+    if not target:
+        return
+    ap.set_video_url(target, "")
+    ap.set_video_path(target, "")
+    note = "; ".join(issues[:5])
+    target["media_rejected_at"] = datetime.now(timezone.utc).isoformat()
+    target["media_reject_reason"] = note
+    approval_file.write_text(json.dumps(payload, indent=2, ensure_ascii=True), encoding="utf-8")
+    count = _record_media_reject(post_id)
+    if count >= MAX_MEDIA_RETRIES:
+        _log(f"  {post_id} failed media validation {count}x — deprioritized until fixed.")
+
+
+def _media_reject_count(post_id: str) -> int:
+    state = _load_state()
+    return int(state.get("media_rejects", {}).get(post_id, 0) or 0)
+
+
+def _record_media_reject(post_id: str) -> int:
+    state = _load_state()
+    rejects = dict(state.get("media_rejects", {}))
+    rejects[post_id] = int(rejects.get(post_id, 0) or 0) + 1
+    state["media_rejects"] = rejects
+    _save_state(state)
+    return rejects[post_id]
+
+
+def _publish_failed_recently(post_id: str, *, window_sec: int = 3600) -> bool:
+    state = _load_state()
+    failures = state.get("publish_failures", {})
+    last = float(failures.get(post_id, 0) or 0)
+    return (time.time() - last) < window_sec
+
+
+def _record_publish_failure(post_id: str) -> None:
+    state = _load_state()
+    failures = dict(state.get("publish_failures", {}))
+    failures[post_id] = time.time()
+    state["publish_failures"] = failures
+    _save_state(state)
+
+
+def _run_upload(approval_file: Path) -> None:
+    import subprocess
+    import sys
+
+    timeout_sec = int(os.getenv("WORKER_UPLOAD_TIMEOUT_SEC", "600"))
+    cmd = [
+        sys.executable,
+        "-m",
+        "main",
+        "upload",
+        "--approval-file",
+        str(approval_file),
+    ]
+    try:
+        proc = subprocess.run(
+            cmd,
+            cwd=str(Path(__file__).resolve().parent),
+            capture_output=True,
+            text=True,
+            timeout=max(60, timeout_sec),
+        )
+    except subprocess.TimeoutExpired:
+        _log(f"  upload timed out for {approval_file.name} after {timeout_sec}s")
+        return
+    output = (proc.stdout or proc.stderr or "").strip().splitlines()
+    if output:
+        _log(f"  {output[-1]}")
+    if proc.returncode != 0:
+        _log(f"  upload failed for {approval_file.name} (exit {proc.returncode})")
+
+
+def _generate_one_post(approval_file: Path, post: dict) -> bool:
+    import subprocess
+    import sys
+
+    post_id = str(post.get("id", ""))
+    if _media_reject_count(post_id) >= MAX_MEDIA_RETRIES:
+        _log(f"  skip generate {post_id}: media validation failed {MAX_MEDIA_RETRIES}x")
+        return False
+    timeout_sec = int(os.getenv("WORKER_GENERATE_TIMEOUT_SEC", "900"))
+    _log(f"  generating video for {post_id} (timeout {timeout_sec}s)...")
+    cmd = [
+        sys.executable,
+        str(Path(__file__).resolve().parent / "worker_generate.py"),
+        str(approval_file),
+        post_id,
+    ]
+    try:
+        proc = subprocess.run(
+            cmd,
+            cwd=str(Path(__file__).resolve().parent),
+            capture_output=True,
+            text=True,
+            timeout=max(120, timeout_sec),
+        )
+    except subprocess.TimeoutExpired:
+        _log(f"  generate timed out for {post_id} after {timeout_sec}s")
+        _record_media_reject(post_id)
+        return False
+    if proc.returncode != 0:
+        err_text = (proc.stderr or proc.stdout or "").strip()
+        err = err_text.splitlines()
+        _log(f"  generate failed {post_id}: {err[-1] if err else proc.returncode}")
+        if "MEDIA_INVALID" in err_text:
+            _clear_post_media(approval_file, post_id, err[-1:] if err else ["generate failed"])
+        return False
+    output = (proc.stdout or "").strip().splitlines()
+    _log(f"  generated {output[-1] if output else post_id}")
+    return True
 
 
 def _buffer_cooldown_remaining() -> float:

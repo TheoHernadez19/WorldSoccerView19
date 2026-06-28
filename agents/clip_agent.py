@@ -311,6 +311,8 @@ class Reel:
             post_id, title, subject, broll, issues, source=source,
             story_key=_story_key(entities, title),
             entities=entities,
+            paths=paths,
+            script=script,
         )
 
     def check_approval_file(self, approval_file: Path | str, *, fast: bool = True) -> ClipCheckReport:
@@ -455,10 +457,17 @@ class Reel:
             if path.suffix.lower() in VIDEO_EXTS:
                 subject.append((score, name))
 
+        manifest_paths = [
+            Path(str(item.get("path", "")))
+            for item in [*manifest.get("visuals", []), *manifest.get("clips", [])]
+            if item.get("path")
+        ]
         return self._finalize_result(
             post_id, title, subject, broll, issues, source="manifest",
             story_key=_story_key(entities, title),
             entities=entities,
+            paths=manifest_paths,
+            script=script,
         )
 
     def _finalize_result(
@@ -472,6 +481,8 @@ class Reel:
         source: str,
         story_key: str,
         entities=None,
+        paths: list[Path] | None = None,
+        script: str = "",
     ) -> ClipCheckResult:
         import story_media
 
@@ -512,9 +523,14 @@ class Reel:
 
         uniqueness = self._check_uniqueness(primary, post_id, story_key)
         if uniqueness.get("shared_with") and passed:
-            status = "warn"
+            issues.append(
+                f"primary clip also used by: {', '.join(uniqueness['shared_with'])} (reuse allowed)"
+            )
+
+        for rubric_issue in story_media.visual_rubric_issues(paths or [], entities, script=script):
+            issues.append(rubric_issue)
+            status = "fail"
             passed = False
-            issues.append(f"primary clip also used by: {', '.join(uniqueness['shared_with'])}")
 
         return ClipCheckResult(
             post_id=post_id,

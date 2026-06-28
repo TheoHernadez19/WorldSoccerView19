@@ -34,15 +34,17 @@
           "#SportsContent",
           "#Shorts"
         ],
-        "video_url": "",
-        "video_path": "",
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-25-1651-utc-01.mp4",
+        "video_path": "videos/2026-06-25-1651-utc-01.mp4",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-26T01:59:29.240107+00:00"
     },
     {
       "id": "2026-06-25-1651-utc-02",
-      "approved": false,
+      "approved": true,
       "event_title": "Neville: Rogers should replace Gordon against Panama",
       "profile_ids": [],
       "review_metadata": {
@@ -76,11 +78,13 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "media_rejected_at": "2026-06-26T16:36:09.757824+00:00",
+      "media_reject_reason": "need 4 unique script-matched photos, have 1; need 1 script-matched video clip(s), have 0"
     },
     {
       "id": "2026-06-25-1651-utc-03",
-      "approved": false,
+      "approved": true,
       "event_title": "Ochoa cameo seals perfect Mexico group stage",
       "profile_ids": [],
       "review_metadata": {
@@ -114,11 +118,17 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "media_rejected_at": "2026-06-26T16:36:09.762336+00:00",
+      "media_reject_reason": "need 4 unique script-matched photos, have 1; need 1 script-matched video clip(s), have 0; off-script visual: pexels-goalkeeper-save-e05e50-6084018.mp4; off-script visual: pexels-goalkeeper-save-e05e50-37391200.jpg",
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.674186+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "501ca896dbf5d553"
     },
     {
       "id": "2026-06-25-1651-utc-04",
-      "approved": false,
+      "approved": true,
       "event_title": "What Scotland need to reach World Cup knockouts",
       "profile_ids": [],
       "review_metadata": {
@@ -152,11 +162,17 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "media_rejected_at": "2026-06-26T16:36:09.766212+00:00",
+      "media_reject_reason": "need 4 unique script-matched photos, have 1; need 1 script-matched video clip(s), have 0",
+      "published": true,
+      "published_at": "2026-06-27T01:29:45.675013+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "9ff935f810a1a0a9"
     },
     {
       "id": "2026-06-25-1651-utc-05",
-      "approved": false,
+      "approved": true,
       "event_title": "The games that show the flaws in a 48-team World Cup",
       "profile_ids": [],
       "review_metadata": {
@@ -194,7 +210,7 @@
     },
     {
       "id": "2026-06-25-1651-utc-06",
-      "approved": false,
+      "approved": true,
       "event_title": "Pochettino won't 'risk' USMNT players on yellows",
       "profile_ids": [],
       "review_metadata": {
@@ -232,7 +248,7 @@
     },
     {
       "id": "2026-06-25-1651-utc-07",
-      "approved": false,
+      "approved": true,
       "event_title": "Stay or go home? Tartan Army in limbo as Scotland await fate",
       "profile_ids": [],
       "review_metadata": {
@@ -270,7 +286,7 @@
     },
     {
       "id": "2026-06-25-1651-utc-08",
-      "approved": false,
+      "approved": true,
       "event_title": "What T\u00fcrkiye match will reveal about USMNT's knock...",
       "profile_ids": [],
       "review_metadata": {

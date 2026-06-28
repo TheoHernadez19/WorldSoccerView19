@@ -1,6 +1,0 @@
-{
-  "until": 1782426346.136276,
-  "retry_after_sec": 20058.0,
-  "reason": "429 Too Many Requests (24h Buffer window)",
-  "recorded_at": 1782406288.1362848
-}

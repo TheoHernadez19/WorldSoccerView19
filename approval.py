@@ -163,6 +163,25 @@ def score(post: dict[str, Any]) -> float:
         return 0.0
 
 
+def story_fingerprint(post: dict[str, Any]) -> str:
+    """Stable key for the same news story across scout batches."""
+
+    import hashlib
+
+    title = str(
+        post.get("event_title") or public_field(post, "title", "") or ""
+    ).strip().lower()
+    title = re.sub(r"\s+", " ", title)
+    links = review_field(post, "source_links", []) or []
+    link = ""
+    if links:
+        link = str(links[0]).strip().lower().split("?")[0]
+    raw = f"{title}|{link}" if link else title
+    if not raw.strip("|"):
+        return str(post.get("id", ""))
+    return hashlib.sha256(raw.encode()).hexdigest()[:16]
+
+
 def copyright_risk(post: dict[str, Any]) -> str:
     return str(review_field(post, "copyright_risk", "") or "").strip().lower()
 
