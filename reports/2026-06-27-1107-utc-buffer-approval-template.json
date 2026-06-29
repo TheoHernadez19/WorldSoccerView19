@@ -114,11 +114,13 @@
           "#SportsContent",
           "#Shorts"
         ],
-        "video_url": "",
-        "video_path": "",
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-27-1107-utc-03.mp4",
+        "video_path": "videos/2026-06-27-1107-utc-03.mp4",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-28T21:50:04.368958+00:00"
     },
     {
       "id": "2026-06-27-1107-utc-04",
@@ -156,7 +158,9 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "media_rejected_at": "2026-06-29T02:12:33.382908+00:00",
+      "media_reject_reason": "MEDIA_INVALID: need visual for Panama (flag, players, coach, or national team)"
     },
     {
       "id": "2026-06-27-1107-utc-05",

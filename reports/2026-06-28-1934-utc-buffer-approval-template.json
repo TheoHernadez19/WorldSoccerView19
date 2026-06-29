@@ -38,7 +38,13 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "media_rejected_at": "2026-06-28T19:54:57.561658+00:00",
+      "media_reject_reason": "MEDIA_INVALID: need visual for Panama (flag, players, coach, or national team); need visual for Thomas Tuchel / Germany flag",
+      "published": true,
+      "published_at": "2026-06-28T20:20:03.049319+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "18127d7bc510e4a5"
     },
     {
       "id": "2026-06-28-1934-utc-02",
@@ -76,7 +82,11 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-28T20:20:03.049646+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "02465bede277cd71"
     },
     {
       "id": "2026-06-28-1934-utc-03",
@@ -114,7 +124,11 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-28T20:20:03.047027+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "77cf516fa72ba04e"
     },
     {
       "id": "2026-06-28-1934-utc-04",
@@ -152,7 +166,11 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-28T20:20:03.047538+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "444bf1dea5a2f1f0"
     },
     {
       "id": "2026-06-28-1934-utc-05",
@@ -228,7 +246,11 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-28T20:20:03.047922+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "cbbf86c180a0f56a"
     },
     {
       "id": "2026-06-28-1934-utc-07",
@@ -266,7 +288,11 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-28T20:20:03.048256+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "37194b6302f17e2f"
     },
     {
       "id": "2026-06-28-1934-utc-08",
@@ -304,7 +330,11 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "published": true,
+      "published_at": "2026-06-28T20:20:03.048577+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "b2ca08f7f2b8a007"
     }
   ]
 }

@@ -1,0 +1,324 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-28-2019-utc-01",
+      "approved": true,
+      "event_title": "England labour past Panama to qualify for last 32 as group winners",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/videos/cm2r8yg74pgo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Goals from Jude Bellingham and Harry Kane help England secure a 2-0 win over Panama, as Thomas Tuchel's side qualify for the World Cup last 32 as winners of Group L.",
+        "why_people_care": "Bellingham doing something historic or decisive is exactly the kind of moment short-form soccer thrives on."
+      },
+      "public_content": {
+        "hook": "BELLINGHAM DID IT AGAIN",
+        "title": "England labour past Panama to qualify for last 32 as group winners",
+        "script": "Goals from Jude Bellingham and Harry Kane help England secure a 2-0 win over Panama, as Thomas Tuchel's side qualify for the World Cup last 32 as winners of Group L",
+        "caption": "Goals from Jude Bellingham and Harry Kane help England secure a 2-0 win over Panama, as Thomas Tuchel's side qualify...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "media_rejected_at": "2026-06-28T20:21:13.981758+00:00",
+      "media_reject_reason": "MEDIA_INVALID: need visual for England (flag, players, coach, or national team); need visual for Panama (flag, players, coach, or national team); need visual for Thomas Tuchel / Germany flag"
+    },
+    {
+      "id": "2026-06-28-2019-utc-02",
+      "approved": true,
+      "event_title": "Sportsbooks sweat U.S. run entering knockouts",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/sports-betting/story/_/id/49207302/france-argentina-top-world-cup-odds-us-puts-sportsbooks-risk"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Star-powered France and Argentina top the odds board to win the World Cup as the tournament moves into the knockout stage, while the United States' positive momentum will have sportsbooks sweating more with each game they win.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Sportsbooks sweat U.S. run entering knockouts",
+        "script": "Star-powered France and Argentina top the odds board to win the World Cup as the tournament moves into the knockout stage, while the United States' positive momentum will have sportsbooks sweating more with each game they win",
+        "caption": "Star-powered France and Argentina top the odds board to win the World Cup as the tournament moves into the knockout...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-28-2019-utc-03",
+      "approved": true,
+      "event_title": "Uruguay, Utd's Ugarte suffers knee ligament injury...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49207806/uruguay-manuel-ugarte-faces-long-injury-lay-following-knee-ligament-injury"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Uruguay midfielder Manuel Ugarte has suffered a knee ligament injury in his final World Cup group stage match against Spain, Manchester United have confirmed.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Uruguay, Utd's Ugarte suffers knee ligament injury...",
+        "script": "Uruguay midfielder Manuel Ugarte has suffered a knee ligament injury in his final World Cup group stage match against Spain, Manchester United have confirmed",
+        "caption": "Uruguay midfielder Manuel Ugarte has suffered a knee ligament injury in his final World Cup group stage match...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "https://github.com/TheoHernadez19/WorldSoccerView19/releases/download/wsv-media/2026-06-28-2019-utc-03.mp4",
+        "video_path": "videos/2026-06-28-2019-utc-03.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-28T20:40:16.854058+00:00"
+    },
+    {
+      "id": "2026-06-28-2019-utc-04",
+      "approved": true,
+      "event_title": "Messi nets again, Argentina earn third WC win",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.5,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49203555/lionel-messi-scores-again-seal-perfect-group-stage-argentina-world-cup"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Lionel Messi came off the bench in Argentina's group stage finale against Jordan in the World Cup and scored in a 3-1 victory for the reigning champions.",
+        "why_people_care": "Messi doing something historic or decisive is exactly the kind of moment short-form soccer thrives on."
+      },
+      "public_content": {
+        "hook": "MESSI WORLD CUP MOMENT",
+        "title": "Messi nets again, Argentina earn third WC win",
+        "script": "Lionel Messi came off the bench in Argentina's group stage finale against Jordan in the World Cup and scored in a 3-1 victory for the reigning champions",
+        "caption": "Lionel Messi came off the bench in Argentina's group stage finale against Jordan in the World Cup and scored in a...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#Messi",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "media_rejected_at": "2026-06-28T20:43:04.465036+00:00",
+      "media_reject_reason": "MEDIA_INVALID: need visual for Jordan (flag, players, coach, or national team)"
+    },
+    {
+      "id": "2026-06-28-2019-utc-05",
+      "approved": true,
+      "event_title": "France the team to beat? Chris Sutton predicts World Cup's last-32 matches",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/c0ry947p1qjo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "BBC Sport's football expert Chris Sutton gives his predictions for the last-32 ties at the 2026 World Cup, including England against DR Congo.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "France the team to beat? Chris Sutton predicts World Cup's last-32 matches",
+        "script": "BBC Sport's football expert Chris Sutton gives his predictions for the last-32 ties at the 2026 World Cup, including England against DR Congo",
+        "caption": "BBC Sport's football expert Chris Sutton gives his predictions for the last-32 ties at the 2026 World Cup, including...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-29T02:13:41.394912+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "cbbf86c180a0f56a"
+    },
+    {
+      "id": "2026-06-28-2019-utc-06",
+      "approved": true,
+      "event_title": "World Cup Daily live: Canada, South Africa kick of...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49204325/world-cup-daily-live-iran-despair-late-austria-drama-south-africa-face-canada-round-32-begins"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "null",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "World Cup Daily live: Canada, South Africa kick of...",
+        "script": "World Cup Daily live: Canada, South Africa kick of.... World Cup Daily live: Canada, South Africa kick of...",
+        "caption": "World Cup Daily live: Canada, South Africa kick of...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "videos/2026-06-28-2019-utc-06.mp4",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-28-2019-utc-07",
+      "approved": true,
+      "event_title": "South Korea coach quits after WC exit, criticism",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49208667/south-korea-coach-hong-myung-bo-quits-world-cup-exit-criticism-president"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "South Korea coach Hong Myung-Bo resigned Sunday, a day after the team's quick elimination from the World Cup and following heavy criticism from the country's president.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "South Korea coach quits after WC exit, criticism",
+        "script": "South Korea coach Hong Myung-Bo resigned Sunday, a day after the team's quick elimination from the World Cup and following heavy criticism from the country's president",
+        "caption": "South Korea coach Hong Myung-Bo resigned Sunday, a day after the team's quick elimination from the World Cup and...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      },
+      "published": true,
+      "published_at": "2026-06-29T02:13:41.395399+00:00",
+      "skip_reason": "duplicate_story",
+      "duplicate_of": "df15ef0128ebe4a5"
+    },
+    {
+      "id": "2026-06-28-2019-utc-08",
+      "approved": true,
+      "event_title": "Are Iran the unluckiest side in World Cup history?",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/clywd8pl09do?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Iran had a place in the last 32 of the World Cup snatched away from them at the last minute not once but twice.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Are Iran the unluckiest side in World Cup history?",
+        "script": "Iran had a place in the last 32 of the World Cup snatched away from them at the last minute not once but twice",
+        "caption": "Iran had a place in the last 32 of the World Cup snatched away from them at the last minute not once but twice",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}

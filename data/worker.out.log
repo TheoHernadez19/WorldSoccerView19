@@ -2108,3 +2108,326 @@ Report: reports/2026-06-28-1934-utc-soccer-content-opportunities.md
 [2026-06-28 19:34:52 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
 [2026-06-28 19:34:52 utc] 2026-06-26-0158-utc-buffer-approval-template.json: preparing 2026-06-26-0158-utc-01 for publish (score 9.6).
 [2026-06-28 19:34:52 utc]   generating video for 2026-06-26-0158-utc-01 (timeout 900s)...
+[2026-06-28 19:50:04 utc]   generate timed out for 2026-06-26-0158-utc-01 after 900s
+[2026-06-28 19:51:04 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 19:51:04 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 19:51:04 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 19:51:04 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 19:51:04 utc] 2026-06-27-0138-utc-buffer-approval-template.json: preparing 2026-06-27-0138-utc-02 for publish (score 9.5).
+[2026-06-28 19:51:04 utc]   generating video for 2026-06-27-0138-utc-02 (timeout 900s)...
+[2026-06-28 19:52:26 utc]   generate failed 2026-06-27-0138-utc-02: MEDIA_INVALID: need visual for Argentina (flag, players, coach, or national team); need visual for Jordan (flag, players, coach, or national team)
+[2026-06-28 19:53:27 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 19:53:27 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 19:53:27 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 19:53:27 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 19:53:27 utc] 2026-06-28-1934-utc-buffer-approval-template.json: preparing 2026-06-28-1934-utc-01 for publish (score 9.5).
+[2026-06-28 19:53:27 utc]   generating video for 2026-06-28-1934-utc-01 (timeout 900s)...
+[2026-06-28 19:54:57 utc]   generate failed 2026-06-28-1934-utc-01: MEDIA_INVALID: need visual for Panama (flag, players, coach, or national team); need visual for Thomas Tuchel / Germany flag
+[2026-06-28 19:55:57 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 19:55:57 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 19:55:57 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 19:55:57 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 19:55:57 utc] 2026-06-28-1934-utc-buffer-approval-template.json: preparing 2026-06-28-1934-utc-02 for publish (score 9.5).
+[2026-06-28 19:55:57 utc]   generating video for 2026-06-28-1934-utc-02 (timeout 900s)...
+[2026-06-28 20:17:09 utc]   generate timed out for 2026-06-28-1934-utc-02 after 900s
+[2026-06-28 20:18:54 utc] Worker started. poll=60s scout=180min publish every 60min (auto-approve ON).
+[2026-06-28 20:18:54 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-28-2018-utc
+[2026-06-28 20:18:54 utc] Cycle error: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Max retries exceeded with url: /api/v2/doc/doc?query=%28soccer+OR+football%29+%2824+OR+celebration+OR+controversy+OR+cup+OR+emotional+OR+fifa+OR+mistake+OR+soccer+OR+underdog+OR+world%29&mode=artlist&format=json&timespan=1d&maxrecords=8&sort=hybridrel (Caused by NameResolutionError("HTTPSConnection(host='api.gdeltproject.org', port=443): Failed to resolve 'api.gdeltproject.org' ([Errno 8] nodename nor servname provided, or not known)"))
+[2026-06-28 20:19:54 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-28-2019-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 5 non-soccer (e.g. cricket) stories.
+Saved 19 raw ranked stories to data/raw/2026-06-28-2019-utc-ranked-source-stories.json
+Content scout: local templates (no OpenAI tokens — Marco writes scripts at generate time)
+Generated content opportunities:
+1. England labour past Panama to qualify for last 32 as group winners (9.5/10) - Post Immediately [REACHES YOU]
+2. Sportsbooks sweat U.S. run entering knockouts (9.5/10) - Post Immediately [REACHES YOU]
+3. Uruguay, Utd's Ugarte suffers knee ligament injury... (9.5/10) - Post Immediately [REACHES YOU]
+4. Messi nets again, Argentina earn third WC win (9.5/10) - Post Immediately [REACHES YOU]
+5. France the team to beat? Chris Sutton predicts World Cup's last-32 matches (9.4/10) - Post Immediately [REACHES YOU]
+6. World Cup Daily live: Canada, South Africa kick of... (9.4/10) - Post Immediately [REACHES YOU]
+7. South Korea coach quits after WC exit, criticism (9.4/10) - Post Immediately [REACHES YOU]
+8. Are Iran the unluckiest side in World Cup history? (9.3/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-28-2019-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-28-2019-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-28-2019-utc-buffer-approval-template.json
+
+Report: reports/2026-06-28-2019-utc-soccer-content-opportunities.md
+[2026-06-28 20:20:02 utc] Scout finished (exit 0).
+[2026-06-28 20:20:02 utc]   auto-approved 2026-06-28-2019-utc-01 (score 9.5, risk low)
+[2026-06-28 20:20:02 utc]   auto-approved 2026-06-28-2019-utc-02 (score 9.5, risk medium)
+[2026-06-28 20:20:02 utc]   auto-approved 2026-06-28-2019-utc-03 (score 9.5, risk low)
+[2026-06-28 20:20:02 utc]   auto-approved 2026-06-28-2019-utc-04 (score 9.5, risk low)
+[2026-06-28 20:20:02 utc]   auto-approved 2026-06-28-2019-utc-05 (score 9.4, risk medium)
+[2026-06-28 20:20:02 utc]   auto-approved 2026-06-28-2019-utc-06 (score 9.4, risk medium)
+[2026-06-28 20:20:02 utc]   auto-approved 2026-06-28-2019-utc-07 (score 9.4, risk low)
+[2026-06-28 20:20:02 utc]   auto-approved 2026-06-28-2019-utc-08 (score 9.3, risk medium)
+[2026-06-28 20:20:02 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:20:02 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 20:20:03 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:20:03 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 20:20:03 utc] Auto-approved 8 post(s) across latest approval file(s).
+[2026-06-28 20:20:03 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:20:03 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 20:20:03 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:20:03 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 20:20:03 utc]   skip duplicate story 2026-06-28-1934-utc-03: Uruguay, Utd's Ugarte suffers knee ligament injury...
+[2026-06-28 20:20:03 utc]   skip duplicate story 2026-06-28-1934-utc-04: Messi nets again, Argentina earn third WC win
+[2026-06-28 20:20:03 utc]   skip duplicate story 2026-06-28-1934-utc-06: France the team to beat? Chris Sutton predicts World Cup's l
+[2026-06-28 20:20:03 utc]   skip duplicate story 2026-06-28-1934-utc-07: World Cup Daily LIVE: Canada, South Africa kick of...
+[2026-06-28 20:20:03 utc]   skip duplicate story 2026-06-28-1934-utc-08: Are Iran the unluckiest side in World Cup history?
+[2026-06-28 20:20:03 utc]   skip duplicate story 2026-06-28-1934-utc-01: England labour past Panama to qualify for last 32 as group w
+[2026-06-28 20:20:03 utc]   skip duplicate story 2026-06-28-1934-utc-02: Sportsbooks sweat U.S. run entering knockouts
+[2026-06-28 20:20:03 utc] 2026-06-28-2019-utc-buffer-approval-template.json: preparing 2026-06-28-2019-utc-01 for publish (score 9.5).
+[2026-06-28 20:20:03 utc]   generating video for 2026-06-28-2019-utc-01 (timeout 900s)...
+[2026-06-28 20:21:13 utc]   generate failed 2026-06-28-2019-utc-01: MEDIA_INVALID: need visual for England (flag, players, coach, or national team); need visual for Panama (flag, players, coach, or national team); need visual for Thomas Tuchel / Germany flag
+[2026-06-28 20:22:14 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:22:14 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 20:22:14 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:22:14 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 20:22:14 utc] 2026-06-28-2019-utc-buffer-approval-template.json: preparing 2026-06-28-2019-utc-02 for publish (score 9.5).
+[2026-06-28 20:22:14 utc]   generating video for 2026-06-28-2019-utc-02 (timeout 900s)...
+[2026-06-28 20:37:14 utc]   generate timed out for 2026-06-28-2019-utc-02 after 900s
+[2026-06-28 20:38:14 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:38:14 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 20:38:14 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:38:14 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 20:38:14 utc] 2026-06-28-2019-utc-buffer-approval-template.json: preparing 2026-06-28-2019-utc-03 for publish (score 9.5).
+[2026-06-28 20:38:14 utc]   generating video for 2026-06-28-2019-utc-03 (timeout 900s)...
+[2026-06-28 20:39:02 utc]   generated videos/2026-06-28-2019-utc-03.mp4
+[2026-06-28 20:39:02 utc]   uploading 2026-06-28-2019-utc-03...
+[2026-06-28 20:39:10 utc]   Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-28 20:40:10 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:40:10 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 20:40:10 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:40:10 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 20:40:10 utc] 2026-06-28-2019-utc-buffer-approval-template.json: publishing ready post 2026-06-28-2019-utc-03 (score 9.5).
+[2026-06-28 20:40:16 utc]   PUBLISHED 2026-06-28-2019-utc-03@6a3081d838b55793459c4bd7 - Uruguay, Utd's Ugarte suffers knee ligament injury...
+[2026-06-28 20:41:16 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:41:16 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 20:41:16 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:41:16 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 20:41:17 utc] 2026-06-28-2019-utc-buffer-approval-template.json: preparing 2026-06-28-2019-utc-04 for publish (score 9.5).
+[2026-06-28 20:41:17 utc]   generating video for 2026-06-28-2019-utc-04 (timeout 900s)...
+[2026-06-28 20:43:04 utc]   generate failed 2026-06-28-2019-utc-04: MEDIA_INVALID: need visual for Jordan (flag, players, coach, or national team)
+[2026-06-28 20:44:04 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:44:04 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 20:44:04 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 20:44:04 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 20:44:04 utc] 2026-06-28-1934-utc-buffer-approval-template.json: preparing 2026-06-28-1934-utc-05 for publish (score 9.5).
+[2026-06-28 20:44:04 utc]   generating video for 2026-06-28-1934-utc-05 (timeout 900s)...
+[2026-06-28 20:59:04 utc]   generate timed out for 2026-06-28-1934-utc-05 after 900s
+[2026-06-28 21:00:04 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 21:00:04 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 21:00:04 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 21:00:04 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 21:00:04 utc] 2026-06-27-1107-utc-buffer-approval-template.json: preparing 2026-06-27-1107-utc-03 for publish (score 9.5).
+[2026-06-28 21:00:04 utc]   generating video for 2026-06-27-1107-utc-03 (timeout 900s)...
+[2026-06-28 21:00:51 utc]   generated videos/2026-06-27-1107-utc-03.mp4
+[2026-06-28 21:00:51 utc]   uploading 2026-06-27-1107-utc-03...
+[2026-06-28 21:00:58 utc]   Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-28 21:01:59 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 21:01:59 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 21:01:59 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 21:01:59 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 21:01:59 utc] 2026-06-25-2324-utc-buffer-approval-template.json: preparing 2026-06-25-2324-utc-02 for publish (score 9.5).
+[2026-06-28 21:01:59 utc]   generating video for 2026-06-25-2324-utc-02 (timeout 900s)...
+[2026-06-28 21:16:59 utc]   generate timed out for 2026-06-25-2324-utc-02 after 900s
+[2026-06-28 21:17:59 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 21:17:59 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 21:17:59 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 21:17:59 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 21:17:59 utc] 2026-06-26-1055-utc-buffer-approval-template.json: preparing 2026-06-26-1055-utc-02 for publish (score 9.5).
+[2026-06-28 21:17:59 utc]   generating video for 2026-06-26-1055-utc-02 (timeout 900s)...
+[2026-06-28 21:32:59 utc]   generate timed out for 2026-06-26-1055-utc-02 after 900s
+[2026-06-28 21:33:59 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 21:33:59 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 21:33:59 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 21:33:59 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 21:33:59 utc] 2026-06-26-0158-utc-buffer-approval-template.json: preparing 2026-06-26-0158-utc-02 for publish (score 9.5).
+[2026-06-28 21:33:59 utc]   generating video for 2026-06-26-0158-utc-02 (timeout 900s)...
+[2026-06-28 21:48:59 utc]   generate timed out for 2026-06-26-0158-utc-02 after 900s
+[2026-06-28 21:49:59 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 21:49:59 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 21:49:59 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 21:49:59 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 21:49:59 utc] 2026-06-27-1107-utc-buffer-approval-template.json: publishing ready post 2026-06-27-1107-utc-03 (score 9.5).
+[2026-06-28 21:50:04 utc]   PUBLISHED 2026-06-27-1107-utc-03@6a3081d838b55793459c4bd7 - Spain win group but could lose Pino for rest of WC...
+[2026-06-28 21:51:04 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 21:51:04 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 21:51:04 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 21:51:04 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 21:51:04 utc] 2026-06-26-0158-utc-buffer-approval-template.json: preparing 2026-06-26-0158-utc-03 for publish (score 9.5).
+[2026-06-28 21:51:04 utc]   generating video for 2026-06-26-0158-utc-03 (timeout 900s)...
+[2026-06-28 22:06:04 utc]   generate timed out for 2026-06-26-0158-utc-03 after 900s
+[2026-06-28 22:07:04 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 22:07:04 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 22:07:04 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 22:07:04 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 22:07:04 utc] 2026-06-27-0138-utc-buffer-approval-template.json: preparing 2026-06-27-0138-utc-03 for publish (score 9.4).
+[2026-06-28 22:07:04 utc]   generating video for 2026-06-27-0138-utc-03 (timeout 900s)...
+[2026-06-28 22:09:26 utc]   generate failed 2026-06-27-0138-utc-03: MEDIA_INVALID: need visual for Norway (flag, players, coach, or national team); need visual for France (flag, players, coach, or national team); need visual for Ousmane Dembele / France flag
+[2026-06-28 22:11:52 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 22:11:52 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-28 22:11:52 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-28 22:11:52 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-28 22:11:52 utc] 2026-06-27-1107-utc-buffer-approval-template.json: preparing 2026-06-27-1107-utc-04 for publish (score 9.4).
+[2026-06-28 22:11:52 utc]   generating video for 2026-06-27-1107-utc-04 (timeout 900s)...
+[2026-06-29 02:12:33 utc]   generate failed 2026-06-27-1107-utc-04: MEDIA_INVALID: need visual for Panama (flag, players, coach, or national team)
+[2026-06-29 02:13:33 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-29-0213-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 2 non-soccer (e.g. cricket) stories.
+Saved 22 raw ranked stories to data/raw/2026-06-29-0213-utc-ranked-source-stories.json
+Content scout: local templates (no OpenAI tokens — Marco writes scripts at generate time)
+Generated content opportunities:
+1. Canada into last 16 with late winner against South Africa (9.6/10) - Post Immediately [REACHES YOU]
+2. Canada secure last-16 place after dramatic late winner vs South Africa (9.6/10) - Post Immediately [REACHES YOU]
+3. Marsch's 'Canadian heroes' deliver defining win (9.6/10) - Post Immediately [REACHES YOU]
+4. France the team to beat? Chris Sutton predicts World Cup's last-32 matches (9.4/10) - Post Immediately [REACHES YOU]
+5. Conspiracy or chaos? Algeria & Austria defend 'unexpected' draw (9.4/10) - Post Immediately [REACHES YOU]
+6. South Korea coach quits after WC exit, criticism (9.4/10) - Post Immediately [REACHES YOU]
+7. 'You are Canadian heroes' - the forgotten hosts making World Cup history (9.3/10) - Post Immediately [REACHES YOU]
+8. Ugarte has 'most serious injury footballer can face' (9.2/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-29-0213-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-29-0213-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-29-0213-utc-buffer-approval-template.json
+
+Report: reports/2026-06-29-0213-utc-soccer-content-opportunities.md
+[2026-06-29 02:13:41 utc] Scout finished (exit 0).
+[2026-06-29 02:13:41 utc]   auto-approved 2026-06-29-0213-utc-01 (score 9.6, risk low)
+[2026-06-29 02:13:41 utc]   auto-approved 2026-06-29-0213-utc-02 (score 9.6, risk medium)
+[2026-06-29 02:13:41 utc]   auto-approved 2026-06-29-0213-utc-03 (score 9.6, risk medium)
+[2026-06-29 02:13:41 utc]   auto-approved 2026-06-29-0213-utc-04 (score 9.4, risk medium)
+[2026-06-29 02:13:41 utc]   auto-approved 2026-06-29-0213-utc-05 (score 9.4, risk medium)
+[2026-06-29 02:13:41 utc]   auto-approved 2026-06-29-0213-utc-06 (score 9.4, risk low)
+[2026-06-29 02:13:41 utc]   auto-approved 2026-06-29-0213-utc-07 (score 9.3, risk medium)
+[2026-06-29 02:13:41 utc]   auto-approved 2026-06-29-0213-utc-08 (score 9.2, risk low)
+[2026-06-29 02:13:41 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 02:13:41 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-29 02:13:41 utc] Auto-approved 8 post(s) across latest approval file(s).
+[2026-06-29 02:13:41 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 02:13:41 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-29 02:13:41 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 02:13:41 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-29 02:13:41 utc]   skip duplicate story 2026-06-28-2019-utc-05: France the team to beat? Chris Sutton predicts World Cup's l
+[2026-06-29 02:13:41 utc]   skip duplicate story 2026-06-28-2019-utc-07: South Korea coach quits after WC exit, criticism
+[2026-06-29 02:13:41 utc] 2026-06-29-0213-utc-buffer-approval-template.json: preparing 2026-06-29-0213-utc-01 for publish (score 9.6).
+[2026-06-29 02:13:41 utc]   generating video for 2026-06-29-0213-utc-01 (timeout 900s)...
+[2026-06-29 21:08:05 utc]   generate timed out for 2026-06-29-0213-utc-01 after 900s
+[2026-06-29 21:09:05 utc] Scouting new stories...
+World Soccer View scouting run: 2026-06-29-2109-utc
+GDELT returned 429 Too Many Requests. Falling back to RSS/sample stories.
+Filtered out 2 non-soccer (e.g. cricket) stories.
+Saved 22 raw ranked stories to data/raw/2026-06-29-2109-utc-ranked-source-stories.json
+Content scout: local templates (no OpenAI tokens — Marco writes scripts at generate time)
+Generated content opportunities:
+1. 90+5! Martinelli sends Brazil through in comeback win vs Japan (9.6/10) - Post Immediately [REACHES YOU]
+2. Brazil survive World Cup scare against Japan (9.4/10) - Post Immediately [REACHES YOU]
+3. Africa's World Cup success leaves Asia looking for answers (9.3/10) - Post Immediately [REACHES YOU]
+4. USMNT's Ream: We'll do what we must to advance (9.3/10) - Post Immediately [REACHES YOU]
+5. World Cup live: Germany, Paraguay meet round-of-32... (9.2/10) - Post Immediately [REACHES YOU]
+6. How to win a World Cup penalty shootout (8.9/10) - Post Immediately [REACHES YOU]
+7. How Tuchel is still searching for solutions out wide - Shearer (8.8/10) - Post Immediately [REACHES YOU]
+8. Q&A: What next for Scotland in Clarke successor search? (8.8/10) - Post Immediately [REACHES YOU]
+
+8/8 stories scored >= 8.0 and reached your review queue.
+
+Saved files:
+- json: reports/2026-06-29-2109-utc-soccer-content-opportunities.json
+- markdown: reports/2026-06-29-2109-utc-soccer-content-opportunities.md
+- approval_template: reports/2026-06-29-2109-utc-buffer-approval-template.json
+
+Report: reports/2026-06-29-2109-utc-soccer-content-opportunities.md
+[2026-06-29 21:09:12 utc] Scout finished (exit 0).
+[2026-06-29 21:09:12 utc]   auto-approved 2026-06-29-2109-utc-01 (score 9.6, risk medium)
+[2026-06-29 21:09:12 utc]   auto-approved 2026-06-29-2109-utc-02 (score 9.4, risk medium)
+[2026-06-29 21:09:12 utc]   auto-approved 2026-06-29-2109-utc-03 (score 9.3, risk medium)
+[2026-06-29 21:09:12 utc]   auto-approved 2026-06-29-2109-utc-04 (score 9.3, risk medium)
+[2026-06-29 21:09:12 utc]   auto-approved 2026-06-29-2109-utc-05 (score 9.2, risk medium)
+[2026-06-29 21:09:12 utc]   auto-approved 2026-06-29-2109-utc-06 (score 8.9, risk medium)
+[2026-06-29 21:09:12 utc]   auto-approved 2026-06-29-2109-utc-07 (score 8.8, risk low)
+[2026-06-29 21:09:12 utc]   auto-approved 2026-06-29-2109-utc-08 (score 8.8, risk medium)
+[2026-06-29 21:09:12 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 21:09:12 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-29 21:09:12 utc] Auto-approved 8 post(s) across latest approval file(s).
+[2026-06-29 21:09:12 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 21:09:12 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-29 21:09:13 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 21:09:13 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-29 21:09:13 utc] 2026-06-29-2109-utc-buffer-approval-template.json: preparing 2026-06-29-2109-utc-01 for publish (score 9.6).
+[2026-06-29 21:09:13 utc]   generating video for 2026-06-29-2109-utc-01 (timeout 900s)...
+[2026-06-29 21:24:13 utc]   generate timed out for 2026-06-29-2109-utc-01 after 900s
+[2026-06-29 22:41:05 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 22:41:05 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-29 22:41:05 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 22:41:05 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-29 22:41:05 utc] 2026-06-29-0213-utc-buffer-approval-template.json: preparing 2026-06-29-0213-utc-02 for publish (score 9.6).
+[2026-06-29 22:41:05 utc]   generating video for 2026-06-29-0213-utc-02 (timeout 900s)...
+[2026-06-29 23:17:46 utc]   generate timed out for 2026-06-29-0213-utc-02 after 900s
+[2026-06-29 23:18:46 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:18:46 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-29 23:18:46 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:18:46 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-29 23:18:46 utc] 2026-06-29-0213-utc-buffer-approval-template.json: preparing 2026-06-29-0213-utc-03 for publish (score 9.6).
+[2026-06-29 23:18:46 utc]   generating video for 2026-06-29-0213-utc-03 (timeout 900s)...
+[2026-06-29 23:19:46 utc]   generated videos/2026-06-29-0213-utc-03.mp4
+[2026-06-29 23:19:46 utc]   uploading 2026-06-29-0213-utc-03...
+[2026-06-29 23:19:51 utc]   Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-29 23:20:51 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:20:51 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-29 23:20:51 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:20:51 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-29 23:20:51 utc] 2026-06-29-0213-utc-buffer-approval-template.json: publishing ready post 2026-06-29-0213-utc-03 (score 9.6).
+[2026-06-29 23:20:56 utc]   PUBLISHED 2026-06-29-0213-utc-03@6a3081d838b55793459c4bd7 - Marsch's 'Canadian heroes' deliver defining win
+[2026-06-29 23:21:56 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:21:56 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-29 23:21:56 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:21:56 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-29 23:21:56 utc] 2026-06-29-0213-utc-buffer-approval-template.json: preparing 2026-06-29-0213-utc-04 for publish (score 9.4).
+[2026-06-29 23:21:56 utc]   generating video for 2026-06-29-0213-utc-04 (timeout 900s)...
+[2026-06-29 23:22:40 utc]   generated videos/2026-06-29-0213-utc-04.mp4
+[2026-06-29 23:22:40 utc]   uploading 2026-06-29-0213-utc-04...
+[2026-06-29 23:22:46 utc]   Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-29 23:23:46 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:23:46 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-29 23:23:46 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:23:46 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-29 23:23:46 utc] 2026-06-29-0213-utc-buffer-approval-template.json: preparing 2026-06-29-0213-utc-05 for publish (score 9.4).
+[2026-06-29 23:23:46 utc]   generating video for 2026-06-29-0213-utc-05 (timeout 900s)...
+[2026-06-29 23:25:14 utc]   generated videos/2026-06-29-0213-utc-05.mp4
+[2026-06-29 23:25:14 utc]   uploading 2026-06-29-0213-utc-05...
+[2026-06-29 23:25:19 utc]   Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-29 23:26:19 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:26:19 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-29 23:26:19 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:26:19 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-29 23:26:19 utc] 2026-06-29-0213-utc-buffer-approval-template.json: preparing 2026-06-29-0213-utc-06 for publish (score 9.4).
+[2026-06-29 23:26:19 utc]   generating video for 2026-06-29-0213-utc-06 (timeout 900s)...
+[2026-06-29 23:27:30 utc]   generated videos/2026-06-29-0213-utc-06.mp4
+[2026-06-29 23:27:30 utc]   uploading 2026-06-29-0213-utc-06...
+[2026-06-29 23:27:36 utc]   Next: python3 main.py publish --dry-run   then   python3 main.py publish --execute
+[2026-06-29 23:28:36 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:28:36 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-29 23:28:36 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:28:36 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-29 23:28:36 utc] 2026-06-29-2109-utc-buffer-approval-template.json: preparing 2026-06-29-2109-utc-02 for publish (score 9.4).
+[2026-06-29 23:28:36 utc]   generating video for 2026-06-29-2109-utc-02 (timeout 900s)...
+[2026-06-29 23:45:24 utc]   generate timed out for 2026-06-29-2109-utc-02 after 900s
+[2026-06-29 23:46:24 utc]   skip duplicate story 2026-06-27-0138-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:46:24 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0138-utc-buffer-approval-template.json
+[2026-06-29 23:46:24 utc]   skip duplicate story 2026-06-27-0130-utc-01: Golden Boot race: Dembele joins Mbappe in Messi chase after 
+[2026-06-29 23:46:24 utc]   skipped 1 duplicate stor(y/ies) already published in 2026-06-27-0130-utc-buffer-approval-template.json
+[2026-06-29 23:46:24 utc] 2026-06-28-2019-utc-buffer-approval-template.json: preparing 2026-06-28-2019-utc-06 for publish (score 9.4).
+[2026-06-29 23:46:24 utc]   generating video for 2026-06-28-2019-utc-06 (timeout 900s)...
+[2026-06-29 23:47:46 utc]   generated videos/2026-06-28-2019-utc-06.mp4
+[2026-06-29 23:47:46 utc]   uploading 2026-06-28-2019-utc-06...

@@ -1,0 +1,310 @@
+{
+  "instructions": "Review with: python main.py review. Generate videos with: python main.py generate. Set approved to true and provide a public video_url (Buffer needs a reachable URL), then dry-run: python main.py publish --dry-run. Channel ids come from profile_ids or BUFFER_PROFILE_IDS in .env.",
+  "review_min_score": 8.0,
+  "posts": [
+    {
+      "id": "2026-06-29-2109-utc-01",
+      "approved": true,
+      "event_title": "90+5! Martinelli sends Brazil through in comeback win vs Japan",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.6,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.skysports.com/football/brazil-vs-japan/report/549839"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Gabriel Martinelli's 95th-minute winner saw Brazil dramatically come from behind to win 2-1 and advance to the World Cup last 16, cruelly denying Japan a first-ever knockout stage victory in the competition.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "90+5! Martinelli sends Brazil through in comeback win vs Japan",
+        "script": "Gabriel Martinelli's 95th-minute winner saw Brazil dramatically come from behind to win 2-1 and advance to the World Cup last 16, cruelly denying Japan a first-ever knockout stage victory in the competition",
+        "caption": "Gabriel Martinelli's 95th-minute winner saw Brazil dramatically come from behind to win 2-1 and advance to the World...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-29-2109-utc-02",
+      "approved": true,
+      "event_title": "Brazil survive World Cup scare against Japan",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.4,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49217693/brazil-survive-world-cup-scare-japan-advance"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Gabriel Martinelli scored a stoppage-time winner for Brazil to beat plucky Japan 2-1 in the round of 32 at the World Cup on Monday.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Brazil survive World Cup scare against Japan",
+        "script": "Gabriel Martinelli scored a stoppage-time winner for Brazil to beat plucky Japan 2-1 in the round of 32 at the World Cup on Monday",
+        "caption": "Gabriel Martinelli scored a stoppage-time winner for Brazil to beat plucky Japan 2-1 in the round of 32 at the World...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-29-2109-utc-03",
+      "approved": true,
+      "event_title": "Africa's World Cup success leaves Asia looking for answers",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/c2ey1pwkz3wo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "The 2026 World Cup has been an amazing story for African football - while Asia has been left to reflect on failure.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Africa's World Cup success leaves Asia looking for answers",
+        "script": "The 2026 World Cup has been an amazing story for African football - while Asia has been left to reflect on failure",
+        "caption": "The 2026 World Cup has been an amazing story for African football - while Asia has been left to reflect on failure",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-29-2109-utc-04",
+      "approved": true,
+      "event_title": "USMNT's Ream: We'll do what we must to advance",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.3,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49217786/united-states-tim-ream-do-advance-vs-bosnia-herzegovina"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "United States men's national team defender Tim Ream said his side will need to \"expect the unexpected\" in their round of 32 World Cup encounter against Bosnia-Herzegovina on Wednesday.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "USMNT's Ream: We'll do what we must to advance",
+        "script": "United States men's national team defender Tim Ream said his side will need to \"expect the unexpected\" in their round of 32 World Cup encounter against Bosnia-Herzegovina on Wednesday",
+        "caption": "United States men's national team defender Tim Ream said his side will need to \"expect the unexpected\" in their...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-29-2109-utc-05",
+      "approved": true,
+      "event_title": "World Cup live: Germany, Paraguay meet round-of-32...",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 9.2,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.espn.com/soccer/story/_/id/49213665/world-cup-daily-live-marsch-moves-help-canada-progress-brazil-japan-germany-paraguay-netherlands-morocco"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "null",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "World Cup live: Germany, Paraguay meet round-of-32...",
+        "script": "World Cup live: Germany, Paraguay meet round-of-32.... World Cup live: Germany, Paraguay meet round-of-32...",
+        "caption": "World Cup live: Germany, Paraguay meet round-of-32...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-29-2109-utc-06",
+      "approved": true,
+      "event_title": "How to win a World Cup penalty shootout",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.9,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cd9px47g8jlo?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "We have a look at what can be learned from every World Cup penalty taken in a shootout ever.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "THIS VAR CALL IS INSANE",
+        "title": "How to win a World Cup penalty shootout",
+        "script": "We have a look at what can be learned from every World Cup penalty taken in a shootout ever",
+        "caption": "We have a look at what can be learned from every World Cup penalty taken in a shootout ever",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-29-2109-utc-07",
+      "approved": true,
+      "event_title": "How Tuchel is still searching for solutions out wide - Shearer",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.8,
+        "copyright_risk": "low",
+        "source_links": [
+          "https://www.bbc.co.uk/sport/football/articles/cqj1g9egd80o?at_medium=RSS&at_campaign=rss"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Former England captain Alan Shearer explains why there are lots of reasons to be positive about the Three Lions at this World Cup, but having a settled side is not one of them.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "How Tuchel is still searching for solutions out wide - Shearer",
+        "script": "Former England captain Alan Shearer explains why there are lots of reasons to be positive about the Three Lions at this World Cup, but having a settled side is not one of them",
+        "caption": "Former England captain Alan Shearer explains why there are lots of reasons to be positive about the Three Lions at...",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    },
+    {
+      "id": "2026-06-29-2109-utc-08",
+      "approved": true,
+      "event_title": "Q&A: What next for Scotland in Clarke successor search?",
+      "profile_ids": [],
+      "review_metadata": {
+        "opportunity_score": 8.8,
+        "copyright_risk": "medium",
+        "source_links": [
+          "https://www.skysports.com/football/news/12040/13558876/scotland-head-coach-search-what-next-in-bid-to-find-steve-clarkes-successor-after-resignation-following-world-cup-exit"
+        ],
+        "posting_recommendation": "Post Immediately",
+        "what_happened": "Scotland are home from the World Cup and searching for a new head coach.",
+        "why_people_care": "World Cup nights like this create instant debate, emotion, and clips people replay all night."
+      },
+      "public_content": {
+        "hook": "WORLD CUP DRAMA",
+        "title": "Q&A: What next for Scotland in Clarke successor search?",
+        "script": "Scotland are home from the World Cup and searching for a new head coach",
+        "caption": "Scotland are home from the World Cup and searching for a new head coach",
+        "hashtags": [
+          "#Soccer",
+          "#Football",
+          "#SoccerNews",
+          "#WorldSoccerView",
+          "#WorldCup",
+          "#FootballStories",
+          "#SoccerTikTok",
+          "#FIFA",
+          "#SportsContent",
+          "#Shorts"
+        ],
+        "video_url": "",
+        "video_path": "",
+        "thumbnail_url": "",
+        "scheduled_at": ""
+      }
+    }
+  ]
+}

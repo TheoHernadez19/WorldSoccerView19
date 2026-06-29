@@ -76,7 +76,9 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "media_rejected_at": "2026-06-28T19:52:26.940290+00:00",
+      "media_reject_reason": "MEDIA_INVALID: need visual for Argentina (flag, players, coach, or national team); need visual for Jordan (flag, players, coach, or national team)"
     },
     {
       "id": "2026-06-27-0138-utc-03",
@@ -114,7 +116,9 @@
         "video_path": "",
         "thumbnail_url": "",
         "scheduled_at": ""
-      }
+      },
+      "media_rejected_at": "2026-06-28T22:09:26.167014+00:00",
+      "media_reject_reason": "MEDIA_INVALID: need visual for Norway (flag, players, coach, or national team); need visual for France (flag, players, coach, or national team); need visual for Ousmane Dembele / France flag"
     },
     {
       "id": "2026-06-27-0138-utc-04",
